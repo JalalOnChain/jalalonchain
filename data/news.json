@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-11-28T16:51:30Z",
+  "updatedAt": "2026-11-28T22:46:55Z",
   "items": [
+    {
+      "id": "news-dac3159671eb",
+      "title": "AI Usage Is Soaring But Spending Has Stalled. Here's What It Means",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384204/ai-usage-soaring-spending-stalled-openrouter",
+      "publishedAt": "2026-11-28T18:01:02Z",
+      "fetchedAt": "2026-11-28T22:46:54Z",
+      "summary": "Paid AI token usage on OpenRouter has soared this year as prices plunged, but spending has barely grown since October, challenging a key assumption behind the AI infrastructure investment boom."
+    },
+    {
+      "id": "news-f4d04e7d978c",
+      "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking",
+      "publishedAt": "2026-11-28T17:01:02Z",
+      "fetchedAt": "2026-11-28T22:46:54Z",
+      "summary": "Japan\u2019s central bank is exploring how blockchain-based money could work with conventional payment systems, as officials weigh the risks of stablecoins and the potential benefits of faster settlement between banks."
+    },
     {
       "id": "news-978d0397e426",
       "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
@@ -1480,26 +1500,6 @@
       "publishedAt": "2026-11-11T14:02:55Z",
       "fetchedAt": "2026-11-12T08:18:16Z",
       "summary": "The integration brings perpetual futures trading into Decrypt, so readers can trade crypto, stocks and commodities without leaving the news."
-    },
-    {
-      "id": "news-064acea766c4",
-      "title": "Morning Minute: What Anthropic\u2019s $1.4 Trillion IPO Means for Crypto",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383001/morning-minute-what-anthropics-1-4-trillion-ipo-means-for-crypto",
-      "publishedAt": "2026-11-11T12:55:18Z",
-      "fetchedAt": "2026-11-12T08:18:16Z",
-      "summary": "Hint: if it plays out similarly to the SpaceX IPO, it means the Bitcoin bottom is very close."
-    },
-    {
-      "id": "news-e4cce04c6d48",
-      "title": "Kraken Parent Payward Brings 200 UK and EU Stocks Onchain as xStocks",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383000/kraken-parent-payward-brings-200-uk-and-eu-stocks-onchain-as-xstocks",
-      "publishedAt": "2026-11-11T12:46:24Z",
-      "fetchedAt": "2026-11-12T08:18:16Z",
-      "summary": "The expansion takes xStocks past 1,500 tokenized assets, though the new UK tokens still can't be bought by investors in the UK."
     }
   ]
 }

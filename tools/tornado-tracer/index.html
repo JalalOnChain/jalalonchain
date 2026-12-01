@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("joc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tornado Tracer — JalalOnChain</title>
 <meta name="description" content="Look up an Ethereum address that deposited into Tornado Cash and see which withdrawals from the same pool came soon after it.">
@@ -27,10 +28,11 @@
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "Tornado Tracer", "url": "https://jalalonchain.com/tools/tornado-tracer/", "applicationCategory": "Blockchain analysis tool", "description": "Look up an Ethereum address that deposited into Tornado Cash and see which withdrawals from the same pool came soon after it.", "publisher": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}}
 </script>
 <style>
-  :root{ --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#1F5FD1; --accent-soft:#E2ECFC; --teal:#0E8E89; --teal-soft:#DEF3F1; --bad:#B23B3B; --bad-soft:#F9E3E1; color-scheme: light; }
+  :root{ --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; --bad:#B23B3B; --bad-soft:#F9E3E1; color-scheme: light; }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){ --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#6FA6FF; --accent-soft:#12233F; --teal:#3FD1C9; --teal-soft:#0E2B29; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
+    :root:not([data-theme="light"]){ --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#34D399; --accent-soft:#0B2A20; --teal:#34D399; --teal-soft:#0B2A20; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
   }
+  :root[data-theme="dark"]{ --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#34D399; --accent-soft:#0B2A20; --teal:#34D399; --teal-soft:#0B2A20; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--bg); color:var(--text); font-family:"IBM Plex Sans",system-ui,sans-serif; line-height:1.6; }
   .wrap{ max-width:860px; margin:0 auto; padding:28px 20px 60px; }
@@ -90,6 +92,12 @@
   .methodology ul{ margin:0 0 10px; padding-left:20px; }
   .methodology li{ font-size:13.5px; color:var(--text-muted); margin-bottom:6px; }
   .back-home{ display:inline-block; margin-top:28px; font-size:13.5px; color:var(--accent); }
+</style>
+<style>
+  .theme-toggle{ width:34px; height:34px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:none; transition:border-color .15s, color .15s; }
+  .theme-toggle:hover{ border-color:var(--accent); color:var(--accent); }
+  .theme-toggle svg{ width:17px; height:17px; }
+  .theme-toggle.float{ position:fixed; top:16px; right:16px; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 </style>
 </head>
 <body>
@@ -550,6 +558,18 @@
 
   $btn.addEventListener("click", runSearch);
   $addr.addEventListener("keydown", function(e){ if (e.key === "Enter") runSearch(); });
+})();
+</script>
+<button type="button" class="theme-toggle float" id="themeToggle" aria-label="Switch between light and dark mode" title="Light / dark"></button>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeToggle");
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+  function current(){ var a=root.getAttribute("data-theme"); if(a) return a; return (window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"; }
+  function paint(){ btn.innerHTML = current()==="dark" ? SUN : MOON; }
+  btn.addEventListener("click",function(){ var next=current()==="dark"?"light":"dark"; root.setAttribute("data-theme",next); try{localStorage.setItem("joc-theme",next);}catch(e){} paint(); });
+  paint();
 })();
 </script>
 </body>

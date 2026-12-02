@@ -348,6 +348,68 @@
     });
   }
 
+  // ---------- 64-hex hash: Bitcoin, Tron, or an EVM hash missing its 0x ----------
+  var TRONGRID = "https://api.trongrid.io/wallet/";
+  var TRC20 = { "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t": ["USDT", 6, "Tether: USDT contract"], "TEkxiTehnzSmSe2XqrBj4w32RUN966rdz8": ["USDC", 6, "Circle: USDC contract"] };
+  function tronGet(method, hash){
+    return fetch(TRONGRID + method + "?value=" + hash).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  }
+  function checkHexTx(hash, d){
+    loading("Looking the hash up on Bitcoin and Tron…");
+    var h = hash.toLowerCase();
+    return Promise.all([
+      fetch(MEMPOOL + "tx/" + h).then(function(r){ return r.ok ? "btc" : null; }).catch(function(){ return null; }),
+      tronGet("gettransactionbyid", h).then(function(j){ return j && j.txID ? j : null; })
+    ]).then(function(r){
+      if (r[1]) return renderTronTx(h, r[1], d);
+      if (r[0]) return checkBtcTx(h, Object.assign({}, d, { explorers: [["mempool.space", "https://mempool.space/tx/"], ["Blockchair", "https://blockchair.com/bitcoin/transaction/"]] }));
+      // last try: an Ethereum hash pasted without the 0x
+      return es({ module: "proxy", action: "eth_getTransactionByHash", txhash: "0x" + h }).catch(function(){ return null; }).then(function(tx){
+        if (tx) return checkEvmTx("0x" + h, D.detect("0x" + h));
+        $out.innerHTML = verdictHtml("info", "Not found on Bitcoin, Tron or Ethereum", "It may be from another chain that uses the same hash format, or not confirmed yet.") + section("Look it up on", explorersHtml(d, h));
+      });
+    });
+  }
+  function renderTronTx(hash, tx, d){
+    return Promise.all([ofac(), tronGet("gettransactioninfobyid", hash)]).then(function(r){
+      var lists = r[0], info = r[1] || {};
+      var sanc = {}; (lists.TRX || []).concat(lists.USDT || []).forEach(function(x){ sanc[x] = 1; });
+      var c = (tx.raw_data && tx.raw_data.contract && tx.raw_data.contract[0]) || {}, v = (c.parameter && c.parameter.value) || {};
+      var from = v.owner_address ? D.tronFromHex(v.owner_address) : "", to = "", what = c.type || "Transaction", tokenTo = "";
+      if (c.type === "TransferContract"){ to = D.tronFromHex(v.to_address); what = "Sent " + (v.amount / 1e6).toLocaleString("en-US", { maximumFractionDigits: 6 }) + " TRX"; }
+      else if (c.type === "TransferAssetContract"){ to = D.tronFromHex(v.to_address); what = "Sent " + v.amount + " units of a TRC-10 token"; }
+      else if (c.type === "TriggerSmartContract"){
+        to = D.tronFromHex(v.contract_address);
+        var data = v.data || "", tk = TRC20[to];
+        if (data.slice(0, 8) === "a9059cbb"){
+          tokenTo = D.tronFromHex(data.slice(32, 72));
+          var amt = BigInt("0x" + (data.slice(72, 136) || "0"));
+          what = "Transferred " + (tk ? weiToEth(amt.toString(), tk[1]) + " " + tk[0] : amt.toString() + " token units");
+        } else if (data.slice(0, 8) === "095ea7b3"){
+          tokenTo = D.tronFromHex(data.slice(32, 72));
+          var amt2 = BigInt("0x" + (data.slice(72, 136) || "0"));
+          what = "Approved " + (amt2 >= (BigInt(2) ** BigInt(255)) ? "UNLIMITED " : weiToEth(amt2.toString(), tk ? tk[1] : 0) + " ") + (tk ? tk[0] : "tokens") + " for another address to spend";
+        } else what = "Called a smart contract";
+      }
+      var ok = tx.ret && tx.ret[0] && tx.ret[0].contractRet;
+      var ts = info.blockTimeStamp || (tx.raw_data && tx.raw_data.timestamp);
+      var parties = [["From", from], [c.type === "TriggerSmartContract" ? "Contract" : "To", to]];
+      if (tokenTo) parties.push([what.indexOf("Approved") === 0 ? "Spender" : "Token recipient", tokenTo]);
+      var hit = parties.filter(function(p){ return p[1] && sanc[p[1]]; });
+      var html = hit.length ? verdictHtml("sev", hit[0][0] + " address is sanctioned", "This Tron transaction involves an address on the US Treasury OFAC sanctions list.")
+        : verdictHtml("ok", "No sanctioned addresses", "None of the addresses in this Tron transaction are on the OFAC SDN list. Hack and scam labels for Tron are limited here.");
+      var rows = [["Network", '<span class="det-chip">Tron</span>'], ["What happened", "<b>" + esc(what) + "</b>"], ["Status", ok === "SUCCESS" ? "Success" : esc(ok || "Unknown")]];
+      if (ts) rows.push(["When", when(Math.floor(ts / 1000)) + ' <span class="muted">(' + ago(Math.floor(ts / 1000)) + ')</span>']);
+      parties.forEach(function(p){
+        if (!p[1]) return;
+        var tk = TRC20[p[1]];
+        rows.push([p[0], '<a class="addr" href="?q=' + esc(p[1]) + '">' + esc(short(p[1])) + '</a>' + (tk ? " <b>" + tk[2] + "</b>" : "") + (sanc[p[1]] ? " " + tagHtml("sanctioned") : "")]);
+      });
+      if (info.fee) rows.push(["Fee", (info.fee / 1e6) + " TRX"]);
+      $out.innerHTML = html + section("Transaction on Tron", table(rows) + '<div class="explorers">Open in: ' + link("https://tronscan.org/#/transaction/" + hash, "Tronscan") + '</div>');
+    });
+  }
+
   // ---------- other chains: sanctions only ----------
   function ofacHit(lists, d, addr){
     var a = d.key === "bch" ? addr.replace(/^bitcoincash:/, "") : addr;
@@ -387,11 +449,13 @@
     if (!d){ return; }
     if (push){ var u = new URL(location.href); u.searchParams.set("q", d.value); history.pushState(null, "", u); }
     document.title = (d.kind === "unknown" ? "Wallet Check" : short(d.value) + " — Wallet Check") + " · JalalOnChain";
+    if (d.key === "badsum"){ $out.innerHTML = verdictHtml("info", "That address has a typo", "It's in a valid address format, but the built-in checksum doesn't match, so at least one character is wrong. Copy it again from the source."); return; }
     if (d.kind === "unknown"){ $out.innerHTML = verdictHtml("info", "We don't recognise that format", "Paste a full wallet address (0x…, bc1…, T…, a Solana address) or a transaction hash."); return; }
     $go.disabled = true;
     var p;
     if (d.kind === "name") p = checkEns(d.value, d);
     else if (d.key === "evm") p = d.kind === "tx" ? checkEvmTx(d.value, d) : checkEvm(d.value, d);
+    else if (d.key === "hex64") p = checkHexTx(d.value, d);
     else if (d.key === "btc") p = d.kind === "tx" ? checkBtcTx(d.value, d) : checkBtc(d.value, d);
     else p = d.kind === "tx" ? checkTxOther(d.value, d) : checkOther(d.value, d);
     p.catch(function(e){ $out.innerHTML = '<div class="notice bad">Something went wrong: ' + esc(e.message || e) + '. Wait a moment and try again.</div>'; })

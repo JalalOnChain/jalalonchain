@@ -12,8 +12,8 @@
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>JalalOnChain — Crypto Wallet Checker, On-Chain Tools &amp; Crypto News</title>
-<meta name="description" content="Check any crypto wallet or transaction for sanctions, hacks, scams and mixer use. On-chain intelligence, Tornado and Railgun tracers, and live crypto news.">
+<title>JalalOnChain — Crypto News, Enforcement Alerts &amp; Mixer Tracers</title>
+<meta name="description" content="Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
 <link rel="canonical" href="https://jalalonchain.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#131B2B">
@@ -21,14 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="https://jalalonchain.com/">
-<meta property="og:title" content="JalalOnChain — Crypto Wallet Checker, On-Chain Tools &amp; Crypto News">
-<meta property="og:description" content="Check any crypto wallet or transaction for sanctions, hacks, scams and mixer use. On-chain intelligence, Tornado and Railgun tracers, and live crypto news.">
+<meta property="og:title" content="JalalOnChain — Crypto News, Enforcement Alerts &amp; Mixer Tracers">
+<meta property="og:description" content="Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
 <meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
-<meta name="twitter:title" content="JalalOnChain — Crypto Wallet Checker, On-Chain Tools &amp; Crypto News">
-<meta name="twitter:description" content="Check any crypto wallet or transaction for sanctions, hacks, scams and mixer use. On-chain intelligence, Tornado and Railgun tracers, and live crypto news.">
+<meta name="twitter:title" content="JalalOnChain — Crypto News, Enforcement Alerts &amp; Mixer Tracers">
+<meta name="twitter:description" content="Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
 <meta name="twitter:image" content="https://jalalonchain.com/assets/logo.png">
 
 <link rel="icon" type="image/png" href="./assets/logo.png">
@@ -41,18 +41,13 @@
   "@type": "WebSite",
   "name": "JalalOnChain",
   "url": "https://jalalonchain.com/",
-  "description": "Check any crypto wallet or transaction for sanctions, hacks, scams and mixer use. On-chain intelligence, Tornado and Railgun tracers, and live crypto news.",
+  "description": "Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.",
   "publisher": {
     "@type": "Organization",
     "name": "JalalOnChain",
     "url": "https://jalalonchain.com/",
     "logo": "https://jalalonchain.com/assets/logo.png",
     "sameAs": ["https://x.com/JalalOnChain"]
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://jalalonchain.com/tools/wallet-check/?q={search_term_string}",
-    "query-input": "required name=search_term_string"
   }
 }
 </script>
@@ -169,6 +164,15 @@
   .tool-card:first-child .tool-name{ color:var(--accent); }
   .tool-desc{ display:block; font-size:13.5px; color:var(--text-muted); line-height:1.5; }
   .nav-dd-menu a.dd-all{ border-top:1px solid var(--border); margin-top:4px; padding-top:9px; border-radius:0 0 7px 7px; color:var(--text-muted); font-size:12.5px; }
+  .soon{ display:flex; gap:14px; align-items:center; margin-top:22px; max-width:860px; background:var(--surface); border:1px dashed var(--border); border-radius:14px; padding:14px 18px; }
+  .soon-badge{ font:700 10.5px "IBM Plex Mono", ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; color:#4F46E5; background:#E0E7FF; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .soon-badge{ color:#A5B4FC; background:#1E1B4B; } }
+  :root[data-theme="dark"] .soon-badge{ color:#A5B4FC; background:#1E1B4B; }
+  .soon-text b{ display:block; font-size:15px; color:var(--text); }
+  .soon-text span{ font-size:13.5px; color:var(--text-muted); }
+  .soon > a{ margin-left:auto; white-space:nowrap; font-weight:700; font-size:13.5px; color:var(--accent); text-decoration:none; }
+  .soon > a:hover{ text-decoration:underline; }
+  @media (max-width:600px){ .soon{ flex-wrap:wrap; } .soon > a{ margin-left:0; } }
   /* ---- hero ---- */
   .hero{
     margin-top:18px; padding:26px 28px 24px; border-radius:22px;
@@ -450,12 +454,11 @@
   <section class="hero">
     <h1>The <em>Crypto</em> <span class="hl">Information Hub</span></h1>
     <p>Crypto never sleeps, and neither do we. Regulators cracking down, whales making moves, new chains going live, exchanges launching and others shutting down &mdash; we&rsquo;re watching all of it, hour by hour, so you don&rsquo;t have to.</p>
-    <div class="wc-label"><span class="wc-dot"></span>Wallet Risk Check</div>
-    <form class="hero-search" action="/tools/wallet-check/" method="get" role="search" id="heroSearch">
-      <input type="text" name="q" id="heroQ" placeholder="Paste a wallet address or transaction hash" autocomplete="off" spellcheck="false" aria-label="Wallet address or transaction hash">
-      <button type="submit">Check</button>
-    </form>
-    <div class="detect" id="heroDetect"><span class="det-hint">Sanctions, hacks, scams and mixer exposure &middot; Ethereum &amp; all EVM chains, Bitcoin, Tron, Solana, Litecoin, Monero and more</span></div>
+    <div class="soon">
+      <span class="soon-badge">Coming soon</span>
+      <div class="soon-text"><b>Wallet Risk Check</b><span>Paste any address or transaction and see sanctions, hacks, scams and mixer exposure in seconds.</span></div>
+      <a href="#subscribe">Get notified &rarr;</a>
+    </div>
     <aside class="hero-side" aria-label="Mixer tracers">
       <div class="hero-side-h">Trace through mixers</div>
       <a href="/tools/tornado-tracer/"><b>Tornado Cash Tracer</b><span>Deposit &rarr; likely withdrawals by timing</span></a>
@@ -1218,15 +1221,6 @@
   function paint(){ btn.innerHTML = current()==="dark" ? SUN : MOON; }
   btn.addEventListener("click",function(){ var next=current()==="dark"?"light":"dark"; root.setAttribute("data-theme",next); try{localStorage.setItem("joc-theme",next);}catch(e){} paint(); });
   paint();
-})();
-</script>
-<script src="/tools/wallet-check/detect.js"></script>
-<script>
-(function(){
-  var q=document.getElementById("heroQ"), out=document.getElementById("heroDetect"), def=out.innerHTML;
-  if(!q||!window.JOCDetect) return;
-  q.addEventListener("input",function(){ var d=JOCDetect.detect(q.value); out.innerHTML = d ? JOCDetect.detectHtml(d) : def; });
-  document.getElementById("heroSearch").addEventListener("submit",function(e){ if(!q.value.trim()){ e.preventDefault(); q.focus(); } });
 })();
 </script>
 </body>

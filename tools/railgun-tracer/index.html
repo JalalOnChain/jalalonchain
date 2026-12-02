@@ -28,11 +28,11 @@
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "Railgun Tracer", "url": "https://jalalonchain.com/tools/railgun-tracer/", "applicationCategory": "Blockchain analysis tool", "description": "Look up an Ethereum address that deposited into Railgun and see which withdrawals of the same token match it by amount or came soon after it.", "publisher": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}}
 </script>
 <style>
-  :root{ --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; --bad:#B23B3B; --bad-soft:#F9E3E1; color-scheme: light; }
+  :root{ --btn-ink:#FFFFFF; --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; --bad:#B23B3B; --bad-soft:#F9E3E1; color-scheme: light; }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){ --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#34D399; --accent-soft:#0B2A20; --teal:#34D399; --teal-soft:#0B2A20; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
+    :root:not([data-theme="light"]){ --btn-ink:#06140E; --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#34D399; --accent-soft:#0B2A20; --teal:#34D399; --teal-soft:#0B2A20; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
   }
-  :root[data-theme="dark"]{ --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#34D399; --accent-soft:#0B2A20; --teal:#34D399; --teal-soft:#0B2A20; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
+  :root[data-theme="dark"]{ --btn-ink:#06140E; --bg:#0B1220; --surface:#121B2E; --border:#233047; --text:#E7ECF5; --text-muted:#93A1B8; --text-faint:#5C6B84; --accent:#34D399; --accent-soft:#0B2A20; --teal:#34D399; --teal-soft:#0B2A20; --bad:#E3897F; --bad-soft:#2E1A18; color-scheme: dark; }
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--bg); color:var(--text); font-family:"IBM Plex Sans",system-ui,sans-serif; line-height:1.6; }
   .wrap{ max-width:860px; margin:0 auto; padding:28px 20px 60px; }
@@ -50,7 +50,7 @@
   .search-row{ display:flex; gap:10px; flex-wrap:wrap; }
   #addrInput{ flex:1 1 320px; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:9px; padding:12px 14px; font-size:14px; font-family:"IBM Plex Mono",monospace; min-width:0; }
   #addrInput:focus{ outline:2px solid var(--teal); outline-offset:1px; }
-  #searchBtn{ background:var(--accent); color:#1a1200; border:none; border-radius:9px; padding:12px 22px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  #searchBtn{ background:var(--accent); color:var(--btn-ink); border:none; border-radius:9px; padding:12px 22px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer; white-space:nowrap; }
   #searchBtn:disabled{ opacity:.6; cursor:default; }
   #searchBtn:hover:not(:disabled){ filter:brightness(1.06); }
   .custom-range{ margin-top:14px; padding-top:14px; border-top:1px dashed var(--border); }
@@ -173,7 +173,7 @@
 (function(){
   "use strict";
 
-  // Same free Etherscan key as the Tornado Tracer (free tier: 5 req/sec, 100k req/day).
+  // Same free Etherscan key as the Tornado Cash Tracer (free tier: 5 req/sec, 100k req/day).
   var ETHERSCAN_API_KEY = "F4JZ76GDDH4HN1KDGZ9F3W532QAS46JCZ3";
   var ETHERSCAN_BASE = "https://api.etherscan.io/v2/api";
   var CHAIN_ID = "1"; // Ethereum mainnet

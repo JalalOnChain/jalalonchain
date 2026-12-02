@@ -1610,7 +1610,6 @@ def sync_sitemap(learn_items):
         (SITE_URL + "/", "hourly", "1.0"),
         (SITE_URL + "/learn/", "daily", "0.6"),
         (SITE_URL + "/tools/", "weekly", "0.7"),
-        (SITE_URL + "/tools/wallet-check/", "weekly", "0.8"),
         (SITE_URL + "/tools/tornado-tracer/", "weekly", "0.6"),
         (SITE_URL + "/tools/railgun-tracer/", "weekly", "0.6"),
     ]
@@ -1690,11 +1689,6 @@ def main():
     sync_hyperliquid()
     sync_sentiment()
     sync_dominance()
-    try:
-        from labels import sync_labels
-        sync_labels(DATA_DIR)
-    except Exception as e:
-        print(f"labels: failed: {e}")
 
 
 if __name__ == "__main__":

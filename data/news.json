@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-03T19:59:30Z",
+  "updatedAt": "2026-12-04T10:15:02Z",
   "items": [
+    {
+      "id": "news-1843b85dae64",
+      "title": "'Code Red': Coinbase CEO Orders Employees to Accelerate Post-Quantum Protections",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum",
+      "publishedAt": "2026-12-03T21:16:02Z",
+      "fetchedAt": "2026-12-04T10:15:01Z",
+      "summary": "Coinbase is making quantum-resistant security its top priority after a U.S. intelligence warning rattled crypto markets, despite CEO Brian Armstrong saying customer assets face no immediate threat from recent discoveries."
+    },
+    {
+      "id": "news-39ff6597beb7",
+      "title": "Zcash Pumps as Bitcoin Crashes, With a Quantum-Safe Upgrade Due in Weeks",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384534/zcash-pumps-bitcoin-crashes-quantum-safe-upgrade",
+      "publishedAt": "2026-12-03T20:36:28Z",
+      "fetchedAt": "2026-12-04T10:15:01Z",
+      "summary": "Zakura\u2019s proposed \u201cBonsai\u201d signature scheme, which developers reached broad consensus to deploy in December, sent ZEC up 17% even as Bitcoin plunged to a multi-year low on the same quantum fears."
+    },
     {
       "id": "news-60aa3b24e5cc",
       "title": "Elon Musk Says Bitcoin Is 'Safe for Now': What Does That Mean Exactly?",
@@ -40,6 +60,26 @@
       "publishedAt": "2026-12-03T16:58:47Z",
       "fetchedAt": "2026-12-03T19:59:30Z",
       "summary": "Bitcoin is suffering its sharpest daily sell-off in four years, breaking a historically significant support zone even as long-term holders accumulate at levels not seen since the FTX collapse."
+    },
+    {
+      "id": "news-63956643edc4",
+      "title": "This Week, Crypto Remembered What Its Name Means",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384485/this-week-crypto-remembered-what-its-name-means",
+      "publishedAt": "2026-12-03T16:31:02Z",
+      "fetchedAt": "2026-12-04T10:15:01Z",
+      "summary": "StarkWare CEO Eli Ben-Sasson on what Anthropic's lattice research and the NSA's warning mean for the field crypto is named after."
+    },
+    {
+      "id": "news-1d7b4e2c5b6a",
+      "title": "ApeCoin Drops to Record Low After ApeChain Exploit Conjures 268M APE",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384472/apecoin-drops-to-record-low-after-apechain-exploit-conjures-268m-ape",
+      "publishedAt": "2026-12-03T13:52:44Z",
+      "fetchedAt": "2026-12-04T10:15:01Z",
+      "summary": "An attacker doubled a balance of 1 APE 28 times in a single transaction, bridging out 138 million tokens before ApeChain was paused."
     },
     {
       "id": "news-c972b6c78b89",
@@ -1460,46 +1500,6 @@
       "publishedAt": "2026-11-13T11:33:44Z",
       "fetchedAt": "2026-11-13T11:33:44Z",
       "summary": "An international investigation supported by Europol and Eurojust has dismantled a criminal network suspected of importing cocaine into Europe from Ecuador and other Latin American countries. Investigators link the network to large quantities of seized cocaine, including a recent "
-    },
-    {
-      "id": "news-0aca7769f6e0",
-      "title": "Bitcoin Drops to $69K On 'Concentrated Liquidation' and 'Weakening' Demand",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383214/bitcoin-drops-to-69k-on-concentrated-liquidation-and-weakening-demand",
-      "publishedAt": "2026-11-13T11:20:44Z",
-      "fetchedAt": "2026-11-13T11:33:46Z",
-      "summary": "BTC dropped 5% on Friday, falling below $69,000. Experts say it was triggered by a \"concentrated liquidation\" and \"weakening\" demand."
-    },
-    {
-      "id": "news-82f66be228d6",
-      "title": "North Korea Stole $400 Million in Crypto Using Deepfake Video Calls, DOJ Says",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383208/north-korea-stole-400-million-crypto-deepfake-video-calls",
-      "publishedAt": "2026-11-12T22:06:03Z",
-      "fetchedAt": "2026-11-12T22:42:54Z",
-      "summary": "The FBI says the \u201cFaceStealer\u201d scheme uses prerecorded footage and AI deepfakes of trusted contacts to trick crypto workers into installing malware on video calls\u2014as the DOJ also moves to seize $1.2 billion from the Binance hack."
-    },
-    {
-      "id": "news-214fd0b6d35e",
-      "title": "Strategy Made $19.5 Billion in Profit. So Why Is MSCI Removing It From Stock Indexes?",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383204/why-msci-removing-bitcoin-treasury-strategy-stock-indexes",
-      "publishedAt": "2026-11-12T21:26:03Z",
-      "fetchedAt": "2026-11-12T22:42:54Z",
-      "summary": "Michael Saylor\u2019s Bitcoin giant is being excluded from major investment benchmarks, raising questions about what qualifies as a business\u2014and whether the decision could slow its Bitcoin buying."
-    },
-    {
-      "id": "news-af5892238706",
-      "title": "Why the Path to Quantum Resistance Runs Uphill for Bitcoin Wallet Makers",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383201/why-path-quantum-resistance-runs-uphill-bitcoin-wallet",
-      "publishedAt": "2026-11-12T20:36:03Z",
-      "fetchedAt": "2026-11-12T22:42:54Z",
-      "summary": "Trezor CTO Tom\u00e1\u0161 Su\u0161\u00e1nka explains the trade-offs of Bitcoin\u2019s leading post-quantum signature scheme."
     }
   ]
 }

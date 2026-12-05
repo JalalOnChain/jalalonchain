@@ -1,320 +1,293 @@
 {
-  "updatedAt": "2026-12-04T19:26:49Z",
+  "updatedAt": "2026-12-05T02:04:50Z",
   "items": [
     {
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price": 49283,
-      "change24h": -4.67422,
-      "volume24h": 82163590893,
-      "marketCapUsd": 991733577229,
+      "price": 43399,
+      "change24h": -17.39074,
+      "volume24h": 96879123815,
+      "marketCapUsd": 873187613393,
       "marketCapRank": 1
-    },
-    {
-      "symbol": "ETH",
-      "name": "Ethereum",
-      "price": 1554.16,
-      "change24h": -1.19854,
-      "volume24h": 24651907495,
-      "marketCapUsd": 190026014294,
-      "marketCapRank": 2
     },
     {
       "symbol": "USDT",
       "name": "Tether",
-      "price": 0.998846,
-      "change24h": -0.00414,
-      "volume24h": 105405213975,
-      "marketCapUsd": 172480683440,
+      "price": 0.998902,
+      "change24h": 0.02983,
+      "volume24h": 132172962214,
+      "marketCapUsd": 172488375587,
+      "marketCapRank": 2
+    },
+    {
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "price": 1365.56,
+      "change24h": -14.70382,
+      "volume24h": 34095038665,
+      "marketCapUsd": 166976437311,
       "marketCapRank": 3
     },
     {
       "symbol": "USDC",
       "name": "USDC",
-      "price": 0.999243,
-      "change24h": -0.00618,
-      "volume24h": 27242208389,
-      "marketCapUsd": 68255515103,
+      "price": 0.99944,
+      "change24h": 0.03972,
+      "volume24h": 34690026541,
+      "marketCapUsd": 68303093022,
       "marketCapRank": 4
     },
     {
       "symbol": "BNB",
       "name": "BNB",
-      "price": 485.86,
-      "change24h": -4.26409,
-      "volume24h": 1432356710,
-      "marketCapUsd": 63893519998,
+      "price": 422.63,
+      "change24h": -18.52892,
+      "volume24h": 2183448436,
+      "marketCapUsd": 55580145691,
       "marketCapRank": 5
     },
     {
       "symbol": "XRP",
       "name": "XRP",
-      "price": 0.780702,
-      "change24h": -7.00115,
-      "volume24h": 3289862611,
-      "marketCapUsd": 49585763371,
+      "price": 0.708519,
+      "change24h": -17.25769,
+      "volume24h": 4308716603,
+      "marketCapUsd": 45002704609,
       "marketCapRank": 6
     },
     {
       "symbol": "SOL",
       "name": "Solana",
-      "price": 62.74,
-      "change24h": -6.41955,
-      "volume24h": 6024227319,
-      "marketCapUsd": 37207706978,
+      "price": 55.19,
+      "change24h": -19.57101,
+      "volume24h": 8885699870,
+      "marketCapUsd": 32726023756,
       "marketCapRank": 7
     },
     {
       "symbol": "FIGR_HELOC",
       "name": "Figure Heloc",
-      "price": 1.036,
-      "change24h": -1.30381,
-      "volume24h": 147388828,
-      "marketCapUsd": 28670112127,
+      "price": 1.042,
+      "change24h": 0.49288,
+      "volume24h": 29561937,
+      "marketCapUsd": 28833590228,
       "marketCapRank": 8
     },
     {
       "symbol": "TRX",
       "name": "TRON",
-      "price": 0.273165,
-      "change24h": -2.84499,
-      "volume24h": 509878494,
-      "marketCapUsd": 25971792132,
+      "price": 0.264361,
+      "change24h": -6.2612,
+      "volume24h": 625483932,
+      "marketCapUsd": 25133131038,
       "marketCapRank": 9
     },
     {
       "symbol": "ZEC",
       "name": "Zcash",
-      "price": 941.43,
-      "change24h": 2.13844,
-      "volume24h": 1894467273,
-      "marketCapUsd": 16078106279,
+      "price": 814.91,
+      "change24h": -14.41493,
+      "volume24h": 1896299208,
+      "marketCapUsd": 13916980378,
       "marketCapRank": 10
     },
     {
       "symbol": "HYPE",
       "name": "Hyperliquid",
-      "price": 63.38,
-      "change24h": -1.85374,
-      "volume24h": 1753844962,
-      "marketCapUsd": 15055324525,
+      "price": 58.3,
+      "change24h": -9.81331,
+      "volume24h": 2040191414,
+      "marketCapUsd": 13853887705,
       "marketCapRank": 11
-    },
-    {
-      "symbol": "DOGE",
-      "name": "Dogecoin",
-      "price": 0.05424,
-      "change24h": -1.31794,
-      "volume24h": 727372496,
-      "marketCapUsd": 8516952599,
-      "marketCapRank": 12
     },
     {
       "symbol": "LEO",
       "name": "LEO Token",
-      "price": 9.18,
-      "change24h": 1.11517,
-      "volume24h": 934592,
-      "marketCapUsd": 8443044924,
+      "price": 8.89,
+      "change24h": -3.17429,
+      "volume24h": 1235036,
+      "marketCapUsd": 8177018635,
+      "marketCapRank": 12
+    },
+    {
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "price": 0.04453614,
+      "change24h": -21.72656,
+      "volume24h": 1205771133,
+      "marketCapUsd": 6993173651,
       "marketCapRank": 13
     },
     {
       "symbol": "USDS",
       "name": "USDS",
       "price": 1.0,
-      "change24h": -0.00309,
-      "volume24h": 473961233,
-      "marketCapUsd": 6956645430,
+      "change24h": -0.0054,
+      "volume24h": 676388052,
+      "marketCapUsd": 6872436158,
       "marketCapRank": 14
     },
     {
       "symbol": "LINK",
       "name": "Chainlink",
-      "price": 8.29,
-      "change24h": -2.10995,
-      "volume24h": 364148265,
-      "marketCapUsd": 6355842560,
+      "price": 7.26,
+      "change24h": -16.11705,
+      "volume24h": 540251276,
+      "marketCapUsd": 5567897257,
       "marketCapRank": 15
     },
     {
       "symbol": "WBT",
       "name": "WhiteBIT Coin",
-      "price": 51.09,
-      "change24h": -3.78365,
-      "volume24h": 494366276,
-      "marketCapUsd": 6055522886,
+      "price": 45.33,
+      "change24h": -15.96694,
+      "volume24h": 776243892,
+      "marketCapUsd": 5373853166,
       "marketCapRank": 16
     },
     {
       "symbol": "XMR",
       "name": "Monero",
-      "price": 316.11,
-      "change24h": -9.32683,
-      "volume24h": 80558978,
-      "marketCapUsd": 5955216559,
+      "price": 273.84,
+      "change24h": -23.11313,
+      "volume24h": 79894244,
+      "marketCapUsd": 5159113373,
       "marketCapRank": 17
-    },
-    {
-      "symbol": "ADA",
-      "name": "Cardano",
-      "price": 0.135851,
-      "change24h": -1.39795,
-      "volume24h": 409177210,
-      "marketCapUsd": 5103540386,
-      "marketCapRank": 18
     },
     {
       "symbol": "USDE",
       "name": "Ethena USDe",
-      "price": 0.998937,
-      "change24h": -0.00254,
-      "volume24h": 55091064,
-      "marketCapUsd": 4812064293,
+      "price": 0.998717,
+      "change24h": -0.00603,
+      "volume24h": 59852987,
+      "marketCapUsd": 4810940487,
+      "marketCapRank": 18
+    },
+    {
+      "symbol": "ADA",
+      "name": "Cardano",
+      "price": 0.115603,
+      "change24h": -18.48591,
+      "volume24h": 557249495,
+      "marketCapUsd": 4345645006,
       "marketCapRank": 19
     },
     {
       "symbol": "DAI",
       "name": "Dai",
-      "price": 0.999823,
-      "change24h": -0.01926,
-      "volume24h": 270307269,
-      "marketCapUsd": 4271892306,
+      "price": 0.999876,
+      "change24h": 0.00322,
+      "volume24h": 444618015,
+      "marketCapUsd": 4240243015,
       "marketCapRank": 20
-    },
-    {
-      "symbol": "NEAR",
-      "name": "NEAR Protocol",
-      "price": 3.21,
-      "change24h": -4.14934,
-      "volume24h": 1034293597,
-      "marketCapUsd": 4218005463,
-      "marketCapRank": 21
     },
     {
       "symbol": "XLM",
       "name": "Stellar",
-      "price": 0.110721,
-      "change24h": -4.00084,
-      "volume24h": 179993086,
-      "marketCapUsd": 3932131661,
+      "price": 0.101573,
+      "change24h": -12.91461,
+      "volume24h": 245383187,
+      "marketCapUsd": 3609066468,
+      "marketCapRank": 21
+    },
+    {
+      "symbol": "NEAR",
+      "name": "NEAR Protocol",
+      "price": 2.69,
+      "change24h": -22.63169,
+      "volume24h": 1284509742,
+      "marketCapUsd": 3539781501,
       "marketCapRank": 22
     },
     {
       "symbol": "BCH",
       "name": "Bitcoin Cash",
-      "price": 194.13,
-      "change24h": -3.63073,
-      "volume24h": 157885740,
-      "marketCapUsd": 3906926140,
+      "price": 166.13,
+      "change24h": -19.62898,
+      "volume24h": 197262389,
+      "marketCapUsd": 3343527820,
       "marketCapRank": 23
     },
     {
       "symbol": "XAUT",
       "name": "Tether Gold",
-      "price": 3762.34,
-      "change24h": 0.65173,
-      "volume24h": 276799593,
-      "marketCapUsd": 3043883899,
+      "price": 3751.28,
+      "change24h": 1.12031,
+      "volume24h": 353578066,
+      "marketCapUsd": 3034768407,
       "marketCapRank": 24
-    },
-    {
-      "symbol": "LTC",
-      "name": "Litecoin",
-      "price": 38.19,
-      "change24h": -4.48256,
-      "volume24h": 293890656,
-      "marketCapUsd": 2974435648,
-      "marketCapRank": 25
-    },
-    {
-      "symbol": "CC",
-      "name": "Canton",
-      "price": 0.071396,
-      "change24h": 0.35588,
-      "volume24h": 10511225,
-      "marketCapUsd": 2867783246,
-      "marketCapRank": 26
     },
     {
       "symbol": "BTW",
       "name": "Bitway",
-      "price": 2.89,
-      "change24h": 18.19296,
-      "volume24h": 46379355,
-      "marketCapUsd": 2865391238,
-      "marketCapRank": 27
+      "price": 2.92,
+      "change24h": 29.85752,
+      "volume24h": 52946239,
+      "marketCapUsd": 2917009365,
+      "marketCapRank": 25
     },
     {
       "symbol": "RLUSD",
       "name": "Ripple USD",
-      "price": 0.999867,
-      "change24h": -0.01516,
-      "volume24h": 566973494,
-      "marketCapUsd": 2802845340,
-      "marketCapRank": 28
+      "price": 0.999986,
+      "change24h": 0.00197,
+      "volume24h": 948596522,
+      "marketCapUsd": 2801737709,
+      "marketCapRank": 26
     },
     {
-      "symbol": "AVAX",
-      "name": "Avalanche",
-      "price": 5.98,
-      "change24h": -2.72164,
-      "volume24h": 267604746,
-      "marketCapUsd": 2674344314,
-      "marketCapRank": 29
-    },
-    {
-      "symbol": "SUI",
-      "name": "Sui",
-      "price": 0.613831,
-      "change24h": -2.9121,
-      "volume24h": 467189002,
-      "marketCapUsd": 2553630023,
-      "marketCapRank": 30
+      "symbol": "LTC",
+      "name": "Litecoin",
+      "price": 33.25,
+      "change24h": -17.31348,
+      "volume24h": 410606956,
+      "marketCapUsd": 2589895229,
+      "marketCapRank": 27
     },
     {
       "symbol": "USDG",
       "name": "Global Dollar",
       "price": 1.0,
-      "change24h": 0.00826,
-      "volume24h": 640182643,
-      "marketCapUsd": 2509179324,
-      "marketCapRank": 31
+      "change24h": 0.00647,
+      "volume24h": 753278798,
+      "marketCapUsd": 2509880246,
+      "marketCapRank": 28
     },
     {
-      "symbol": "UNI",
-      "name": "Uniswap",
-      "price": 4.11,
-      "change24h": -6.80297,
-      "volume24h": 542003737,
-      "marketCapUsd": 2495410224,
-      "marketCapRank": 32
+      "symbol": "CC",
+      "name": "Canton",
+      "price": 0.061741,
+      "change24h": -14.24452,
+      "volume24h": 11822099,
+      "marketCapUsd": 2479964134,
+      "marketCapRank": 29
     },
     {
       "symbol": "USDY",
       "name": "Ondo US Dollar Yield",
       "price": 1.16,
-      "change24h": 0.06811,
-      "volume24h": 3714561,
-      "marketCapUsd": 2376184835,
-      "marketCapRank": 33
+      "change24h": 0.04043,
+      "volume24h": 4092443,
+      "marketCapUsd": 2376942331,
+      "marketCapRank": 30
     },
     {
-      "symbol": "GRAM",
-      "name": "Gram (prev. Toncoin)",
-      "price": 0.794647,
-      "change24h": -7.84971,
-      "volume24h": 76380957,
-      "marketCapUsd": 2308332696,
-      "marketCapRank": 34
+      "symbol": "AVAX",
+      "name": "Avalanche",
+      "price": 5.25,
+      "change24h": -15.76255,
+      "volume24h": 363046606,
+      "marketCapUsd": 2345676284,
+      "marketCapRank": 31
     },
     {
       "symbol": "PYUSD",
       "name": "PayPal USD",
       "price": 1.0,
-      "change24h": 0.0133,
-      "volume24h": 174403772,
-      "marketCapUsd": 2251633885,
-      "marketCapRank": 35
+      "change24h": 0.00478,
+      "volume24h": 208121599,
+      "marketCapUsd": 2313347724,
+      "marketCapRank": 32
     },
     {
       "symbol": "USYC",
@@ -323,106 +296,79 @@
       "change24h": 0.03858,
       "volume24h": 0.0,
       "marketCapUsd": 2233908087,
-      "marketCapRank": 36
+      "marketCapRank": 33
+    },
+    {
+      "symbol": "SUI",
+      "name": "Sui",
+      "price": 0.534946,
+      "change24h": -18.75285,
+      "volume24h": 694096560,
+      "marketCapUsd": 2225184710,
+      "marketCapRank": 34
+    },
+    {
+      "symbol": "UNI",
+      "name": "Uniswap",
+      "price": 3.63,
+      "change24h": -20.01416,
+      "volume24h": 765650344,
+      "marketCapUsd": 2202951852,
+      "marketCapRank": 35
     },
     {
       "symbol": "EURSAFO",
       "name": "Spiko Amundi Overnight Swap Fund (EUR)",
       "price": 1.1,
-      "change24h": 0.12338,
+      "change24h": 0.18643,
       "volume24h": 0.0,
-      "marketCapUsd": 2179454731,
-      "marketCapRank": 37
+      "marketCapUsd": 2179431126,
+      "marketCapRank": 36
     },
     {
       "symbol": "USD1",
       "name": "USD1",
-      "price": 0.998646,
-      "change24h": -0.0224,
-      "volume24h": 1315629222,
-      "marketCapUsd": 2160103741,
+      "price": 0.9984,
+      "change24h": 0.00997,
+      "volume24h": 1637760601,
+      "marketCapUsd": 2152033616,
+      "marketCapRank": 37
+    },
+    {
+      "symbol": "GRAM",
+      "name": "Gram (prev. Toncoin)",
+      "price": 0.681429,
+      "change24h": -20.44898,
+      "volume24h": 115321018,
+      "marketCapUsd": 1978837956,
       "marketCapRank": 38
     },
     {
       "symbol": "HBAR",
       "name": "Hedera",
-      "price": 0.04688345,
-      "change24h": -5.53499,
-      "volume24h": 100126794,
-      "marketCapUsd": 2078417319,
+      "price": 0.04273368,
+      "change24h": -15.28539,
+      "volume24h": 153701945,
+      "marketCapUsd": 1894279744,
       "marketCapRank": 39
     },
     {
       "symbol": "SHIB",
       "name": "Shiba Inu",
-      "price": 3.31e-06,
-      "change24h": -3.48674,
-      "volume24h": 65939462,
-      "marketCapUsd": 1953369431,
+      "price": 2.87e-06,
+      "change24h": -18.5914,
+      "volume24h": 89960619,
+      "marketCapUsd": 1689049683,
       "marketCapRank": 40
-    },
-    {
-      "symbol": "TAO",
-      "name": "Bittensor",
-      "price": 163.25,
-      "change24h": -5.0526,
-      "volume24h": 144193409,
-      "marketCapUsd": 1915212697,
-      "marketCapRank": 41
-    },
-    {
-      "symbol": "QNT",
-      "name": "Quant",
-      "price": 126.49,
-      "change24h": -7.08503,
-      "volume24h": 46498575,
-      "marketCapUsd": 1842477390,
-      "marketCapRank": 42
-    },
-    {
-      "symbol": "CRO",
-      "name": "Cronos",
-      "price": 0.03453749,
-      "change24h": -0.80169,
-      "volume24h": 10332998,
-      "marketCapUsd": 1794601356,
-      "marketCapRank": 43
     },
     {
       "symbol": "PAXG",
       "name": "PAX Gold",
-      "price": 3760.0,
-      "change24h": 0.53293,
-      "volume24h": 200545826,
-      "marketCapUsd": 1681989689,
-      "marketCapRank": 44
-    },
-    {
-      "symbol": "OKB",
-      "name": "OKB",
-      "price": 79.54,
-      "change24h": -2.06533,
-      "volume24h": 28969028,
-      "marketCapUsd": 1670315631,
-      "marketCapRank": 45
-    },
-    {
-      "symbol": "USDF",
-      "name": "Falcon USD",
-      "price": 0.995518,
-      "change24h": -0.02188,
-      "volume24h": 1974790,
-      "marketCapUsd": 1651512512,
-      "marketCapRank": 46
-    },
-    {
-      "symbol": "U",
-      "name": "United Stables",
-      "price": 0.998574,
-      "change24h": -0.03425,
-      "volume24h": 331468846,
-      "marketCapUsd": 1605779525,
-      "marketCapRank": 47
+      "price": 3755.63,
+      "change24h": 1.23036,
+      "volume24h": 332982250,
+      "marketCapUsd": 1679909923,
+      "marketCapRank": 41
     },
     {
       "symbol": "BUIDL",
@@ -430,296 +376,323 @@
       "price": 1.0,
       "change24h": 0.0,
       "volume24h": 0.0,
-      "marketCapUsd": 1569859001,
+      "marketCapUsd": 1660326401,
+      "marketCapRank": 42
+    },
+    {
+      "symbol": "USDF",
+      "name": "Falcon USD",
+      "price": 0.995498,
+      "change24h": 0.01085,
+      "volume24h": 3016929,
+      "marketCapUsd": 1651466945,
+      "marketCapRank": 43
+    },
+    {
+      "symbol": "CRO",
+      "name": "Cronos",
+      "price": 0.03144241,
+      "change24h": -12.11649,
+      "volume24h": 11662465,
+      "marketCapUsd": 1634323656,
+      "marketCapRank": 44
+    },
+    {
+      "symbol": "QNT",
+      "name": "Quant",
+      "price": 112.2,
+      "change24h": -17.73261,
+      "volume24h": 69133025,
+      "marketCapUsd": 1633263184,
+      "marketCapRank": 45
+    },
+    {
+      "symbol": "TAO",
+      "name": "Bittensor",
+      "price": 138.26,
+      "change24h": -21.52531,
+      "volume24h": 224749891,
+      "marketCapUsd": 1622169166,
+      "marketCapRank": 46
+    },
+    {
+      "symbol": "U",
+      "name": "United Stables",
+      "price": 0.998776,
+      "change24h": 0.0555,
+      "volume24h": 448311103,
+      "marketCapUsd": 1606176775,
+      "marketCapRank": 47
+    },
+    {
+      "symbol": "OKB",
+      "name": "OKB",
+      "price": 71.23,
+      "change24h": -14.13374,
+      "volume24h": 50385977,
+      "marketCapUsd": 1495907841,
       "marketCapRank": 48
     },
     {
       "symbol": "OUSD",
       "name": "Open USD",
-      "price": 0.999272,
-      "change24h": 0.10185,
-      "volume24h": 3668630,
-      "marketCapUsd": 1469102896,
+      "price": 0.994149,
+      "change24h": -0.49097,
+      "volume24h": 3432739,
+      "marketCapUsd": 1480181695,
       "marketCapRank": 49
     },
     {
       "symbol": "USDD",
       "name": "USDD",
-      "price": 0.99587,
-      "change24h": -0.1479,
-      "volume24h": 3813891,
-      "marketCapUsd": 1388790499,
+      "price": 0.997286,
+      "change24h": 0.04887,
+      "volume24h": 4933296,
+      "marketCapUsd": 1366201884,
       "marketCapRank": 50
-    },
-    {
-      "symbol": "M",
-      "name": "MemeCore",
-      "price": 0.58543,
-      "change24h": -7.00822,
-      "volume24h": 1119207,
-      "marketCapUsd": 1349365881,
-      "marketCapRank": 51
-    },
-    {
-      "symbol": "AAVE",
-      "name": "Aave",
-      "price": 87.22,
-      "change24h": -3.24569,
-      "volume24h": 186900711,
-      "marketCapUsd": 1347046438,
-      "marketCapRank": 52
-    },
-    {
-      "symbol": "PEPE",
-      "name": "Pepe",
-      "price": 3.15e-06,
-      "change24h": -3.56959,
-      "volume24h": 449933587,
-      "marketCapUsd": 1327001825,
-      "marketCapRank": 53
     },
     {
       "symbol": "BFUSD",
       "name": "BFUSD",
-      "price": 0.998692,
-      "change24h": -0.00582,
-      "volume24h": 27986547,
-      "marketCapUsd": 1318289451,
+      "price": 0.998806,
+      "change24h": 0.03452,
+      "volume24h": 31432592,
+      "marketCapUsd": 1318423370,
+      "marketCapRank": 51
+    },
+    {
+      "symbol": "HTX",
+      "name": "HTX DAO",
+      "price": 1.28e-06,
+      "change24h": -6.29533,
+      "volume24h": 219057999,
+      "marketCapUsd": 1136200101,
+      "marketCapRank": 52
+    },
+    {
+      "symbol": "AAVE",
+      "name": "Aave",
+      "price": 73.49,
+      "change24h": -20.86962,
+      "volume24h": 251751842,
+      "marketCapUsd": 1135154989,
+      "marketCapRank": 53
+    },
+    {
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "price": 2.67e-06,
+      "change24h": -19.98392,
+      "volume24h": 561771245,
+      "marketCapUsd": 1122145441,
       "marketCapRank": 54
     },
     {
       "symbol": "ENA",
       "name": "Ethena",
-      "price": 0.095876,
-      "change24h": -2.35078,
-      "volume24h": 331533563,
-      "marketCapUsd": 1295520983,
+      "price": 0.081927,
+      "change24h": -20.05306,
+      "volume24h": 441756645,
+      "marketCapUsd": 1113691675,
       "marketCapRank": 55
-    },
-    {
-      "symbol": "ONDO",
-      "name": "Ondo",
-      "price": 0.249624,
-      "change24h": -4.07669,
-      "volume24h": 108128909,
-      "marketCapUsd": 1215555920,
-      "marketCapRank": 56
     },
     {
       "symbol": "JST",
       "name": "JUST",
-      "price": 0.146994,
-      "change24h": -2.41965,
-      "volume24h": 31023780,
-      "marketCapUsd": 1178842257,
+      "price": 0.133893,
+      "change24h": -9.67807,
+      "volume24h": 44300960,
+      "marketCapUsd": 1073554367,
+      "marketCapRank": 56
+    },
+    {
+      "symbol": "ONDO",
+      "name": "Ondo",
+      "price": 0.216,
+      "change24h": -19.45956,
+      "volume24h": 152403011,
+      "marketCapUsd": 1051775015,
       "marketCapRank": 57
     },
     {
-      "symbol": "HTX",
-      "name": "HTX DAO",
-      "price": 1.32e-06,
-      "change24h": -2.79065,
-      "volume24h": 178332132,
-      "marketCapUsd": 1173021203,
+      "symbol": "M",
+      "name": "MemeCore",
+      "price": 0.448059,
+      "change24h": -31.45804,
+      "volume24h": 1018133,
+      "marketCapUsd": 1032903695,
       "marketCapRank": 58
     },
     {
       "symbol": "VVV",
       "name": "Venice Token",
-      "price": 23.23,
-      "change24h": 6.36601,
-      "volume24h": 51148730,
-      "marketCapUsd": 1147006796,
+      "price": 20.59,
+      "change24h": -8.31238,
+      "volume24h": 67538714,
+      "marketCapUsd": 1016822662,
       "marketCapRank": 59
-    },
-    {
-      "symbol": "MORPHO",
-      "name": "Morpho",
-      "price": 1.62,
-      "change24h": 1.74182,
-      "volume24h": 23941138,
-      "marketCapUsd": 1145622645,
-      "marketCapRank": 60
     },
     {
       "symbol": "RAIN",
       "name": "Rain",
-      "price": 0.00159122,
-      "change24h": -15.43901,
-      "volume24h": 12608257,
-      "marketCapUsd": 1136759895,
-      "marketCapRank": 61
+      "price": 0.0014111,
+      "change24h": -23.17345,
+      "volume24h": 3671470,
+      "marketCapUsd": 1008102356,
+      "marketCapRank": 60
     },
     {
-      "symbol": "MNT",
-      "name": "Mantle",
-      "price": 0.341429,
-      "change24h": -4.07767,
-      "volume24h": 33127904,
-      "marketCapUsd": 1130372004,
-      "marketCapRank": 62
-    },
-    {
-      "symbol": "ASTER",
-      "name": "Aster",
-      "price": 0.400942,
-      "change24h": -0.48575,
-      "volume24h": 109462975,
-      "marketCapUsd": 1031602150,
-      "marketCapRank": 63
-    },
-    {
-      "symbol": "SKY",
-      "name": "Sky",
-      "price": 0.04278139,
-      "change24h": -9.11292,
-      "volume24h": 16309506,
-      "marketCapUsd": 993448479,
-      "marketCapRank": 64
-    },
-    {
-      "symbol": "DOT",
-      "name": "Polkadot",
-      "price": 0.577308,
-      "change24h": -9.38486,
-      "volume24h": 151686308,
-      "marketCapUsd": 989963815,
-      "marketCapRank": 65
-    },
-    {
-      "symbol": "BGB",
-      "name": "Bitget Token",
+      "symbol": "MORPHO",
+      "name": "Morpho",
       "price": 1.38,
-      "change24h": -3.10054,
-      "volume24h": 14283103,
-      "marketCapUsd": 967365780,
-      "marketCapRank": 66
-    },
-    {
-      "symbol": "ICP",
-      "name": "Internet Computer",
-      "price": 1.72,
-      "change24h": -6.23136,
-      "volume24h": 47381271,
-      "marketCapUsd": 963463889,
-      "marketCapRank": 67
+      "change24h": -14.76296,
+      "volume24h": 30349674,
+      "marketCapUsd": 977181111,
+      "marketCapRank": 61
     },
     {
       "symbol": "USDGO",
       "name": "USDGO",
       "price": 1.0,
-      "change24h": -0.00452,
-      "volume24h": 16765496,
-      "marketCapUsd": 955908111,
-      "marketCapRank": 68
+      "change24h": -0.00136,
+      "volume24h": 25661112,
+      "marketCapUsd": 955896504,
+      "marketCapRank": 62
     },
     {
-      "symbol": "PUMP",
-      "name": "Pump.fun",
-      "price": 0.00254082,
-      "change24h": -0.97481,
-      "volume24h": 96737745,
-      "marketCapUsd": 892002996,
-      "marketCapRank": 69
+      "symbol": "SKY",
+      "name": "Sky",
+      "price": 0.04021689,
+      "change24h": -15.66974,
+      "volume24h": 27193560,
+      "marketCapUsd": 935690715,
+      "marketCapRank": 63
     },
     {
-      "symbol": "ARB",
-      "name": "Arbitrum",
-      "price": 0.122644,
-      "change24h": 5.66606,
-      "volume24h": 130907468,
-      "marketCapUsd": 858608423,
-      "marketCapRank": 70
+      "symbol": "BGB",
+      "name": "Bitget Token",
+      "price": 1.31,
+      "change24h": -8.83683,
+      "volume24h": 18093262,
+      "marketCapUsd": 917944411,
+      "marketCapRank": 64
+    },
+    {
+      "symbol": "ASTER",
+      "name": "Aster",
+      "price": 0.347361,
+      "change24h": -12.92766,
+      "volume24h": 139117538,
+      "marketCapUsd": 894143944,
+      "marketCapRank": 65
     },
     {
       "symbol": "ALGO",
       "name": "Algorand",
-      "price": 0.091914,
-      "change24h": -7.6489,
-      "volume24h": 171704761,
-      "marketCapUsd": 834830825,
-      "marketCapRank": 71
+      "price": 0.098061,
+      "change24h": -0.86876,
+      "volume24h": 225907170,
+      "marketCapUsd": 890870155,
+      "marketCapRank": 66
     },
     {
-      "symbol": "WLD",
-      "name": "Worldcoin",
-      "price": 0.218209,
-      "change24h": -4.97032,
-      "volume24h": 123602448,
-      "marketCapUsd": 833221186,
-      "marketCapRank": 72
+      "symbol": "MNT",
+      "name": "Mantle",
+      "price": 0.256854,
+      "change24h": -28.58396,
+      "volume24h": 141822656,
+      "marketCapUsd": 850702659,
+      "marketCapRank": 67
     },
     {
-      "symbol": "NIGHT",
-      "name": "Midnight",
-      "price": 0.04949605,
-      "change24h": -1.80642,
-      "volume24h": 17757321,
-      "marketCapUsd": 821954949,
-      "marketCapRank": 73
+      "symbol": "DOT",
+      "name": "Polkadot",
+      "price": 0.490154,
+      "change24h": -22.54946,
+      "volume24h": 194202563,
+      "marketCapUsd": 840715335,
+      "marketCapRank": 68
     },
     {
-      "symbol": "ETC",
-      "name": "Ethereum Classic",
-      "price": 5.03,
-      "change24h": -4.72582,
-      "volume24h": 28504565,
-      "marketCapUsd": 801119104,
-      "marketCapRank": 74
+      "symbol": "ICP",
+      "name": "Internet Computer",
+      "price": 1.45,
+      "change24h": -22.515,
+      "volume24h": 77511112,
+      "marketCapUsd": 811841722,
+      "marketCapRank": 69
+    },
+    {
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "price": 0.00214103,
+      "change24h": -19.17771,
+      "volume24h": 158709918,
+      "marketCapUsd": 751445259,
+      "marketCapRank": 70
     },
     {
       "symbol": "PIEVERSE",
       "name": "Pieverse",
-      "price": 2.85,
-      "change24h": 9.35341,
-      "volume24h": 26400695,
-      "marketCapUsd": 782885137,
-      "marketCapRank": 75
+      "price": 2.71,
+      "change24h": 6.02209,
+      "volume24h": 29883461,
+      "marketCapUsd": 745608759,
+      "marketCapRank": 71
     },
     {
       "symbol": "GT",
       "name": "Gate",
-      "price": 6.42,
-      "change24h": -3.09099,
-      "volume24h": 11183704,
-      "marketCapUsd": 749693611,
-      "marketCapRank": 76
+      "price": 6.18,
+      "change24h": -8.17919,
+      "volume24h": 14397968,
+      "marketCapUsd": 723319094,
+      "marketCapRank": 73
     },
     {
-      "symbol": "JUP",
-      "name": "Jupiter",
-      "price": 0.221439,
-      "change24h": -0.39519,
-      "volume24h": 58064172,
-      "marketCapUsd": 734915181,
-      "marketCapRank": 77
-    },
-    {
-      "symbol": "KCS",
-      "name": "KuCoin",
-      "price": 5.14,
-      "change24h": -3.26669,
-      "volume24h": 20372180,
-      "marketCapUsd": 717086629,
-      "marketCapRank": 78
-    },
-    {
-      "symbol": "POL",
-      "name": "POL (ex-MATIC)",
-      "price": 0.066466,
-      "change24h": -1.19248,
-      "volume24h": 49513821,
-      "marketCapUsd": 708876965,
-      "marketCapRank": 79
+      "symbol": "NIGHT",
+      "name": "Midnight",
+      "price": 0.04353594,
+      "change24h": -12.9839,
+      "volume24h": 26849253,
+      "marketCapUsd": 723018713,
+      "marketCapRank": 72
     },
     {
       "symbol": "GHO",
       "name": "GHO",
-      "price": 0.998423,
-      "change24h": 0.01479,
-      "volume24h": 4735654,
-      "marketCapUsd": 697906114,
-      "marketCapRank": 80
+      "price": 0.999352,
+      "change24h": 0.15677,
+      "volume24h": 8522563,
+      "marketCapUsd": 698547246,
+      "marketCapRank": 74
+    },
+    {
+      "symbol": "WLD",
+      "name": "Worldcoin",
+      "price": 0.181468,
+      "change24h": -23.26059,
+      "volume24h": 164808612,
+      "marketCapUsd": 693087032,
+      "marketCapRank": 75
+    },
+    {
+      "symbol": "ETC",
+      "name": "Ethereum Classic",
+      "price": 4.31,
+      "change24h": -19.46647,
+      "volume24h": 39346604,
+      "marketCapUsd": 685480028,
+      "marketCapRank": 76
+    },
+    {
+      "symbol": "ARB",
+      "name": "Arbitrum",
+      "price": 0.095758,
+      "change24h": -20.70911,
+      "volume24h": 146306934,
+      "marketCapUsd": 670079580,
+      "marketCapRank": 77
     },
     {
       "symbol": "USTB",
@@ -727,26 +700,26 @@
       "price": 11.3,
       "change24h": 0.01036,
       "volume24h": 0.0,
-      "marketCapUsd": 656502174,
-      "marketCapRank": 81
+      "marketCapUsd": 650249575,
+      "marketCapRank": 78
     },
     {
-      "symbol": "RENDER",
-      "name": "Render",
-      "price": 1.16,
-      "change24h": -5.11414,
-      "volume24h": 37399657,
-      "marketCapUsd": 648067067,
-      "marketCapRank": 82
+      "symbol": "POL",
+      "name": "POL (ex-MATIC)",
+      "price": 0.059581,
+      "change24h": -13.34306,
+      "volume24h": 63917323,
+      "marketCapUsd": 635243620,
+      "marketCapRank": 79
     },
     {
-      "symbol": "KAS",
-      "name": "Kaspa",
-      "price": 0.02319526,
-      "change24h": -5.29903,
-      "volume24h": 12126802,
-      "marketCapUsd": 645652772,
-      "marketCapRank": 83
+      "symbol": "KCS",
+      "name": "KuCoin",
+      "price": 4.42,
+      "change24h": -16.9397,
+      "volume24h": 16224361,
+      "marketCapUsd": 617709229,
+      "marketCapRank": 80
     },
     {
       "symbol": "JAAA",
@@ -755,150 +728,177 @@
       "change24h": 0.01813,
       "volume24h": 0.0,
       "marketCapUsd": 612990381,
+      "marketCapRank": 81
+    },
+    {
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "price": 0.184041,
+      "change24h": -22.8611,
+      "volume24h": 62313262,
+      "marketCapUsd": 610898433,
+      "marketCapRank": 82
+    },
+    {
+      "symbol": "KAS",
+      "name": "Kaspa",
+      "price": 0.02106012,
+      "change24h": -15.29561,
+      "volume24h": 24352656,
+      "marketCapUsd": 586394072,
+      "marketCapRank": 83
+    },
+    {
+      "symbol": "RENDER",
+      "name": "Render",
+      "price": 0.999793,
+      "change24h": -19.0913,
+      "volume24h": 51097476,
+      "marketCapUsd": 556720204,
       "marketCapRank": 84
     },
     {
-      "symbol": "INJ",
-      "name": "Injective",
-      "price": 6.11,
-      "change24h": -0.85587,
-      "volume24h": 113254670,
-      "marketCapUsd": 610738082,
+      "symbol": "BDX",
+      "name": "Beldex",
+      "price": 0.069675,
+      "change24h": 1.17284,
+      "volume24h": 4821029,
+      "marketCapUsd": 548498095,
       "marketCapRank": 85
     },
     {
       "symbol": "PEARL",
       "name": "Pearl",
-      "price": 1.51,
-      "change24h": 5.14898,
-      "volume24h": 31726865,
-      "marketCapUsd": 600236992,
+      "price": 1.36,
+      "change24h": -13.42594,
+      "volume24h": 38029426,
+      "marketCapUsd": 543229863,
       "marketCapRank": 86
-    },
-    {
-      "symbol": "ATOM",
-      "name": "Cosmos Hub",
-      "price": 1.06,
-      "change24h": -2.5925,
-      "volume24h": 29650678,
-      "marketCapUsd": 578648310,
-      "marketCapRank": 87
-    },
-    {
-      "symbol": "LIT",
-      "name": "Lighter",
-      "price": 2.29,
-      "change24h": -6.25088,
-      "volume24h": 46787992,
-      "marketCapUsd": 572390165,
-      "marketCapRank": 88
-    },
-    {
-      "symbol": "PI",
-      "name": "Pi Network",
-      "price": 0.04812054,
-      "change24h": -2.30956,
-      "volume24h": 3821611,
-      "marketCapUsd": 549242331,
-      "marketCapRank": 89
-    },
-    {
-      "symbol": "BDX",
-      "name": "Beldex",
-      "price": 0.069663,
-      "change24h": 1.37979,
-      "volume24h": 5592770,
-      "marketCapUsd": 548165534,
-      "marketCapRank": 90
     },
     {
       "symbol": "USD0",
       "name": "Usual USD",
-      "price": 0.9986,
-      "change24h": -0.00589,
-      "volume24h": 1791600,
-      "marketCapUsd": 536536246,
-      "marketCapRank": 91
+      "price": 0.99824,
+      "change24h": -0.04038,
+      "volume24h": 14273282,
+      "marketCapUsd": 536236357,
+      "marketCapRank": 87
     },
     {
-      "symbol": "NEXO",
-      "name": "NEXO",
-      "price": 0.522671,
-      "change24h": -5.16946,
-      "volume24h": 5766427,
-      "marketCapUsd": 522814099,
-      "marketCapRank": 92
-    },
-    {
-      "symbol": "XDC",
-      "name": "XDC Network",
-      "price": 0.02569388,
-      "change24h": 6.55282,
-      "volume24h": 19964507,
-      "marketCapUsd": 512805749,
-      "marketCapRank": 93
+      "symbol": "PI",
+      "name": "Pi Network",
+      "price": 0.04442566,
+      "change24h": -11.04951,
+      "volume24h": 5767430,
+      "marketCapUsd": 507003880,
+      "marketCapRank": 88
     },
     {
       "symbol": "EURC",
       "name": "EURC",
       "price": 1.082,
-      "change24h": 0.10582,
-      "volume24h": 41667775,
-      "marketCapUsd": 503411029,
-      "marketCapRank": 94
+      "change24h": 0.15124,
+      "volume24h": 73703805,
+      "marketCapUsd": 505662944,
+      "marketCapRank": 89
+    },
+    {
+      "symbol": "ATOM",
+      "name": "Cosmos Hub",
+      "price": 0.920491,
+      "change24h": -17.60347,
+      "volume24h": 37304484,
+      "marketCapUsd": 502260621,
+      "marketCapRank": 90
+    },
+    {
+      "symbol": "LIT",
+      "name": "Lighter",
+      "price": 2.0,
+      "change24h": -19.11909,
+      "volume24h": 79090536,
+      "marketCapUsd": 499078810,
+      "marketCapRank": 91
     },
     {
       "symbol": "TUSD",
       "name": "TrueUSD",
-      "price": 0.998525,
-      "change24h": -0.0232,
-      "volume24h": 57224086,
-      "marketCapUsd": 493778625,
-      "marketCapRank": 95
+      "price": 0.998332,
+      "change24h": 0.00931,
+      "volume24h": 71332230,
+      "marketCapUsd": 493690465,
+      "marketCapRank": 92
+    },
+    {
+      "symbol": "INJ",
+      "name": "Injective",
+      "price": 4.85,
+      "change24h": -23.39735,
+      "volume24h": 163181795,
+      "marketCapUsd": 484599736,
+      "marketCapRank": 93
     },
     {
       "symbol": "EUTBL",
       "name": "Spiko EU T-Bills Money Market Fund",
       "price": 1.15,
-      "change24h": 0.1208,
+      "change24h": 0.17918,
       "volume24h": 0.0,
-      "marketCapUsd": 479106922,
-      "marketCapRank": 96
+      "marketCapUsd": 479101733,
+      "marketCapRank": 94
     },
     {
-      "symbol": "\u5e01\u5b89\u4eba\u751f",
-      "name": "\u5e01\u5b89\u4eba\u751f (BinanceLife)",
-      "price": 0.443004,
-      "change24h": 3.4868,
-      "volume24h": 4019880,
-      "marketCapUsd": 442992493,
-      "marketCapRank": 97
+      "symbol": "XDC",
+      "name": "XDC Network",
+      "price": 0.02341418,
+      "change24h": -1.87578,
+      "volume24h": 24599103,
+      "marketCapUsd": 467035293,
+      "marketCapRank": 95
+    },
+    {
+      "symbol": "NEXO",
+      "name": "NEXO",
+      "price": 0.454374,
+      "change24h": -19.28264,
+      "volume24h": 7507846,
+      "marketCapUsd": 454373988,
+      "marketCapRank": 96
     },
     {
       "symbol": "CAKE",
       "name": "PancakeSwap",
-      "price": 1.38,
-      "change24h": -3.29291,
-      "volume24h": 46184512,
-      "marketCapUsd": 435788779,
-      "marketCapRank": 98
+      "price": 1.22,
+      "change24h": -15.8668,
+      "volume24h": 60954797,
+      "marketCapUsd": 434670131,
+      "marketCapRank": 97
     },
     {
       "symbol": "SOFID",
       "name": "SoFiUSD",
-      "price": 0.999355,
-      "change24h": 0.01208,
-      "volume24h": 156420697,
-      "marketCapUsd": 404234796,
+      "price": 0.999179,
+      "change24h": 0.01928,
+      "volume24h": 270960728,
+      "marketCapUsd": 407828725,
+      "marketCapRank": 98
+    },
+    {
+      "symbol": "\u5e01\u5b89\u4eba\u751f",
+      "name": "\u5e01\u5b89\u4eba\u751f (BinanceLife)",
+      "price": 0.403768,
+      "change24h": -9.8279,
+      "volume24h": 7093723,
+      "marketCapUsd": 403768128,
       "marketCapRank": 99
     },
     {
-      "symbol": "STX",
-      "name": "Stacks",
-      "price": 0.213823,
-      "change24h": -8.89216,
-      "volume24h": 16105356,
-      "marketCapUsd": 403744919,
+      "symbol": "HASH",
+      "name": "Provenance Blockchain",
+      "price": 0.00649754,
+      "change24h": 22.37867,
+      "volume24h": 74019,
+      "marketCapUsd": 396136674,
       "marketCapRank": 100
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T02:04:46Z",
+  "updatedAt": "2026-12-05T10:39:05Z",
   "items": [
     {
       "id": "news-d474ab42afda",
@@ -102,6 +102,16 @@
       "summary": "The NSA forced Bitcoin core devs' hands, now moving up their post quantum timeline; plus Vitalik, Justin Drake and Brian Armstrong weigh in."
     },
     {
+      "id": "news-96afa7b3e548",
+      "title": "Metaplanet Could Sell 15% of Its Bitcoin, Ditches 100,000 BTC Target",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384545/metaplanet-could-sell-15-of-its-bitcoin-ditches-100000-btc-target",
+      "publishedAt": "2026-12-04T12:27:35Z",
+      "fetchedAt": "2026-12-05T10:39:05Z",
+      "summary": "The Tokyo-listed Bitcoin treasury firm says it may sell part of its stack to fund share buybacks, as Bitcoin slumps to two-year lows."
+    },
+    {
       "id": "news-1843b85dae64",
       "title": "'Code Red': Coinbase CEO Orders Employees to Accelerate Post-Quantum Protections",
       "source": "Decrypt",
@@ -180,6 +190,36 @@
       "publishedAt": "2026-12-03T13:52:44Z",
       "fetchedAt": "2026-12-04T10:15:01Z",
       "summary": "An attacker doubled a balance of 1 APE 28 times in a single transaction, bridging out 138 million tokens before ApeChain was paused."
+    },
+    {
+      "id": "news-1ee73a6c3fdc",
+      "title": "Morning Minute: Bitcoin Plummets as The NSA Warns Post-Quantum Crypto Needed Now",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384468/morning-minute-bitcoin-plummets-as-the-nsa-warns-post-quantum-crypto-needed-now",
+      "publishedAt": "2026-12-03T13:19:41Z",
+      "fetchedAt": "2026-12-05T10:39:05Z",
+      "summary": "Bitcoin has fallen 15% overnight to new multi-year lows in the wake of the latest warning about AI-powered threats to cryptography."
+    },
+    {
+      "id": "news-6e1245612b0c",
+      "title": "Ethereum's Vitalik Buterin Criticizes 'Vagueposting' Over AI Threats to Cryptography",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384466/vitalik-buterin-criticizes-vagueposting-over-ai-threats-to-cryptography",
+      "publishedAt": "2026-12-03T11:28:20Z",
+      "fetchedAt": "2026-12-05T10:39:05Z",
+      "summary": "The Ethereum co-founder said researchers should publish their findings openly, or at least say which algorithms are affected."
+    },
+    {
+      "id": "news-dc2bba0130fa",
+      "title": "Algorand Rallies Double-Digits as Fears of AI Threat to Encryption Rattle Crypto",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384463/algorand-rallies-double-digits-as-fears-of-ai-threat-to-encryption-rattle-crypto",
+      "publishedAt": "2026-12-03T11:11:40Z",
+      "fetchedAt": "2026-12-05T10:39:05Z",
+      "summary": "ALGO rallied against a falling market after U.S. agencies and tech giants urged a faster switch to quantum-resistant cryptography."
     },
     {
       "id": "news-c972b6c78b89",
@@ -1460,46 +1500,6 @@
       "publishedAt": "2026-11-15T16:01:02Z",
       "fetchedAt": "2026-11-15T17:05:30Z",
       "summary": "From Goldman and Citi\u2019s $270 million \u201cProject Faro\u201d to SoFi, Anchorage, Mastercard, Visa and Circle, traditional finance is racing to claim the onchain dollar once dominated by Tether and Circle."
-    },
-    {
-      "id": "news-cb033f6373d5",
-      "title": "Bitcoin ETFs Lose $2.1 Billion in November as Outflow Streak Hits Seven Days",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383282/bitcoin-etfs-lose-2-1-billion-november-outflow-streak-seven-days",
-      "publishedAt": "2026-11-15T14:01:02Z",
-      "fetchedAt": "2026-11-15T17:05:30Z",
-      "summary": "Spot Bitcoin ETFs shed $185.4 million on Friday, their seventh straight day of outflows, pushing November losses to about $2.1 billion as Bitcoin fell toward $64,000."
-    },
-    {
-      "id": "news-9e1ccdec3008",
-      "title": "What Is Canton Network? The Privacy Blockchain Built for Wall Street",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/resources/what-is-canton-network-the-privacy-blockchain-built-for-wall-street",
-      "publishedAt": "2026-11-14T16:01:02Z",
-      "fetchedAt": "2026-11-14T19:09:16Z",
-      "summary": "Canton Network is a privacy-enabled blockchain built for banks and tokenized assets. Here's how it works and what Canton Coin (CC) does."
-    },
-    {
-      "id": "news-2498c92e2cdc",
-      "title": "OpenAI Launches ChatGPT Wallet to Let AI Agents Shop\u2014Without Crypto",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383278/openai-chatgpt-wallet-ai-agents-shop-without-crypto",
-      "publishedAt": "2026-11-14T14:01:02Z",
-      "fetchedAt": "2026-11-14T14:07:16Z",
-      "summary": "OpenAI\u2019s new wallet lets AI agents buy products using ordinary cards, challenging crypto payment tools from Coinbase and Circle as companies compete to control everyday online shopping by autonomous software."
-    },
-    {
-      "id": "news-baa1511c10cb",
-      "title": "FCA encourages former Verus Financial Services Limited customers to check if they can claim with FSCS",
-      "source": "UK FCA",
-      "category": "enforcement",
-      "link": "https://www.fca.org.uk/news/news-stories/fca-encourages-former-verus-financial-services-limited-customers-check-if-they-can-claim-fscs",
-      "publishedAt": "2026-11-14T07:01:27Z",
-      "fetchedAt": "2026-11-14T07:01:27Z",
-      "summary": "Compensation may be available to former Verus customers through the Financial Services Compensation Scheme (FSCS), subject to assessment.\n\nIf you were a customer of Verus Financial Services Limited, you can now check to see if you can claim for compensation on the FSCS website. T"
     }
   ]
 }

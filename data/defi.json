@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T10:39:09Z",
+  "updatedAt": "2026-12-05T18:58:05Z",
   "items": [
     {
       "id": "defi-54acb9696ee2",
@@ -9,10 +9,10 @@
       "chains": [
         "Tron"
       ],
-      "tvlUsd": 2561535864.54,
-      "change1d": -6.893175937813922,
+      "tvlUsd": 2540963028.86,
+      "change1d": -7.8155090709612836,
       "listedAt": "2026-09-23T04:25:28Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.justlend.org/strx?lang=en-US"
     },
     {
@@ -23,10 +23,10 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 1351823987.83,
-      "change1d": -6.236853569134524,
+      "tvlUsd": 1356194209.04,
+      "change1d": -5.71790575698499,
       "listedAt": "2026-10-21T09:50:13Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.hyperliquid.xyz/earn"
     },
     {
@@ -38,10 +38,10 @@
         "Ethereum",
         "Optimism"
       ],
-      "tvlUsd": 417569199.72,
-      "change1d": -7.413694291743525,
+      "tvlUsd": 408953964.39,
+      "change1d": -9.132712845406573,
       "listedAt": "2026-09-30T21:35:01Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://nonce-capital.xyz/"
     },
     {
@@ -52,11 +52,25 @@
       "chains": [
         "Bittensor"
       ],
-      "tvlUsd": 249367233.21,
-      "change1d": -11.583410154139571,
+      "tvlUsd": 243513208.64,
+      "change1d": -11.897258252249514,
       "listedAt": "2026-09-19T02:25:23Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://bittensor.com"
+    },
+    {
+      "id": "defi-623de423b7fc",
+      "name": "SunSwap V4",
+      "symbol": "SUN",
+      "category": "Dexs",
+      "chains": [
+        "Tron"
+      ],
+      "tvlUsd": 143858322.31,
+      "change1d": 29.57398196342632,
+      "listedAt": "2026-10-08T21:00:05Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://sun.io"
     },
     {
       "id": "defi-2a874c15c1a1",
@@ -66,10 +80,10 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 138900009.14,
-      "change1d": -3.5285274029283613,
+      "tvlUsd": 139533639.53,
+      "change1d": -3.517555531184101,
       "listedAt": "2026-10-08T10:18:53Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.derive.xyz"
     },
     {
@@ -80,25 +94,11 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 130680271.19,
-      "change1d": -4.58821505754274,
+      "tvlUsd": 130681610.31,
+      "change1d": -4.6091350364557115,
       "listedAt": "2026-09-10T00:48:33Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.theo.xyz/"
-    },
-    {
-      "id": "defi-623de423b7fc",
-      "name": "SunSwap V4",
-      "symbol": "SUN",
-      "category": "Dexs",
-      "chains": [
-        "Tron"
-      ],
-      "tvlUsd": 104558126.51,
-      "change1d": -5.539843746844724,
-      "listedAt": "2026-10-08T21:00:05Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://sun.io"
     },
     {
       "id": "defi-05f57cde1f69",
@@ -111,10 +111,10 @@
         "Robinhood Chain",
         "Arbitrum"
       ],
-      "tvlUsd": 101837985.79,
-      "change1d": -9.187147102754139,
+      "tvlUsd": 92391587.19,
+      "change1d": -16.166823101219933,
       "listedAt": "2026-09-18T20:57:27Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://aero.xyz/"
     },
     {
@@ -126,10 +126,10 @@
         "Arbitrum",
         "Morph"
       ],
-      "tvlUsd": 87591779.78,
-      "change1d": 0.7634744985355297,
+      "tvlUsd": 87921616.03,
+      "change1d": 0.9962610868840613,
       "listedAt": "2026-09-29T21:26:47Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://popdex.xyz/"
     },
     {
@@ -140,10 +140,10 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 77662019.61,
-      "change1d": 0.007814780682366518,
+      "tvlUsd": 77664257.14,
+      "change1d": 0.0028252739687815165,
       "listedAt": "2026-09-30T23:57:21Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://shiftdefi.com/"
     },
     {
@@ -157,7 +157,7 @@
       "tvlUsd": 76303878.55,
       "change1d": 0.017095244359552453,
       "listedAt": "2026-10-21T10:01:41Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.lighter.xyz"
     },
     {
@@ -168,10 +168,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 55857156.98,
-      "change1d": -78.45265521665391,
+      "tvlUsd": 55691936.11,
+      "change1d": -77.68138714403185,
       "listedAt": "2026-09-30T22:00:32Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://www.forwardindustries.com/"
     },
     {
@@ -182,11 +182,39 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 39291799.92,
-      "change1d": -12.25782752484848,
+      "tvlUsd": 40032932.82,
+      "change1d": -4.968550455247893,
       "listedAt": "2026-11-09T23:03:21Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://elysium.kinetiq.xyz"
+    },
+    {
+      "id": "defi-799769789c41",
+      "name": "CommunityV3",
+      "symbol": "-",
+      "category": "Dexs",
+      "chains": [
+        "Ethereum"
+      ],
+      "tvlUsd": 36204761.92,
+      "change1d": -1.7830700228564353,
+      "listedAt": "2026-10-19T17:25:02Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://defillama.com/protocol/communityv3"
+    },
+    {
+      "id": "defi-1033194a8ca9",
+      "name": "Lista Launchpool Staking",
+      "symbol": "LISTA",
+      "category": "Yield",
+      "chains": [
+        "Binance"
+      ],
+      "tvlUsd": 33651159.26,
+      "change1d": -15.301816940011719,
+      "listedAt": "2026-11-30T19:02:07Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://lista.org"
     },
     {
       "id": "defi-c521ec9e499a",
@@ -199,39 +227,27 @@
         "Arbitrum",
         "Ethereum"
       ],
-      "tvlUsd": 36224927.18,
-      "change1d": -11.88256671746494,
+      "tvlUsd": 32550222.3,
+      "change1d": -21.144731189168382,
       "listedAt": "2026-10-20T20:46:47Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://aero.xyz/"
     },
     {
-      "id": "defi-799769789c41",
-      "name": "CommunityV3",
+      "id": "defi-26815c372197",
+      "name": "Drakewell USDdw",
       "symbol": "-",
-      "category": "Dexs",
+      "category": "Basis Trading",
       "chains": [
-        "Ethereum"
+        "Arbitrum",
+        "Ethereum",
+        "Aleo"
       ],
-      "tvlUsd": 36208165.17,
-      "change1d": -1.933818220291485,
-      "listedAt": "2026-10-19T17:25:02Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://defillama.com/protocol/communityv3"
-    },
-    {
-      "id": "defi-1033194a8ca9",
-      "name": "Lista Launchpool Staking",
-      "symbol": "LISTA",
-      "category": "Yield",
-      "chains": [
-        "Binance"
-      ],
-      "tvlUsd": 34118482.32,
-      "change1d": -14.535419553159727,
-      "listedAt": "2026-11-30T19:02:07Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://lista.org"
+      "tvlUsd": 29760574.41,
+      "change1d": 0.01920564848390427,
+      "listedAt": "2026-10-02T14:08:52Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://drakewell.fi"
     },
     {
       "id": "defi-788226df4acd",
@@ -244,27 +260,11 @@
         "Robinhood Chain",
         "Base"
       ],
-      "tvlUsd": 30349692.87,
-      "change1d": -10.495536545548674,
+      "tvlUsd": 29545322.87,
+      "change1d": -11.594468563624801,
       "listedAt": "2026-10-12T23:19:47Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://www.metric.xyz/"
-    },
-    {
-      "id": "defi-26815c372197",
-      "name": "Drakewell USDdw",
-      "symbol": "-",
-      "category": "Basis Trading",
-      "chains": [
-        "Arbitrum",
-        "Ethereum",
-        "Aleo"
-      ],
-      "tvlUsd": 29763826.46,
-      "change1d": 0.049362965687606675,
-      "listedAt": "2026-10-02T14:08:52Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://drakewell.fi"
     },
     {
       "id": "defi-8a9463b6964a",
@@ -274,25 +274,11 @@
       "chains": [
         "Avalanche"
       ],
-      "tvlUsd": 23840179.08,
-      "change1d": 0.7166215559488762,
+      "tvlUsd": 23751321.07,
+      "change1d": 0.1337156424419561,
       "listedAt": "2026-09-29T14:25:52Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://pay.ethena.fi/"
-    },
-    {
-      "id": "defi-d7d273f830ea",
-      "name": "Pacifica",
-      "symbol": "-",
-      "category": "Derivatives",
-      "chains": [
-        "Solana"
-      ],
-      "tvlUsd": 20670800.02,
-      "change1d": -1.7091001462754036,
-      "listedAt": "2026-10-13T06:55:00Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://app.pacifica.fi"
     },
     {
       "id": "defi-e51ef7c547a6",
@@ -302,11 +288,25 @@
       "chains": [
         "Polygon"
       ],
-      "tvlUsd": 20663236.22,
-      "change1d": -0.19061527412932833,
+      "tvlUsd": 20663237.18,
+      "change1d": -0.2220397448425615,
       "listedAt": "2026-10-21T22:08:13Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://lend.rnt.finance/"
+    },
+    {
+      "id": "defi-d7d273f830ea",
+      "name": "Pacifica",
+      "symbol": "-",
+      "category": "Derivatives",
+      "chains": [
+        "Solana"
+      ],
+      "tvlUsd": 20349989.98,
+      "change1d": -3.1492535366557064,
+      "listedAt": "2026-10-13T06:55:00Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://app.pacifica.fi"
     },
     {
       "id": "defi-1cb42f39651f",
@@ -316,25 +316,11 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 18498917.15,
-      "change1d": 0.7112689176017142,
+      "tvlUsd": 18854474.36,
+      "change1d": 2.2340657303520572,
       "listedAt": "2026-10-09T07:42:31Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://papertrade.xyz"
-    },
-    {
-      "id": "defi-ae7670285205",
-      "name": "NEMO Trading",
-      "symbol": "-",
-      "category": "Risk Curators",
-      "chains": [
-        "Ethereum"
-      ],
-      "tvlUsd": 18362253.88,
-      "change1d": -3.2877674746652588,
-      "listedAt": "2026-09-19T02:31:47Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://nemo.trading/"
     },
     {
       "id": "defi-6d055488bab0",
@@ -347,10 +333,10 @@
         "Base",
         "Arbitrum"
       ],
-      "tvlUsd": 18354699.77,
-      "change1d": -22.780361545901528,
+      "tvlUsd": 18184024.92,
+      "change1d": -23.414920751121272,
       "listedAt": "2026-11-11T01:01:54Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.pendle.finance/trade/loop/"
     },
     {
@@ -361,11 +347,25 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 18064430.62,
-      "change1d": -14.866076896919509,
+      "tvlUsd": 18108898.42,
+      "change1d": -11.267672391406862,
       "listedAt": "2026-09-30T22:01:07Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://www.definity.finance/"
+    },
+    {
+      "id": "defi-ae7670285205",
+      "name": "NEMO Trading",
+      "symbol": "-",
+      "category": "Risk Curators",
+      "chains": [
+        "Ethereum"
+      ],
+      "tvlUsd": 17984313.64,
+      "change1d": -5.351960600143684,
+      "listedAt": "2026-09-19T02:31:47Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://nemo.trading/"
     },
     {
       "id": "defi-7a006f9d0c2a",
@@ -375,10 +375,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 14477363.66,
-      "change1d": -14.88840018854198,
+      "tvlUsd": 14374161.2,
+      "change1d": -12.113930980648021,
       "listedAt": "2026-09-17T17:49:17Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://japansol.com/"
     },
     {
@@ -389,10 +389,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 10387450.1,
-      "change1d": -14.46739351407264,
+      "tvlUsd": 9962800.13,
+      "change1d": -15.128773020288378,
       "listedAt": "2026-09-19T02:31:55Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://stake.raiku.com"
     },
     {
@@ -403,10 +403,10 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 8540807.53,
-      "change1d": -9.992611220386152,
+      "tvlUsd": 8505696.23,
+      "change1d": -8.751472838101307,
       "listedAt": "2026-11-12T17:52:32Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://www.swanusd.com/"
     },
     {
@@ -417,10 +417,10 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 7315210.71,
-      "change1d": -6.198056793508968,
+      "tvlUsd": 7225909.6,
+      "change1d": -7.947177490838982,
       "listedAt": "2026-10-30T21:45:38Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://app.valantis.xyz"
     },
     {
@@ -432,10 +432,10 @@
         "Ethereum",
         "Solana"
       ],
-      "tvlUsd": 6557064.3,
-      "change1d": 0.38404374455977575,
+      "tvlUsd": 6563204.18,
+      "change1d": 0.35357896637673036,
       "listedAt": "2026-10-27T22:02:14Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://mezz.finance/"
     },
     {
@@ -447,10 +447,10 @@
         "Sui",
         "Ethereum"
       ],
-      "tvlUsd": 6041370.69,
-      "change1d": -4.540884124413424,
+      "tvlUsd": 5468760.58,
+      "change1d": -12.635631304649934,
       "listedAt": "2026-10-28T17:56:28Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://www.naviprotocol.io/"
     },
     {
@@ -461,25 +461,25 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 5194729.98,
-      "change1d": -1.9258865896769066,
+      "tvlUsd": 5190955.18,
+      "change1d": -1.3336966966194552,
       "listedAt": "2026-09-30T16:43:15Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://loop.sl"
     },
     {
-      "id": "defi-c45398e50fb6",
-      "name": "Vesper V2",
-      "symbol": "VSP",
-      "category": "Yield Aggregator",
+      "id": "defi-c9bfb0a0846b",
+      "name": "Kamui Finance",
+      "symbol": "-",
+      "category": "RWA",
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 4666282.44,
-      "change1d": -29.34545868194995,
-      "listedAt": "2026-11-07T02:12:35Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://vesper.finance/"
+      "tvlUsd": 4418095.48,
+      "change1d": 0.011467498241941598,
+      "listedAt": "2026-09-14T18:58:02Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://kamui.finance"
     },
     {
       "id": "defi-ef59befedeca",
@@ -490,25 +490,11 @@
         "Ethereum",
         "Arbitrum"
       ],
-      "tvlUsd": 4439758.47,
-      "change1d": -6.986288825644962,
+      "tvlUsd": 4334436.96,
+      "change1d": -9.51958539793523,
       "listedAt": "2026-09-10T23:24:15Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://dammcap.finance/"
-    },
-    {
-      "id": "defi-c9bfb0a0846b",
-      "name": "Kamui Finance",
-      "symbol": "-",
-      "category": "RWA",
-      "chains": [
-        "Ethereum"
-      ],
-      "tvlUsd": 4417629.64,
-      "change1d": 0.03917282764720653,
-      "listedAt": "2026-09-14T18:58:02Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://kamui.finance"
     },
     {
       "id": "defi-68abe985d416",
@@ -518,10 +504,10 @@
       "chains": [
         "Soneium"
       ],
-      "tvlUsd": 4292463.61,
-      "change1d": 0.009884040602585742,
+      "tvlUsd": 4292610.9,
+      "change1d": 0.009512738695164558,
       "listedAt": "2026-10-21T23:11:02Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://usd.startale.com/"
     },
     {
@@ -532,25 +518,11 @@
       "chains": [
         "Pharos"
       ],
-      "tvlUsd": 3452281.19,
-      "change1d": -13.67644400589954,
+      "tvlUsd": 3693987.48,
+      "change1d": -6.304935978984389,
       "listedAt": "2026-10-29T17:12:54Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://faroo.xyz/"
-    },
-    {
-      "id": "defi-4cf705a18b19",
-      "name": "Monarq",
-      "symbol": "-",
-      "category": "Risk Curators",
-      "chains": [
-        "Flare"
-      ],
-      "tvlUsd": 3359625.96,
-      "change1d": -10.516686838426054,
-      "listedAt": "2026-09-08T03:32:39Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
-      "link": "https://www.monarq-am.com/"
     },
     {
       "id": "defi-0099db097eb7",
@@ -560,11 +532,25 @@
       "chains": [
         "Xphere"
       ],
-      "tvlUsd": 3288736.76,
-      "change1d": -2.7584121555951384,
+      "tvlUsd": 3349828.18,
+      "change1d": -2.076505827892774,
       "listedAt": "2026-10-01T17:06:54Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://defillama.com/protocol/faiyah-staking"
+    },
+    {
+      "id": "defi-4cf705a18b19",
+      "name": "Monarq",
+      "symbol": "-",
+      "category": "Risk Curators",
+      "chains": [
+        "Flare"
+      ],
+      "tvlUsd": 3309938.54,
+      "change1d": -7.747913052590832,
+      "listedAt": "2026-09-08T03:32:39Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://www.monarq-am.com/"
     },
     {
       "id": "defi-9d33fc210f31",
@@ -574,11 +560,25 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 3280708.24,
-      "change1d": 0.024060683081756906,
+      "tvlUsd": 3280710.71,
+      "change1d": 0.009869973994810266,
       "listedAt": "2026-09-07T20:13:37Z",
-      "fetchedAt": "2026-12-05T10:39:09Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
       "link": "https://1212.capital/"
+    },
+    {
+      "id": "defi-0d359e4448ca",
+      "name": "SundaeSwap V4",
+      "symbol": "SUNDAE",
+      "category": "Dexs",
+      "chains": [
+        "Cardano"
+      ],
+      "tvlUsd": 3126630.02,
+      "change1d": -0.5137295271155295,
+      "listedAt": "2026-10-02T10:49:10Z",
+      "fetchedAt": "2026-12-05T18:58:05Z",
+      "link": "https://sundae.fi/"
     }
   ]
 }

@@ -1,6 +1,36 @@
 {
-  "updatedAt": "2026-12-06T08:50:38Z",
+  "updatedAt": "2026-12-06T17:51:02Z",
   "items": [
+    {
+      "id": "news-77ecc9100d51",
+      "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today\u2014With a Laptop",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
+      "publishedAt": "2026-12-06T16:01:03Z",
+      "fetchedAt": "2026-12-06T17:51:01Z",
+      "summary": "Espresso Systems unveiled an experimental method that it says lets Bitcoin holders lock coins against future quantum attacks without a network upgrade."
+    },
+    {
+      "id": "news-5b50b02dee3c",
+      "title": "Tornado Cash Users Told to 'Calmly' Withdraw Funds as Ethereum Foundation Flags BN254 Flaw",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw",
+      "publishedAt": "2026-12-06T15:18:20Z",
+      "fetchedAt": "2026-12-06T17:51:01Z",
+      "summary": "The Ethereum Foundation says a curve used by Tornado Cash and other privacy tools is insecure, even against non-quantum attackers."
+    },
+    {
+      "id": "news-38ab7f46361a",
+      "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
+      "publishedAt": "2026-12-06T11:37:58Z",
+      "fetchedAt": "2026-12-06T17:51:01Z",
+      "summary": "The AI firms say their discoveries don't affect post-quantum standards, as Bitcoin holders lock in a record $9 billion in losses in two days."
+    },
     {
       "id": "news-ed1c9590cd43",
       "title": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don\u2019t Really Know",
@@ -1470,36 +1500,6 @@
       "publishedAt": "2026-11-16T21:16:03Z",
       "fetchedAt": "2026-11-17T02:54:44Z",
       "summary": "Luxor said hackers redirected hashrate from just over a dozen client accounts through its Commander tool, and its CEO blamed a \u201csophisticated AI-enabled vector.\u201d"
-    },
-    {
-      "id": "news-d3b164156f4e",
-      "title": "Tom Lee Blames Nvidia and Anthropic IPO for Ethereum Plunge as Bitmine Buys the Dip",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383364/tom-lee-blames-nvidia-anthropic-ipo-ethereum-plunge-bitmine-buys",
-      "publishedAt": "2026-11-16T20:36:03Z",
-      "fetchedAt": "2026-11-17T02:54:44Z",
-      "summary": "The firm\u2019s stash fell to $11.8 billion from $14.3 billion a week earlier as ETH slid 28% in two weeks, a \u201cwaterfall\u201d drop chairman Tom Lee blames on Nvidia fallout and cash-raising ahead of Anthropic\u2019s IPO."
-    },
-    {
-      "id": "news-0e5201082065",
-      "title": "Clarity Act Defeat \u2018Failure of American Leadership\u2019: Trump\u2019s Former Crypto Chief",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383356/clarity-act-defeat-failure-of-american-leadership-trumps-former-crypto-chief",
-      "publishedAt": "2026-11-16T19:36:03Z",
-      "fetchedAt": "2026-11-16T19:51:34Z",
-      "summary": "Former White House crypto chief Patrick Witt said the Clarity Act \"lost against the clock,\" and regulators will now set the rules."
-    },
-    {
-      "id": "news-b4c4ec8cc9f7",
-      "title": "Saylor\u2019s Strategy Keeps Buying Bitcoin, Adding 'A Little Orange' Through the Dip",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383347/saylor-strategy-buying-bitcoin-adding-little-orange-dip",
-      "publishedAt": "2026-11-16T17:20:26Z",
-      "fetchedAt": "2026-11-16T19:51:34Z",
-      "summary": "The modest purchase lifted Strategy\u2019s stash to 850,849 BTC as chairman Michael Saylor shrugged off a sharp downturn, posting that \u201cthis dip could use a little orange.\u201d"
     }
   ]
 }

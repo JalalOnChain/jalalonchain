@@ -173,6 +173,9 @@
   .soon > a{ margin-left:auto; white-space:nowrap; font-weight:700; font-size:13.5px; color:var(--accent); text-decoration:none; }
   .soon > a:hover{ text-decoration:underline; }
   @media (max-width:600px){ .soon{ flex-wrap:wrap; } .soon > a{ margin-left:0; } }
+  .hero{ position:relative; overflow:hidden; isolation:isolate; }
+  .joc-net{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .hero > :not(.joc-net){ position:relative; z-index:1; }
   /* ---- hero ---- */
   .hero{
     margin-top:18px; padding:26px 28px 24px; border-radius:22px;
@@ -1223,5 +1226,7 @@
   paint();
 })();
 </script>
+<script src="/assets/net.js"></script>
+<script>(function(){ var h=document.querySelector(".hero"); if(h && window.JOCNet) JOCNet.mount(h,{ count:110 }); })();</script>
 </body>
 </html>

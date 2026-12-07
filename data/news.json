@@ -1,6 +1,56 @@
 {
-  "updatedAt": "2026-12-07T08:16:37Z",
+  "updatedAt": "2026-12-07T22:07:52Z",
   "items": [
+    {
+      "id": "news-4bb1e94f17a0",
+      "title": "FCA and Bank of England set out path to transform UK wholesale markets through tokenisation",
+      "source": "UK FCA",
+      "category": "enforcement",
+      "link": "https://www.fca.org.uk/news/press-releases/fca-bank-england-transform-uk-wholesale-markets-tokenisation",
+      "publishedAt": "2026-12-07T22:07:49Z",
+      "fetchedAt": "2026-12-07T22:07:49Z",
+      "summary": "UK financial markets could take full advantage of tokenisation under a joint roadmap of 18 initiatives set out by the FCA and the Bank of England (The Bank).\n\nTokenisation can make capital markets more efficient and effective and in doing so could help drive UK economic growth. O"
+    },
+    {
+      "id": "news-5f2716c9f9cf",
+      "title": "Binance Moves $15 Billion in Bitcoin to New Wallets Amid AI, Quantum Security Fears",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears",
+      "publishedAt": "2026-12-07T20:33:41Z",
+      "fetchedAt": "2026-12-07T22:07:52Z",
+      "summary": "Binance has moved more than 340,000 BTC into fresh addresses and pledged at least $10 million to help the crypto industry prepare for future threats from AI and quantum computing."
+    },
+    {
+      "id": "news-07c1a0b9f95b",
+      "title": "Nestl\u00e9 Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384761/nestle-probes-breach-hackers-demand-80-million-bitcoin-monero",
+      "publishedAt": "2026-12-07T19:33:43Z",
+      "fetchedAt": "2026-12-07T22:07:52Z",
+      "summary": "Hackers threatened to leak the food giant's internal data unless it pays $80 million in Bitcoin or Monero, in an attack attributed to the same group blamed for last month's Holcim hack."
+    },
+    {
+      "id": "news-eb4b47ff7de0",
+      "title": "Tesla Stock Crashes as SpaceX Merger Talks End\u2014What Happens to Their $1.4 Billion in Bitcoin?",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384723/tesla-stock-crashes-spacex-merger-talks-end-what-happens-bitcoin",
+      "publishedAt": "2026-12-07T18:16:03Z",
+      "fetchedAt": "2026-12-07T22:07:52Z",
+      "summary": "Elon Musk's dream of combining Tesla and SpaceX has fallen apart, leaving more than 30,000 Bitcoin split between two companies as the crypto market struggles to recover from its crash."
+    },
+    {
+      "id": "news-ae8597f66f49",
+      "title": "BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/384739/blackrock-coinbase-galaxy-bitcoin-quantum-defense-plan",
+      "publishedAt": "2026-12-07T17:46:04Z",
+      "fetchedAt": "2026-12-07T22:07:52Z",
+      "summary": "The Bitcoin Security Consortium pledged to fund, review and test developers' plan to add post-quantum signatures, while respecting Bitcoin's open development process."
+    },
     {
       "id": "news-77ecc9100d51",
       "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today\u2014With a Laptop",
@@ -1450,56 +1500,6 @@
       "publishedAt": "2026-11-17T11:05:25Z",
       "fetchedAt": "2026-11-17T11:46:46Z",
       "summary": "Malicious code served through the website testing platform replaced visitors' wallet addresses with the attacker's and skimmed cards."
-    },
-    {
-      "id": "news-a441de65b268",
-      "title": "Judge Acquits MIT Brothers in $25M Ethereum MEV Case, Ending Prosecution",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383408/judge-acquits-mit-brothers-in-25m-ethereum-mev-case-ending-prosecution",
-      "publishedAt": "2026-11-17T09:27:29Z",
-      "fetchedAt": "2026-11-17T11:46:46Z",
-      "summary": "A federal judge ruled prosecutors failed to prove the material misrepresentation needed for wire fraud, a year after a jury deadlocked."
-    },
-    {
-      "id": "news-ac79535a7d1e",
-      "title": "Solana Foundation Backs CoinGecko as Crypto Data Giant Eyes Trading",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383401/solana-foundation-backs-coingecko-eyes-trading",
-      "publishedAt": "2026-11-17T09:01:03Z",
-      "fetchedAt": "2026-11-17T11:46:46Z",
-      "summary": "CoinGecko has received backing from the Solana Foundation to expand into market intelligence and explore trading."
-    },
-    {
-      "id": "news-3e67ea202b5c",
-      "title": "Bitcoin Wallet Maker Trezor Says Customer Data Was Exposed Again",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383397/bitcoin-wallet-trezor-third-party-breach-customer-data",
-      "publishedAt": "2026-11-16T22:18:03Z",
-      "fetchedAt": "2026-11-17T02:54:44Z",
-      "summary": "A second Trezor shipping partner was breached in three months, exposing buyers' addresses and order details."
-    },
-    {
-      "id": "news-7ffb6a8a2315",
-      "title": "Bitcoin's $2 Billion Liquidation Weekend Leaves Traders Watching $60,000",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383366/bitcoin-2-billion-liquidation-weekend-traders-watching-60000",
-      "publishedAt": "2026-11-16T21:46:03Z",
-      "fetchedAt": "2026-11-17T02:54:44Z",
-      "summary": "Bitcoin fell near $62,100 as forced liquidations swept crypto markets. ETF withdrawals and a crowded options trade offer a closer look at the damage left behind."
-    },
-    {
-      "id": "news-6799736e2abf",
-      "title": "Hackers Redirected Bitcoin Miner Rewards via AI Attack, Luxor CEO Says",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383392/hackers-redirected-bitcoin-miner-rewards-ai-attack-luxor",
-      "publishedAt": "2026-11-16T21:16:03Z",
-      "fetchedAt": "2026-11-17T02:54:44Z",
-      "summary": "Luxor said hackers redirected hashrate from just over a dozen client accounts through its Commander tool, and its CEO blamed a \u201csophisticated AI-enabled vector.\u201d"
     }
   ]
 }

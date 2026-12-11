@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:59:56Z",
+  "updatedAt": "2026-12-11T18:06:13Z",
   "items": [
     {
       "id": "ds-0x696f9436b67233384889472cd7cd58a6fb5df4f1",
@@ -8,12 +8,12 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 18010205.0,
+      "marketCapUsd": 18760885.0,
       "createdAt": null,
-      "fetchedAt": "2026-12-11T01:59:52Z",
+      "fetchedAt": "2026-12-11T18:06:09Z",
       "link": "https://dexscreener.com/base/0xe30d5bf485f7476ac15884a28ffb3c9cea635dcb",
       "address": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
-      "liquidityUsd": 424665.24
+      "liquidityUsd": 440750.68
     },
     {
       "id": "ds-fgiat79m1e5w8akk25fxqsw2vrf5uyieeprf1nkypump",
@@ -22,10 +22,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 7374516.0,
-      "liquidityUsd": 177277.02,
+      "marketCapUsd": 7352984.0,
+      "liquidityUsd": 174097.94,
       "createdAt": "2026-11-24T18:50:51Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
       "link": "https://dexscreener.com/solana/49x9juxjlush94pi7pgpewbpk4redqg5thram7j3byrj",
       "address": "FgiAt79m1e5w8Akk25fxQSW2Vrf5UYieeprF1NKypump"
     },
@@ -36,26 +36,12 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 5818308.0,
-      "liquidityUsd": 177998.8,
+      "marketCapUsd": 6098041.0,
+      "liquidityUsd": 185395.03,
       "createdAt": "2026-11-13T09:41:37Z",
-      "fetchedAt": "2026-12-11T01:59:52Z",
+      "fetchedAt": "2026-12-11T18:06:09Z",
       "link": "https://dexscreener.com/base/0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
       "address": "0xb3c86288f00cA2Ee9DE57F6CD5Db1ab75c2D2222"
-    },
-    {
-      "id": "ds-5kqi4kdq56h9ufhq14jxtmy189zpyxaydxcq4qhvdthw",
-      "name": "Crypto of Thrones",
-      "symbol": "CoT",
-      "chain": "Solana",
-      "chainId": "solana",
-      "platform": "Solana",
-      "marketCapUsd": 4104520.0,
-      "liquidityUsd": 122024.65,
-      "createdAt": "2026-11-20T21:35:04Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
-      "link": "https://dexscreener.com/solana/9rjezwx6hsnwfgkqtn7sr9ne2ubsz4xemxnoefbrrwe9",
-      "address": "5kqi4kDq56H9UfHq14jXtmy189zpyxaYdXCQ4qHvDtHW"
     },
     {
       "id": "ds-l2psfj2mijumad4ryrsvtzco7ke7nw2vp3ew8prwzp9",
@@ -64,12 +50,26 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 4009333.0,
-      "liquidityUsd": 120139.91,
+      "marketCapUsd": 4030588.0,
+      "liquidityUsd": 120457.94,
       "createdAt": "2026-12-07T15:10:31Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
       "link": "https://dexscreener.com/solana/3ngw9toiygnsgrgmwc6qzn4kbr7bxoxq9gicpdrqtifv",
       "address": "L2PSfj2MiJUMad4RYRsvTZCo7KE7nW2vP3Ew8pRwzp9"
+    },
+    {
+      "id": "ds-5kqi4kdq56h9ufhq14jxtmy189zpyxaydxcq4qhvdthw",
+      "name": "Crypto of Thrones",
+      "symbol": "CoT",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana",
+      "marketCapUsd": 3991328.0,
+      "liquidityUsd": 119303.72,
+      "createdAt": "2026-11-20T21:35:04Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
+      "link": "https://dexscreener.com/solana/9rjezwx6hsnwfgkqtn7sr9ne2ubsz4xemxnoefbrrwe9",
+      "address": "5kqi4kDq56H9UfHq14jXtmy189zpyxaYdXCQ4qHvDtHW"
     },
     {
       "id": "ds-0xa86c39fa8341adc5219f355468fc78cec7e8702b",
@@ -78,26 +78,12 @@
       "chain": "Ethereum",
       "chainId": "ethereum",
       "platform": "Ethereum",
-      "marketCapUsd": 2575441.0,
-      "liquidityUsd": 74769.85,
+      "marketCapUsd": 2349580.0,
+      "liquidityUsd": 71280.97,
       "createdAt": "2026-11-26T12:59:35Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
       "link": "https://dexscreener.com/ethereum/0x96d26bd94618b3c7648574ae778e942abbcda698",
       "address": "0xA86c39fa8341aDC5219f355468fc78Cec7e8702B"
-    },
-    {
-      "id": "ds-7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump",
-      "name": "TwoStrangers",
-      "symbol": "TWO",
-      "chain": "Solana",
-      "chainId": "solana",
-      "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 1792776.0,
-      "liquidityUsd": 105781.84,
-      "createdAt": "2026-12-09T12:10:13Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
-      "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
-      "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
     },
     {
       "id": "ds-0x49c08c6bb912f512a467a2973fb93cb2c91436de",
@@ -106,10 +92,10 @@
       "chain": "Elysium",
       "chainId": "elysium",
       "platform": "Elysium",
-      "marketCapUsd": 1744529.0,
-      "liquidityUsd": 149516.0,
+      "marketCapUsd": 1431474.0,
+      "liquidityUsd": 133763.03,
       "createdAt": "2026-11-28T20:11:03Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
       "link": "https://dexscreener.com/elysium/0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e",
       "address": "0x49c08C6Bb912f512A467a2973FB93Cb2c91436dE"
     },
@@ -120,12 +106,26 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 718347.0,
-      "liquidityUsd": 78164.24,
+      "marketCapUsd": 744290.0,
+      "liquidityUsd": 80335.65,
       "createdAt": "2026-11-18T21:14:57Z",
-      "fetchedAt": "2026-12-11T01:59:53Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
       "link": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6",
       "address": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump"
+    },
+    {
+      "id": "ds-7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump",
+      "name": "TwoStrangers",
+      "symbol": "TWO",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana \u00b7 pump.fun",
+      "marketCapUsd": 738014.0,
+      "liquidityUsd": 68757.37,
+      "createdAt": "2026-12-09T12:10:13Z",
+      "fetchedAt": "2026-12-11T18:06:10Z",
+      "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
+      "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
     }
   ]
 }

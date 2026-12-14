@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-13T15:01:50Z",
+  "updatedAt": "2026-12-14T05:39:45Z",
   "items": [
+    {
+      "id": "news-76c6d4df7cd4",
+      "title": "What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix",
+      "publishedAt": "2026-12-13T15:01:03Z",
+      "fetchedAt": "2026-12-14T05:39:44Z",
+      "summary": "Hash-based signatures rely only on hash functions to resist quantum attacks. Zcash, Ethereum and Bitcoin developers all want to use them."
+    },
     {
       "id": "news-2fc6aa90e2eb",
       "title": "How AI Is Hunting Bugs in Crypto Code and Cryptography",
@@ -1490,16 +1500,6 @@
       "publishedAt": "2026-11-20T18:46:03Z",
       "fetchedAt": "2026-11-20T23:20:33Z",
       "summary": "The firm bought 934,968 Anthropic shares across six ETFs on the Claude maker\u2019s Nasdaq debut while trimming a combined $4.1 million from its Ethereum and Solana staking ETFs."
-    },
-    {
-      "id": "news-10cae870d34e",
-      "title": "Wrapped Monero Token Collapses 99% After $13 Million Hack Blamed on Web Host",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383732/wrapped-monero-token-collapses-99-after-13-million-hack-blamed-on-web-host",
-      "publishedAt": "2026-11-20T17:41:45Z",
-      "fetchedAt": "2026-11-20T23:20:33Z",
-      "summary": "Wagyu\u2019s XMR1 token fell more than 99% after an attacker moved 5.2 million tokens out of its deployer account and sold a fraction of them for $13.5 million."
     }
   ]
 }

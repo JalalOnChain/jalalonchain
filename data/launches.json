@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:01:54Z",
+  "updatedAt": "2026-12-14T05:39:48Z",
   "items": [
     {
       "id": "ds-0x696f9436b67233384889472cd7cd58a6fb5df4f1",
@@ -8,12 +8,12 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 18463437.0,
+      "marketCapUsd": 18413334.0,
       "createdAt": null,
-      "fetchedAt": "2026-12-13T15:01:51Z",
+      "fetchedAt": "2026-12-14T05:39:45Z",
       "link": "https://dexscreener.com/base/0xe30d5bf485f7476ac15884a28ffb3c9cea635dcb",
       "address": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
-      "liquidityUsd": 433313.42
+      "liquidityUsd": 432254.28
     },
     {
       "id": "ds-fgiat79m1e5w8akk25fxqsw2vrf5uyieeprf1nkypump",
@@ -22,10 +22,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 6918231.0,
-      "liquidityUsd": 169716.36,
+      "marketCapUsd": 7069977.0,
+      "liquidityUsd": 172187.53,
       "createdAt": "2026-11-24T18:50:51Z",
-      "fetchedAt": "2026-12-13T15:01:51Z",
+      "fetchedAt": "2026-12-14T05:39:45Z",
       "link": "https://dexscreener.com/solana/49x9juxjlush94pi7pgpewbpk4redqg5thram7j3byrj",
       "address": "FgiAt79m1e5w8Akk25fxQSW2Vrf5UYieeprF1NKypump"
     },
@@ -50,10 +50,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 4010279.0,
-      "liquidityUsd": 120845.85,
+      "marketCapUsd": 4006386.0,
+      "liquidityUsd": 121320.83,
       "createdAt": "2026-11-20T21:35:04Z",
-      "fetchedAt": "2026-12-13T15:01:51Z",
+      "fetchedAt": "2026-12-14T05:39:45Z",
       "link": "https://dexscreener.com/solana/9rjezwx6hsnwfgkqtn7sr9ne2ubsz4xemxnoefbrrwe9",
       "address": "5kqi4kDq56H9UfHq14jXtmy189zpyxaYdXCQ4qHvDtHW"
     },
@@ -64,12 +64,26 @@
       "chain": "Ethereum",
       "chainId": "ethereum",
       "platform": "Ethereum",
-      "marketCapUsd": 2974997.0,
-      "liquidityUsd": 81396.84,
+      "marketCapUsd": 2470136.0,
+      "liquidityUsd": 74230.37,
       "createdAt": "2026-11-26T12:59:35Z",
-      "fetchedAt": "2026-12-13T15:01:51Z",
+      "fetchedAt": "2026-12-14T05:39:45Z",
       "link": "https://dexscreener.com/ethereum/0x96d26bd94618b3c7648574ae778e942abbcda698",
       "address": "0xA86c39fa8341aDC5219f355468fc78Cec7e8702B"
+    },
+    {
+      "id": "ds-4qyhbx5xgy58vd9zcxvjxbuibtjljezswdgmgg3mpump",
+      "name": "UNITED GOLD RESERVE",
+      "symbol": "UGR",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana \u00b7 pump.fun",
+      "marketCapUsd": 1955383.0,
+      "liquidityUsd": 138193.46,
+      "createdAt": "2026-12-09T22:24:10Z",
+      "fetchedAt": "2026-12-14T05:39:47Z",
+      "link": "https://dexscreener.com/solana/aefg3vyw2jpc4bazvaaevvicevwmzr3vkehqqxhjwg52",
+      "address": "4QyhbX5xgY58VD9ZcXVJxbuiBTjLJeZsWDgmgg3mpump"
     },
     {
       "id": "ds-7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump",
@@ -78,12 +92,26 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 1165693.0,
-      "liquidityUsd": 90933.81,
+      "marketCapUsd": 1953075.0,
+      "liquidityUsd": 120715.72,
       "createdAt": "2026-12-09T12:10:13Z",
-      "fetchedAt": "2026-12-13T15:01:51Z",
+      "fetchedAt": "2026-12-14T05:39:45Z",
       "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
       "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
+    },
+    {
+      "id": "ds-61zexsqwkqdbsbdjkpyya4ufhgvctdctazz34iyuf4a4",
+      "name": "ZOGE",
+      "symbol": "ZOGE",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana",
+      "marketCapUsd": 1263443.0,
+      "liquidityUsd": 71442.13,
+      "createdAt": "2026-12-07T22:31:03Z",
+      "fetchedAt": "2026-12-14T05:39:47Z",
+      "link": "https://dexscreener.com/solana/uqsejnkhstusxkz3a33g9zt5f3yfn4haug1ayzmkfye",
+      "address": "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4"
     },
     {
       "id": "ds-4jfrngvvzcce98hwlptizgxmagrcdcvglzdbhgm2pump",
@@ -92,10 +120,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 810210.0,
-      "liquidityUsd": 84437.92,
+      "marketCapUsd": 802310.0,
+      "liquidityUsd": 83990.07,
       "createdAt": "2026-11-18T21:14:57Z",
-      "fetchedAt": "2026-12-13T15:01:51Z",
+      "fetchedAt": "2026-12-14T05:39:45Z",
       "link": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6",
       "address": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump"
     },
@@ -106,10 +134,10 @@
       "chain": "Elysium",
       "chainId": "elysium",
       "platform": "Elysium",
-      "marketCapUsd": 327591.0,
-      "liquidityUsd": 63477.12,
+      "marketCapUsd": 301158.0,
+      "liquidityUsd": 59455.41,
       "createdAt": "2026-11-28T20:11:03Z",
-      "fetchedAt": "2026-12-13T15:01:52Z",
+      "fetchedAt": "2026-12-14T05:39:46Z",
       "link": "https://dexscreener.com/elysium/0x0bca58fdaab2b74491fd4b634a7a56a67a1d67f402a149d49a8438bce423d72e",
       "address": "0x49c08C6Bb912f512A467a2973FB93Cb2c91436dE"
     }

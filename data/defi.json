@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:01:41Z",
+  "updatedAt": "2026-12-16T18:55:11Z",
   "items": [
     {
       "id": "defi-54acb9696ee2",
@@ -9,10 +9,10 @@
       "chains": [
         "Tron"
       ],
-      "tvlUsd": 2785779566.75,
-      "change1d": 1.6295822104212903,
+      "tvlUsd": 2764009461.62,
+      "change1d": 0.16622596482464758,
       "listedAt": "2026-09-23T04:25:28Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.justlend.org/strx?lang=en-US"
     },
     {
@@ -23,10 +23,10 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 1494856738.76,
-      "change1d": 1.2766071669519192,
+      "tvlUsd": 1477476406.08,
+      "change1d": -0.8006660907592646,
       "listedAt": "2026-10-21T09:50:13Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.hyperliquid.xyz/earn"
     },
     {
@@ -38,10 +38,10 @@
         "Ethereum",
         "Optimism"
       ],
-      "tvlUsd": 416899908.85,
-      "change1d": 1.2156866462401155,
+      "tvlUsd": 402709315.55,
+      "change1d": -3.8090314824051177,
       "listedAt": "2026-09-30T21:35:01Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://nonce-capital.xyz/"
     },
     {
@@ -52,10 +52,10 @@
       "chains": [
         "Bittensor"
       ],
-      "tvlUsd": 254123322.01,
-      "change1d": 3.05725446465334,
+      "tvlUsd": 245405289.64,
+      "change1d": 1.7322325826000196,
       "listedAt": "2026-09-19T02:25:23Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://bittensor.com"
     },
     {
@@ -66,10 +66,10 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 151940897.77,
-      "change1d": 2.093737987680484,
+      "tvlUsd": 149712553.46,
+      "change1d": -0.7446650473049345,
       "listedAt": "2026-10-08T10:18:53Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.derive.xyz"
     },
     {
@@ -80,28 +80,11 @@
       "chains": [
         "Tron"
       ],
-      "tvlUsd": 148395929.08,
-      "change1d": 0.3315896863501706,
+      "tvlUsd": 148231778.16,
+      "change1d": 0.06391236044676418,
       "listedAt": "2026-10-08T21:00:05Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://sun.io"
-    },
-    {
-      "id": "defi-05f57cde1f69",
-      "name": "Aero Slipstream",
-      "symbol": "AERO",
-      "category": "Dexs",
-      "chains": [
-        "Base",
-        "Ethereum",
-        "Arbitrum",
-        "Robinhood Chain"
-      ],
-      "tvlUsd": 122128527.04,
-      "change1d": 14.544128126920725,
-      "listedAt": "2026-09-18T20:57:27Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
-      "link": "https://aero.xyz/"
     },
     {
       "id": "defi-7b87218e334b",
@@ -114,8 +97,25 @@
       "tvlUsd": 113546854.82,
       "change1d": 33.44788256987181,
       "listedAt": "2026-10-21T10:01:41Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.lighter.xyz"
+    },
+    {
+      "id": "defi-05f57cde1f69",
+      "name": "Aero Slipstream",
+      "symbol": "AERO",
+      "category": "Dexs",
+      "chains": [
+        "Base",
+        "Ethereum",
+        "Arbitrum",
+        "Robinhood Chain"
+      ],
+      "tvlUsd": 107124151.47,
+      "change1d": -3.6183558684290063,
+      "listedAt": "2026-09-18T20:57:27Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
+      "link": "https://aero.xyz/"
     },
     {
       "id": "defi-930727dc2171",
@@ -126,10 +126,10 @@
         "Ethereum",
         "Base"
       ],
-      "tvlUsd": 99745041.9,
-      "change1d": -3.1434305629778976,
+      "tvlUsd": 99752670.61,
+      "change1d": 0.013857561132127216,
       "listedAt": "2026-09-30T23:57:21Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://shiftdefi.com/"
     },
     {
@@ -141,10 +141,10 @@
         "Arbitrum",
         "Morph"
       ],
-      "tvlUsd": 90166655.97,
-      "change1d": 0.17922631282554846,
+      "tvlUsd": 90466951.38,
+      "change1d": 0.4937178330283558,
       "listedAt": "2026-09-29T21:26:47Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://popdex.xyz/"
     },
     {
@@ -155,10 +155,10 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 40512401.85,
-      "change1d": 1.6348640583486684,
+      "tvlUsd": 42409792.19,
+      "change1d": 5.373252103265756,
       "listedAt": "2026-11-09T23:03:21Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://elysium.kinetiq.xyz"
     },
     {
@@ -172,10 +172,10 @@
         "Arbitrum",
         "Ethereum"
       ],
-      "tvlUsd": 34809482.27,
-      "change1d": 2.9002237879746957,
+      "tvlUsd": 34136289.5,
+      "change1d": -1.3746133424156852,
       "listedAt": "2026-10-20T20:46:47Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://aero.xyz/"
     },
     {
@@ -186,11 +186,25 @@
       "chains": [
         "Binance"
       ],
-      "tvlUsd": 33737073.19,
-      "change1d": 0.7037367039528988,
+      "tvlUsd": 32406436.63,
+      "change1d": -3.0872487825652826,
       "listedAt": "2026-11-30T19:02:07Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://lista.org"
+    },
+    {
+      "id": "defi-8a9463b6964a",
+      "name": "Ethena Pay",
+      "symbol": "-",
+      "category": "Crypto Card Issuer",
+      "chains": [
+        "Avalanche"
+      ],
+      "tvlUsd": 32129617.57,
+      "change1d": 3.3511409116512283,
+      "listedAt": "2026-09-29T14:25:52Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
+      "link": "https://pay.ethena.fi/"
     },
     {
       "id": "defi-788226df4acd",
@@ -203,25 +217,11 @@
         "Robinhood Chain",
         "Base"
       ],
-      "tvlUsd": 31357220.61,
-      "change1d": 2.486843608634203,
+      "tvlUsd": 31059992.71,
+      "change1d": -0.21207828154550157,
       "listedAt": "2026-10-12T23:19:47Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://www.metric.xyz/"
-    },
-    {
-      "id": "defi-8a9463b6964a",
-      "name": "Ethena Pay",
-      "symbol": "-",
-      "category": "Crypto Card Issuer",
-      "chains": [
-        "Avalanche"
-      ],
-      "tvlUsd": 31111500.77,
-      "change1d": 0.9530604379887109,
-      "listedAt": "2026-09-29T14:25:52Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
-      "link": "https://pay.ethena.fi/"
     },
     {
       "id": "defi-26815c372197",
@@ -233,10 +233,10 @@
         "Ethereum",
         "Aleo"
       ],
-      "tvlUsd": 30951092.53,
-      "change1d": 0.06491326711002898,
+      "tvlUsd": 30954438.17,
+      "change1d": 0.06408331420759339,
       "listedAt": "2026-10-02T14:08:52Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://drakewell.fi"
     },
     {
@@ -247,10 +247,10 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 30573424.55,
-      "change1d": 0.5308036704944499,
+      "tvlUsd": 30359209.93,
+      "change1d": 0.30650341734839515,
       "listedAt": "2026-10-19T17:25:02Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://defillama.com/protocol/communityv3"
     },
     {
@@ -261,10 +261,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 24819987.03,
-      "change1d": 0.43372355687947106,
+      "tvlUsd": 23865748.86,
+      "change1d": -4.873710955813962,
       "listedAt": "2026-09-30T22:00:32Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://www.forwardindustries.com/"
     },
     {
@@ -275,10 +275,10 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 23129556.68,
-      "change1d": -5.838953568617683,
+      "tvlUsd": 22733733.17,
+      "change1d": -2.8560537322167647,
       "listedAt": "2026-10-09T07:42:31Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://papertrade.xyz"
     },
     {
@@ -289,10 +289,10 @@
       "chains": [
         "Polygon"
       ],
-      "tvlUsd": 20570549.35,
-      "change1d": -0.3468009342930287,
+      "tvlUsd": 20508559.24,
+      "change1d": -0.4034661629460743,
       "listedAt": "2026-10-21T22:08:13Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://lend.rnt.finance/"
     },
     {
@@ -303,10 +303,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 20034139.15,
-      "change1d": -0.17720930167891424,
+      "tvlUsd": 19953399.83,
+      "change1d": -0.5841590302010928,
       "listedAt": "2026-10-13T06:55:00Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.pacifica.fi"
     },
     {
@@ -317,10 +317,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 17783968.91,
-      "change1d": 0.4335488314227973,
+      "tvlUsd": 17196740.2,
+      "change1d": -3.558929460676268,
       "listedAt": "2026-09-30T22:01:07Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://www.definity.finance/"
     },
     {
@@ -331,39 +331,11 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 16470428.45,
-      "change1d": -0.10565860669669291,
+      "tvlUsd": 16207416.91,
+      "change1d": -1.5017783023923812,
       "listedAt": "2026-09-19T02:31:47Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://nemo.trading/"
-    },
-    {
-      "id": "defi-7a006f9d0c2a",
-      "name": "Japan Staked SOL",
-      "symbol": "-",
-      "category": "Liquid Staking",
-      "chains": [
-        "Solana"
-      ],
-      "tvlUsd": 14165590.08,
-      "change1d": 1.0782663302932178,
-      "listedAt": "2026-09-17T17:49:17Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
-      "link": "https://japansol.com/"
-    },
-    {
-      "id": "defi-a154801fbc48",
-      "name": "Allez Labs",
-      "symbol": "-",
-      "category": "Risk Curators",
-      "chains": [
-        "Solana"
-      ],
-      "tvlUsd": 12645675.48,
-      "change1d": -1.5494351120493803,
-      "listedAt": "2026-12-11T00:49:11Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
-      "link": "https://defillama.com/protocol/allez-labs"
     },
     {
       "id": "defi-d81cc824c744",
@@ -374,11 +346,25 @@
         "Ethereum",
         "Solana"
       ],
-      "tvlUsd": 10237885.45,
-      "change1d": 13.4159610293963,
+      "tvlUsd": 12335267.34,
+      "change1d": 20.545351809523908,
       "listedAt": "2026-10-27T22:02:14Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://mezz.finance/"
+    },
+    {
+      "id": "defi-a154801fbc48",
+      "name": "Allez Labs",
+      "symbol": "-",
+      "category": "Risk Curators",
+      "chains": [
+        "Solana"
+      ],
+      "tvlUsd": 12222241.91,
+      "change1d": -1.0438022977840404,
+      "listedAt": "2026-12-11T00:49:11Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
+      "link": "https://defillama.com/protocol/allez-labs"
     },
     {
       "id": "defi-30327283892f",
@@ -388,10 +374,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 10040366.47,
-      "change1d": 0.5508571275832992,
+      "tvlUsd": 9574043.97,
+      "change1d": -3.7736943625479995,
       "listedAt": "2026-09-19T02:31:55Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://stake.raiku.com"
     },
     {
@@ -402,10 +388,10 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 8881652.52,
-      "change1d": -0.2819033551334087,
+      "tvlUsd": 8791211.52,
+      "change1d": -1.0084662649137357,
       "listedAt": "2026-11-12T17:52:32Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://www.swanusd.com/"
     },
     {
@@ -416,10 +402,10 @@
       "chains": [
         "Bitcoin"
       ],
-      "tvlUsd": 8852246.93,
-      "change1d": 0.28825552255564446,
+      "tvlUsd": 8434775.22,
+      "change1d": -5.344416922579313,
       "listedAt": "2026-12-14T23:54:56Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://defillama.com/protocol/subfrostamm"
     },
     {
@@ -430,10 +416,10 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 8158273.83,
-      "change1d": null,
+      "tvlUsd": 8034092.68,
+      "change1d": -2.9259758954487864,
       "listedAt": "2026-12-15T17:04:56Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://www.hyperlink.xyz"
     },
     {
@@ -444,11 +430,25 @@
       "chains": [
         "Hyperliquid L1"
       ],
-      "tvlUsd": 8064286.23,
-      "change1d": 3.827976341174349,
+      "tvlUsd": 7939589.23,
+      "change1d": 0.5955728321672638,
       "listedAt": "2026-10-30T21:45:38Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.valantis.xyz"
+    },
+    {
+      "id": "defi-86d1ca97eb99",
+      "name": "Faroo",
+      "symbol": "-",
+      "category": "Liquid Staking",
+      "chains": [
+        "Pharos"
+      ],
+      "tvlUsd": 5718366.24,
+      "change1d": 5.609982471218913,
+      "listedAt": "2026-10-29T17:12:54Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
+      "link": "https://faroo.xyz/"
     },
     {
       "id": "defi-6d055488bab0",
@@ -461,25 +461,11 @@
         "Monad",
         "X Layer"
       ],
-      "tvlUsd": 5371068.86,
-      "change1d": -0.9988033252545847,
+      "tvlUsd": 5218284.32,
+      "change1d": -4.195704044685371,
       "listedAt": "2026-11-11T01:01:54Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://app.pendle.finance/trade/loop/"
-    },
-    {
-      "id": "defi-86d1ca97eb99",
-      "name": "Faroo",
-      "symbol": "-",
-      "category": "Liquid Staking",
-      "chains": [
-        "Pharos"
-      ],
-      "tvlUsd": 5333619.05,
-      "change1d": -1.2558993382510408,
-      "listedAt": "2026-10-29T17:12:54Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
-      "link": "https://faroo.xyz/"
     },
     {
       "id": "defi-3ce5ee9d16d5",
@@ -489,10 +475,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 5067371.49,
-      "change1d": 0.09431390979275989,
+      "tvlUsd": 5060846.32,
+      "change1d": -0.09591575318886214,
       "listedAt": "2026-09-30T16:43:15Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://loop.sl"
     },
     {
@@ -503,10 +489,10 @@
       "chains": [
         "Stellar"
       ],
-      "tvlUsd": 5020621.86,
-      "change1d": 0.17593459628884034,
+      "tvlUsd": 5025318.46,
+      "change1d": 0.25454762456460855,
       "listedAt": "2026-11-04T20:31:53Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://precept.templarfi.org"
     },
     {
@@ -518,10 +504,10 @@
         "Sui",
         "Ethereum"
       ],
-      "tvlUsd": 4711905.53,
-      "change1d": -1.0785847285817312,
+      "tvlUsd": 4703802.86,
+      "change1d": -0.7128355244583275,
       "listedAt": "2026-10-28T17:56:28Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://www.naviprotocol.io/"
     },
     {
@@ -532,10 +518,10 @@
       "chains": [
         "Soneium"
       ],
-      "tvlUsd": 4554264.76,
-      "change1d": 6.033278195539154,
+      "tvlUsd": 4553843.75,
+      "change1d": 6.050668428176138,
       "listedAt": "2026-10-21T23:11:02Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://usd.startale.com/"
     },
     {
@@ -546,10 +532,10 @@
       "chains": [
         "Xphere"
       ],
-      "tvlUsd": 3889754.39,
-      "change1d": -0.4958855487662106,
+      "tvlUsd": 3901972.47,
+      "change1d": 0.41158967760080145,
       "listedAt": "2026-10-01T17:06:54Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://defillama.com/protocol/faiyah-staking"
     },
     {
@@ -560,10 +546,10 @@
       "chains": [
         "Solana"
       ],
-      "tvlUsd": 3811206.8,
-      "change1d": 1.7500943422786435,
+      "tvlUsd": 3812332.27,
+      "change1d": 0.4521822844456551,
       "listedAt": "2026-11-11T00:33:37Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://jup.ag/earn"
     },
     {
@@ -574,11 +560,25 @@
       "chains": [
         "Ethereum"
       ],
-      "tvlUsd": 3216716.84,
-      "change1d": -1.2349123134297457,
+      "tvlUsd": 3189851.12,
+      "change1d": -2.1870322416055785,
       "listedAt": "2026-11-11T22:48:59Z",
-      "fetchedAt": "2026-12-16T08:01:41Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
       "link": "https://defillama.com/protocol/sigma-labs"
+    },
+    {
+      "id": "defi-0d359e4448ca",
+      "name": "SundaeSwap V4",
+      "symbol": "SUNDAE",
+      "category": "Dexs",
+      "chains": [
+        "Cardano"
+      ],
+      "tvlUsd": 3158076.49,
+      "change1d": -0.23109348066945756,
+      "listedAt": "2026-10-02T10:49:10Z",
+      "fetchedAt": "2026-12-16T18:55:11Z",
+      "link": "https://sundae.fi/"
     }
   ]
 }

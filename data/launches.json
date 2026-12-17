@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T19:19:43Z",
+  "updatedAt": "2026-12-17T23:04:48Z",
   "items": [
     {
       "id": "ds-0x696f9436b67233384889472cd7cd58a6fb5df4f1",
@@ -8,12 +8,12 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 19731047.0,
+      "marketCapUsd": 19781216.0,
       "createdAt": null,
-      "fetchedAt": "2026-12-17T19:19:39Z",
+      "fetchedAt": "2026-12-17T23:04:44Z",
       "link": "https://dexscreener.com/base/0xe30d5bf485f7476ac15884a28ffb3c9cea635dcb",
       "address": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
-      "liquidityUsd": 461484.45
+      "liquidityUsd": 464425.95
     },
     {
       "id": "ds-fgiat79m1e5w8akk25fxqsw2vrf5uyieeprf1nkypump",
@@ -22,10 +22,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 7286121.0,
-      "liquidityUsd": 174590.28,
+      "marketCapUsd": 7324304.0,
+      "liquidityUsd": 175261.07,
       "createdAt": "2026-11-24T18:50:51Z",
-      "fetchedAt": "2026-12-17T19:19:39Z",
+      "fetchedAt": "2026-12-17T23:04:45Z",
       "link": "https://dexscreener.com/solana/49x9juxjlush94pi7pgpewbpk4redqg5thram7j3byrj",
       "address": "FgiAt79m1e5w8Akk25fxQSW2Vrf5UYieeprF1NKypump"
     },
@@ -36,10 +36,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 4474027.0,
-      "liquidityUsd": 127338.25,
+      "marketCapUsd": 4425666.0,
+      "liquidityUsd": 125957.67,
       "createdAt": "2026-11-20T21:35:04Z",
-      "fetchedAt": "2026-12-17T19:19:39Z",
+      "fetchedAt": "2026-12-17T23:04:45Z",
       "link": "https://dexscreener.com/solana/9rjezwx6hsnwfgkqtn7sr9ne2ubsz4xemxnoefbrrwe9",
       "address": "5kqi4kDq56H9UfHq14jXtmy189zpyxaYdXCQ4qHvDtHW"
     },
@@ -53,7 +53,7 @@
       "marketCapUsd": 4028969.0,
       "liquidityUsd": 120433.75,
       "createdAt": "2026-12-07T15:10:31Z",
-      "fetchedAt": "2026-12-17T19:19:39Z",
+      "fetchedAt": "2026-12-17T23:04:45Z",
       "link": "https://dexscreener.com/solana/3ngw9toiygnsgrgmwc6qzn4kbr7bxoxq9gicpdrqtifv",
       "address": "L2PSfj2MiJUMad4RYRsvTZCo7KE7nW2vP3Ew8pRwzp9"
     },
@@ -64,10 +64,10 @@
       "chain": "Ethereum",
       "chainId": "ethereum",
       "platform": "Ethereum",
-      "marketCapUsd": 2899670.0,
-      "liquidityUsd": 81001.38,
+      "marketCapUsd": 3146229.0,
+      "liquidityUsd": 83723.86,
       "createdAt": "2026-11-26T12:59:35Z",
-      "fetchedAt": "2026-12-17T19:19:40Z",
+      "fetchedAt": "2026-12-17T23:04:45Z",
       "link": "https://dexscreener.com/ethereum/0x96d26bd94618b3c7648574ae778e942abbcda698",
       "address": "0xA86c39fa8341aDC5219f355468fc78Cec7e8702B"
     },
@@ -78,10 +78,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 2115211.0,
-      "liquidityUsd": 136143.12,
+      "marketCapUsd": 2210130.0,
+      "liquidityUsd": 138558.19,
       "createdAt": "2026-12-09T12:10:13Z",
-      "fetchedAt": "2026-12-17T19:19:39Z",
+      "fetchedAt": "2026-12-17T23:04:45Z",
       "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
       "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
     },
@@ -92,12 +92,26 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 1355318.0,
-      "liquidityUsd": 72936.64,
+      "marketCapUsd": 1161708.0,
+      "liquidityUsd": 66811.33,
       "createdAt": "2026-12-07T22:31:03Z",
-      "fetchedAt": "2026-12-17T19:19:39Z",
+      "fetchedAt": "2026-12-17T23:04:45Z",
       "link": "https://dexscreener.com/solana/uqsejnkhstusxkz3a33g9zt5f3yfn4haug1ayzmkfye",
       "address": "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4"
+    },
+    {
+      "id": "ds-9qvrgju4orfqacn2jwq9jzu4nlhwuvqi8rt1udnepump",
+      "name": "Born To Win",
+      "symbol": "WIN",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana \u00b7 pump.fun",
+      "marketCapUsd": 1139973.0,
+      "liquidityUsd": 811957.21,
+      "createdAt": "2026-12-16T23:46:16Z",
+      "fetchedAt": "2026-12-17T23:04:47Z",
+      "link": "https://dexscreener.com/solana/8mn77ifpywfz81v9tdlb3rs2dzxt61vaboadehhujmeh",
+      "address": "9QvRgJU4orfQacN2jWQ9jzU4nLHWuVqi8RT1udnepump"
     },
     {
       "id": "ds-0x5384d176485abf7bfa98c97092771c6db24e7777",
@@ -106,10 +120,10 @@
       "chain": "BNB Chain",
       "chainId": "bsc",
       "platform": "BNB Chain",
-      "marketCapUsd": 1082032.0,
-      "liquidityUsd": 109741.39,
+      "marketCapUsd": 962086.0,
+      "liquidityUsd": 103644.55,
       "createdAt": "2026-12-17T10:23:08Z",
-      "fetchedAt": "2026-12-17T19:19:42Z",
+      "fetchedAt": "2026-12-17T23:04:46Z",
       "link": "https://dexscreener.com/bsc/0xe783283adf1c9ddc61cf23eea4a71b9e43b68f78",
       "address": "0x5384D176485abf7bFA98C97092771c6DB24E7777"
     }

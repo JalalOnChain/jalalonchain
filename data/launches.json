@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:14:27Z",
+  "updatedAt": "2026-12-17T14:37:38Z",
   "items": [
     {
       "id": "ds-0x696f9436b67233384889472cd7cd58a6fb5df4f1",
@@ -8,12 +8,12 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 19646682.0,
+      "marketCapUsd": 19461228.0,
       "createdAt": null,
-      "fetchedAt": "2026-12-17T07:14:23Z",
+      "fetchedAt": "2026-12-17T14:37:35Z",
       "link": "https://dexscreener.com/base/0xe30d5bf485f7476ac15884a28ffb3c9cea635dcb",
       "address": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
-      "liquidityUsd": 459308.91
+      "liquidityUsd": 456045.32
     },
     {
       "id": "ds-fgiat79m1e5w8akk25fxqsw2vrf5uyieeprf1nkypump",
@@ -22,10 +22,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 7274436.0,
-      "liquidityUsd": 171452.87,
+      "marketCapUsd": 7487511.0,
+      "liquidityUsd": 175660.52,
       "createdAt": "2026-11-24T18:50:51Z",
-      "fetchedAt": "2026-12-17T07:14:24Z",
+      "fetchedAt": "2026-12-17T14:37:36Z",
       "link": "https://dexscreener.com/solana/49x9juxjlush94pi7pgpewbpk4redqg5thram7j3byrj",
       "address": "FgiAt79m1e5w8Akk25fxQSW2Vrf5UYieeprF1NKypump"
     },
@@ -36,10 +36,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 4097092.0,
-      "liquidityUsd": 119810.32,
+      "marketCapUsd": 4474421.0,
+      "liquidityUsd": 125937.25,
       "createdAt": "2026-11-20T21:35:04Z",
-      "fetchedAt": "2026-12-17T07:14:24Z",
+      "fetchedAt": "2026-12-17T14:37:36Z",
       "link": "https://dexscreener.com/solana/9rjezwx6hsnwfgkqtn7sr9ne2ubsz4xemxnoefbrrwe9",
       "address": "5kqi4kDq56H9UfHq14jXtmy189zpyxaYdXCQ4qHvDtHW"
     },
@@ -50,40 +50,12 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 4035286.0,
-      "liquidityUsd": 120528.16,
+      "marketCapUsd": 4028969.0,
+      "liquidityUsd": 120433.75,
       "createdAt": "2026-12-07T15:10:31Z",
-      "fetchedAt": "2026-12-17T07:14:24Z",
+      "fetchedAt": "2026-12-17T14:37:36Z",
       "link": "https://dexscreener.com/solana/3ngw9toiygnsgrgmwc6qzn4kbr7bxoxq9gicpdrqtifv",
       "address": "L2PSfj2MiJUMad4RYRsvTZCo7KE7nW2vP3Ew8pRwzp9"
-    },
-    {
-      "id": "ds-duqsvqmljr19fkhzr6w9uggbsjpizkz3n4bw3fdvpump",
-      "name": "MARVEL ENTERTAINMENT",
-      "symbol": "MCU",
-      "chain": "Solana",
-      "chainId": "solana",
-      "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 2820234.0,
-      "liquidityUsd": 173753.35,
-      "createdAt": "2026-12-11T05:30:54Z",
-      "fetchedAt": "2026-12-17T07:14:25Z",
-      "link": "https://dexscreener.com/solana/6qfgjr1fappucd8zq5oazwm5fn4v1vdjjukjnogtfaqq",
-      "address": "DuQSvqMLJr19fkhzr6w9UGGbSjpizKZ3N4bW3fdVpump"
-    },
-    {
-      "id": "ds-7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump",
-      "name": "TwoStrangers",
-      "symbol": "TWO",
-      "chain": "Solana",
-      "chainId": "solana",
-      "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 2543144.0,
-      "liquidityUsd": 146034.42,
-      "createdAt": "2026-12-09T12:10:13Z",
-      "fetchedAt": "2026-12-17T07:14:24Z",
-      "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
-      "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
     },
     {
       "id": "ds-0xa86c39fa8341adc5219f355468fc78cec7e8702b",
@@ -92,12 +64,26 @@
       "chain": "Ethereum",
       "chainId": "ethereum",
       "platform": "Ethereum",
-      "marketCapUsd": 2304953.0,
-      "liquidityUsd": 71332.53,
+      "marketCapUsd": 2758899.0,
+      "liquidityUsd": 78335.25,
       "createdAt": "2026-11-26T12:59:35Z",
-      "fetchedAt": "2026-12-17T07:14:24Z",
+      "fetchedAt": "2026-12-17T14:37:36Z",
       "link": "https://dexscreener.com/ethereum/0x96d26bd94618b3c7648574ae778e942abbcda698",
       "address": "0xA86c39fa8341aDC5219f355468fc78Cec7e8702B"
+    },
+    {
+      "id": "ds-7jhgjfwer6d7emjvpuhjdxprxsqk7tdz7bxvyhefpump",
+      "name": "TwoStrangers",
+      "symbol": "TWO",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana \u00b7 pump.fun",
+      "marketCapUsd": 2494459.0,
+      "liquidityUsd": 145900.8,
+      "createdAt": "2026-12-09T12:10:13Z",
+      "fetchedAt": "2026-12-17T14:37:36Z",
+      "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
+      "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
     },
     {
       "id": "ds-61zexsqwkqdbsbdjkpyya4ufhgvctdctazz34iyuf4a4",
@@ -106,10 +92,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 1232886.0,
-      "liquidityUsd": 68395.23,
+      "marketCapUsd": 1190624.0,
+      "liquidityUsd": 67175.95,
       "createdAt": "2026-12-07T22:31:03Z",
-      "fetchedAt": "2026-12-17T07:14:24Z",
+      "fetchedAt": "2026-12-17T14:37:36Z",
       "link": "https://dexscreener.com/solana/uqsejnkhstusxkz3a33g9zt5f3yfn4haug1ayzmkfye",
       "address": "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4"
     }

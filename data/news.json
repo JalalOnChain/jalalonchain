@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-17T07:14:23Z",
+  "updatedAt": "2026-12-17T14:37:35Z",
   "items": [
+    {
+      "id": "news-4249c31565d3",
+      "title": "How Europe tracks down its wanted fugitives",
+      "source": "Europol",
+      "category": "enforcement",
+      "link": "https://www.europol.europa.eu/media-press/newsroom/news/how-europe-tracks-down-its-wanted-fugitives",
+      "publishedAt": "2026-12-17T14:37:33Z",
+      "fetchedAt": "2026-12-17T14:37:33Z",
+      "summary": "The European Network of Fugitive Active Search Teams (ENFAST), supported by Europol, has delivered further operational results in the search for fugitives wanted for serious crimes across Europe.Between September and November 2026, 30 fugitives were arrested as part of a Europol-"
+    },
     {
       "id": "news-d64e5df7d115",
       "title": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography\u2014Should Holders Be Worried?",
@@ -260,6 +270,26 @@
       "publishedAt": "2026-12-14T12:20:45Z",
       "fetchedAt": "2026-12-17T07:14:23Z",
       "summary": "Cybersecurity firm Huntress found three separate malware campaigns using GitHub repos that offered unofficial PC versions of GTA 6."
+    },
+    {
+      "id": "news-21818f327b4a",
+      "title": "Bitcoin Back Under $47K as ETFs Snap Six-Week Losing Streak",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385041/bitcoin-back-under-47k-as-etfs-snap-six-week-losing-streak",
+      "publishedAt": "2026-12-14T11:28:37Z",
+      "fetchedAt": "2026-12-17T14:37:34Z",
+      "summary": "Bitcoin ETFs drew $571 million last week to end six weeks of outflows, though the buying faded as Bitcoin slipped back under $47,000."
+    },
+    {
+      "id": "news-79ff4230d1be",
+      "title": "Vitalik Buterin: Crypto Lets You 'Choose Your Own Reversibility'",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385038/vitalik-buterin-crypto-lets-you-choose-your-own-reversibility",
+      "publishedAt": "2026-12-14T11:08:52Z",
+      "fetchedAt": "2026-12-17T14:37:34Z",
+      "summary": "Ethereum's co-founder said banks' power to reverse payments protects users less than people think, and crypto can offer clearer guarantees."
     },
     {
       "id": "news-76c6d4df7cd4",
@@ -1470,36 +1500,6 @@
       "publishedAt": "2026-11-25T02:46:57Z",
       "fetchedAt": "2026-11-25T02:46:57Z",
       "summary": "How many of us read the terms and conditions of a contract before buying a financial product?Contracts hold the detail that shapes everyone's financial life, whether you're taking out a loan, insuring your holiday, or signing up for a crypto wallet.All firms are responsible for m"
-    },
-    {
-      "id": "news-0e1742cb747d",
-      "title": "OpenAI and Anthropic Insiders Fear Their Next AI Models Are Too Dangerous to Release",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383933/openai-and-anthropic-insiders-fear-next-ai-models-too-dangerous",
-      "publishedAt": "2026-11-24T22:36:02Z",
-      "fetchedAt": "2026-11-25T02:46:59Z",
-      "summary": "Employees at both AI labs reportedly question whether their strongest models should ever reach the public, as researchers struggle to keep increasingly capable systems under control during training and testing."
-    },
-    {
-      "id": "news-c105a475af22",
-      "title": "Coldcard Bitcoin Exploit, Revisited: How a Hidden Flaw Survived Years of Audits",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383930/coldcard-bitcoin-exploit-how-hidden-flaw-survived-years-audits",
-      "publishedAt": "2026-11-24T21:16:02Z",
-      "fetchedAt": "2026-11-25T02:46:59Z",
-      "summary": "Coinkite\u2019s postmortem reveals a software random-number generator shipped in place of the hardware one for over five years, slipping past at least 15 reviews."
-    },
-    {
-      "id": "news-788372423df7",
-      "title": "Ethereum Foundation Says AI Is a More Urgent Threat Than Quantum Computing",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/383927/ethereum-foundation-ai-more-urgent-threat-quantum-computing",
-      "publishedAt": "2026-11-24T20:36:02Z",
-      "fetchedAt": "2026-11-25T02:46:59Z",
-      "summary": "The Ethereum Foundation has doubled its protocol security team and is prioritizing a cryptographic overhaul as advances in AI threaten the mathematical assumptions that keep billions in crypto safe."
     }
   ]
 }

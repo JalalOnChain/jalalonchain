@@ -1334,6 +1334,14 @@ LEARN_PAGE_TMPL = """<!doctype html>
   .tag{ font-size:11px; background:var(--teal-soft); color:var(--teal); padding:4px 10px; border-radius:99px; font-weight:600; }
   .nav-links{ display:flex; justify-content:space-between; margin-top:36px; padding-top:20px; border-top:1px solid var(--border); font-size:13.5px; gap:12px; flex-wrap:wrap; }
   .back-home{ display:inline-block; margin-top:28px; font-size:13.5px; color:var(--accent); }
+  .crumbs{ font-size:12.5px; color:var(--text-faint); margin:-14px 0 16px; }
+  .crumbs a{ color:var(--text-muted); }
+  .related{ margin-top:30px; padding:18px 20px; background:var(--surface); border:1px solid var(--border); border-radius:14px; }
+  .related h2{ font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--text-faint); margin:0 0 10px; font-family:"IBM Plex Mono",monospace; }
+  .related ul{ list-style:none; margin:0; padding:0; }
+  .related li{ padding:7px 0; border-top:1px solid var(--border); font-size:14.5px; font-weight:600; }
+  .related li:first-child{ border-top:none; }
+  .related .tool{ margin-top:12px; font-size:13.5px; color:var(--text-muted); }
 </style>
 <style>
   .theme-toggle{ width:34px; height:34px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:none; transition:border-color .15s, color .15s; }
@@ -1350,11 +1358,13 @@ LEARN_PAGE_TMPL = """<!doctype html>
       <span class="name">Jalal<em>OnChain</em></span>
     </header>
   </a>
-  <div class="eyebrow">Daily crypto briefing</div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="%(site)s/">Home</a> &rsaquo; <a href="%(site)s/learn/">Learn</a></nav>
+  <div class="eyebrow">Crypto briefing</div>
   <h1>%(title_html)s</h1>
   <div class="date">%(date_display)s</div>
   <p class="body">%(body_html)s</p>
   <div class="tags">%(tags_html)s</div>
+  %(related_html)s
   <div class="nav-links">
     <span>%(newer_link)s</span>
     <span>%(older_link)s</span>
@@ -1376,6 +1386,44 @@ LEARN_PAGE_TMPL = """<!doctype html>
 </body>
 </html>
 """
+
+
+SEO_DESC_MAX = 155
+SEO_TITLE_MAX = 62
+MIXER_WORDS = ("mixer", "tornado", "railgun", "privacy pool", "traceab", "peel chain", "clustering", "laundering")
+
+
+def seo_description(text, limit=SEO_DESC_MAX):
+    """Search-result snippet: whole sentences up to ~155 chars, never cut mid-word."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        if len(out) + len(sent) + (1 if out else 0) > limit:
+            break
+        out = (out + " " + sent).strip()
+    if out:
+        return out
+    cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:—- ")
+    return cut + "…"
+
+
+def seo_title(title):
+    full = title + " — JalalOnChain"
+    return full if len(full) <= SEO_TITLE_MAX else title
+
+
+def related_items(entry, items, n=3):
+    tags = set(t.lower() for t in (entry.get("tags") or []))
+    scored = []
+    for it in items:
+        if it is entry or not it.get("slug"):
+            continue
+        shared = len(tags & set(t.lower() for t in (it.get("tags") or [])))
+        scored.append((shared, it.get("id", ""), it))
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [x[2] for x in scored[:n]]
 
 
 def fmt_learn_date(ymd):
@@ -1445,7 +1493,7 @@ def sync_learn_pages():
         title = entry.get("title", "").strip()
         body = entry.get("body", "").strip()
         tags = entry.get("tags", []) or []
-        description = body if len(body) <= 300 else (body[:297].rsplit(" ", 1)[0] + "...")
+        description = seo_description(body)
         canonical = SITE_URL + "/learn/" + slug + "/"
 
         newer = items[i - 1] if i > 0 else None
@@ -1457,19 +1505,46 @@ def sync_learn_pages():
 
         jsonld = json.dumps({
             "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": title,
-            "datePublished": entry.get("createdAt") or (eid + "T00:00:00Z"),
-            "dateModified": entry.get("createdAt") or (eid + "T00:00:00Z"),
-            "author": {"@type": "Organization", "name": "JalalOnChain", "url": SITE_URL + "/"},
-            "publisher": {"@type": "Organization", "name": "JalalOnChain",
-                          "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.png"}},
-            "mainEntityOfPage": canonical,
-            "description": description,
+            "@graph": [
+                {
+                    "@type": "Article",
+                    "headline": title,
+                    "datePublished": entry.get("createdAt") or (eid + "T00:00:00Z"),
+                    "dateModified": entry.get("createdAt") or (eid + "T00:00:00Z"),
+                    "author": {"@type": "Organization", "name": "JalalOnChain", "url": SITE_URL + "/"},
+                    "publisher": {"@type": "Organization", "name": "JalalOnChain",
+                                  "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.png"}},
+                    "image": SITE_URL + "/assets/logo.png",
+                    "mainEntityOfPage": canonical,
+                    "description": description,
+                    "keywords": ", ".join(tags),
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+                        {"@type": "ListItem", "position": 2, "name": "Learn", "item": SITE_URL + "/learn/"},
+                        {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
+                    ],
+                },
+            ],
         }, ensure_ascii=False)
 
+        rel = related_items(entry, items)
+        related_html = ""
+        if rel:
+            related_html = ('<div class="related"><h2>Related briefings</h2><ul>'
+                            + "".join('<li><a href="' + SITE_URL + "/learn/" + r["slug"] + '/">' + html_escape(r.get("title", "")) + "</a></li>" for r in rel)
+                            + "</ul>")
+            blob = (title + " " + body + " " + " ".join(tags)).lower()
+            if any(w in blob for w in MIXER_WORDS):
+                related_html += ('<div class="tool">Try it yourself: <a href="' + SITE_URL + '/tools/tornado-tracer/">Tornado Cash Tracer</a>'
+                                 ' &middot; <a href="' + SITE_URL + '/tools/railgun-tracer/">Railgun Tracer</a></div>')
+            related_html += "</div>"
+
         page = LEARN_PAGE_TMPL % {
-            "title": html_escape(title + " — JalalOnChain"),
+            "related_html": related_html,
+            "title": html_escape(seo_title(title)),
             "description": html_escape(description),
             "canonical": canonical,
             "site": SITE_URL,
@@ -1526,10 +1601,21 @@ def sync_learn_pages():
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>Daily crypto briefings archive — JalalOnChain</title>
-<meta name="description" content="Every past daily plain-English crypto briefing from JalalOnChain, in one archive.">
+<title>Crypto Briefings: Plain-English Explainers — JalalOnChain</title>
+<meta name="description" content="Short, plain-English explainers on how crypto really works: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more. New one every 2 days.">
 <link rel="canonical" href="%(site)s/learn/">
 <meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JalalOnChain">
+<meta property="og:url" content="%(site)s/learn/">
+<meta property="og:title" content="Crypto Briefings: Plain-English Explainers — JalalOnChain">
+<meta property="og:description" content="Short, plain-English explainers on how crypto really works: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more.">
+<meta property="og:image" content="%(site)s/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@JalalOnChain">
+<meta name="twitter:title" content="Crypto Briefings: Plain-English Explainers — JalalOnChain">
+<meta name="twitter:description" content="Short, plain-English explainers on how crypto really works: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more.">
+<meta name="twitter:image" content="%(site)s/assets/logo.png">
 <meta name="theme-color" content="#131B2B">
 <link rel="icon" type="image/png" href="%(site)s/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1577,7 +1663,7 @@ def sync_learn_pages():
       <span class="name">Jalal<em>OnChain</em></span>
     </header>
   </a>
-  <h1>All daily briefings</h1>
+  <h1>All crypto briefings</h1>
   <ul>
 %(rows)s
   </ul>
@@ -1605,6 +1691,9 @@ def sync_learn_pages():
     return items
 
 
+STATIC_PAGES_UPDATED = "2026-12-18"  # bump when the tool pages change
+
+
 def sync_sitemap(learn_items):
     urls = [
         (SITE_URL + "/", "hourly", "1.0"),
@@ -1613,11 +1702,17 @@ def sync_sitemap(learn_items):
         (SITE_URL + "/tools/tornado-tracer/", "weekly", "0.6"),
         (SITE_URL + "/tools/railgun-tracer/", "weekly", "0.6"),
     ]
-    for it in learn_items:
-        urls.append((SITE_URL + "/learn/" + it["slug"] + "/", "monthly", "0.5"))
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    newest = max((it.get("id", "") for it in learn_items), default=today) or today
+    # Real "last changed" dates: Google ignores lastmod if every URL claims to
+    # have changed today, so only the homepage gets today's date.
+    lastmod = {SITE_URL + "/": today, SITE_URL + "/learn/": newest}
+    for it in learn_items:
+        loc = SITE_URL + "/learn/" + it["slug"] + "/"
+        urls.append((loc, "monthly", "0.5"))
+        lastmod[loc] = (it.get("createdAt") or it.get("id") or today)[:10]
     body = "\n".join(
-        "  <url>\n    <loc>" + loc + "</loc>\n    <lastmod>" + today + "</lastmod>\n    <changefreq>"
+        "  <url>\n    <loc>" + loc + "</loc>\n    <lastmod>" + lastmod.get(loc, STATIC_PAGES_UPDATED) + "</lastmod>\n    <changefreq>"
         + freq + "</changefreq>\n    <priority>" + pri + "</priority>\n  </url>"
         for loc, freq, pri in urls
     )

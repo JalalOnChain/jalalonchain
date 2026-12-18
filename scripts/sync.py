@@ -1359,7 +1359,7 @@ LEARN_PAGE_TMPL = """<!doctype html>
     </header>
   </a>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="%(site)s/">Home</a> &rsaquo; <a href="%(site)s/learn/">Learn</a></nav>
-  <div class="eyebrow">Crypto briefing</div>
+  <div class="eyebrow">Lesson</div>
   <h1>%(title_html)s</h1>
   <div class="date">%(date_display)s</div>
   <p class="body">%(body_html)s</p>
@@ -1369,7 +1369,7 @@ LEARN_PAGE_TMPL = """<!doctype html>
     <span>%(newer_link)s</span>
     <span>%(older_link)s</span>
   </div>
-  <a class="back-home" href="%(site)s/learn/">&larr; All briefings</a>
+  <a class="back-home" href="%(site)s/learn/">&larr; All lessons</a>
 </div>
 <button type="button" class="theme-toggle float" id="themeToggle" aria-label="Switch between light and dark mode" title="Light / dark"></button>
 <script>
@@ -1523,7 +1523,7 @@ def sync_learn_pages():
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
-                        {"@type": "ListItem", "position": 2, "name": "Learn", "item": SITE_URL + "/learn/"},
+                        {"@type": "ListItem", "position": 2, "name": "Learn Blockchain", "item": SITE_URL + "/learn/"},
                         {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
                     ],
                 },
@@ -1533,7 +1533,7 @@ def sync_learn_pages():
         rel = related_items(entry, items)
         related_html = ""
         if rel:
-            related_html = ('<div class="related"><h2>Related briefings</h2><ul>'
+            related_html = ('<div class="related"><h2>Related lessons</h2><ul>'
                             + "".join('<li><a href="' + SITE_URL + "/learn/" + r["slug"] + '/">' + html_escape(r.get("title", "")) + "</a></li>" for r in rel)
                             + "</ul>")
             blob = (title + " " + body + " " + " ".join(tags)).lower()
@@ -1584,7 +1584,7 @@ def sync_learn_pages():
     archive_jsonld = json.dumps({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Crypto briefings archive — JalalOnChain",
+        "name": "Learn Blockchain — JalalOnChain",
         "url": SITE_URL + "/learn/",
     }, ensure_ascii=False)
     archive_tmpl = """<!doctype html>
@@ -1601,20 +1601,20 @@ def sync_learn_pages():
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>Crypto Briefings: Plain-English Explainers — JalalOnChain</title>
-<meta name="description" content="Short, plain-English explainers on how crypto really works: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more. New one every 2 days.">
+<title>Learn Blockchain: Plain-English Lessons — JalalOnChain</title>
+<meta name="description" content="Short, plain-English lessons on how blockchain and crypto really work: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more.">
 <link rel="canonical" href="%(site)s/learn/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="%(site)s/learn/">
-<meta property="og:title" content="Crypto Briefings: Plain-English Explainers — JalalOnChain">
-<meta property="og:description" content="Short, plain-English explainers on how crypto really works: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more.">
+<meta property="og:title" content="Learn Blockchain: Plain-English Lessons — JalalOnChain">
+<meta property="og:description" content="Short, plain-English lessons on how blockchain and crypto really work: mixers, bridges, MEV, stablecoins, proof of reserves and more.">
 <meta property="og:image" content="%(site)s/assets/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
-<meta name="twitter:title" content="Crypto Briefings: Plain-English Explainers — JalalOnChain">
-<meta name="twitter:description" content="Short, plain-English explainers on how crypto really works: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more.">
+<meta name="twitter:title" content="Learn Blockchain: Plain-English Lessons — JalalOnChain">
+<meta name="twitter:description" content="Short, plain-English lessons on how blockchain and crypto really work: mixers, bridges, MEV, stablecoins, proof of reserves and more.">
 <meta name="twitter:image" content="%(site)s/assets/logo.png">
 <meta name="theme-color" content="#131B2B">
 <link rel="icon" type="image/png" href="%(site)s/assets/logo.png">
@@ -1663,7 +1663,7 @@ def sync_learn_pages():
       <span class="name">Jalal<em>OnChain</em></span>
     </header>
   </a>
-  <h1>All crypto briefings</h1>
+  <h1>Learn Blockchain</h1>
   <ul>
 %(rows)s
   </ul>

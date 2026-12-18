@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("joc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CVTJPLDH93"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CVTJPLDH93');
+</script>
 <title>Tornado Cash Tracer — JalalOnChain</title>
 <meta name="description" content="Look up an Ethereum address that deposited into Tornado Cash and see which withdrawals from the same pool came soon after it.">
 <link rel="canonical" href="https://jalalonchain.com/tools/tornado-tracer/">
@@ -92,6 +100,13 @@
   .methodology ul{ margin:0 0 10px; padding-left:20px; }
   .methodology li{ font-size:13.5px; color:var(--text-muted); margin-bottom:6px; }
   .back-home{ display:inline-block; margin-top:28px; font-size:13.5px; color:var(--accent); }
+  .crumbs{ font-size:12.5px; color:var(--text-faint); margin:-14px 0 16px; }
+  .crumbs a{ color:var(--text-muted); }
+  .related{ margin:18px 0 0; padding:18px 22px; background:var(--surface); border:1px solid var(--border); border-radius:14px; }
+  .related h2{ font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--text-faint); margin:0 0 10px; font-family:"IBM Plex Mono",monospace; }
+  .related ul{ list-style:none; margin:0; padding:0; }
+  .related li{ padding:7px 0; border-top:1px solid var(--border); font-size:14.5px; font-weight:600; }
+  .related li:first-child{ border-top:none; }
 </style>
 <style>
   .theme-toggle{ width:34px; height:34px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:none; transition:border-color .15s, color .15s; }
@@ -99,6 +114,9 @@
   .theme-toggle svg{ width:17px; height:17px; }
   .theme-toggle.float{ position:fixed; top:16px; right:16px; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jalalonchain.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://jalalonchain.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Tornado Cash Tracer", "item": "https://jalalonchain.com/tools/tornado-tracer/"}]}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -109,6 +127,7 @@
     </header>
   </a>
 
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://jalalonchain.com/">Home</a> &rsaquo; <a href="https://jalalonchain.com/tools/">Tools</a></nav>
   <div class="eyebrow">Tools</div>
   <h1>Tornado Cash Tracer</h1>
   <p class="lede">Search an Ethereum address that deposited into Tornado Cash, and this tool scans the same pool's activity around that time to surface withdrawal addresses whose timing lines up closely enough to be a candidate match. These are statistical links from public on-chain data, not proof of common ownership. Read the notes below before relying on anything here.</p>
@@ -152,6 +171,7 @@
     </details>
   </div>
 
+  <div class="related"><h2>Background reading</h2><ul><li><a href="https://jalalonchain.com/learn/why-mixers-don-t-fully-break-traceability/">Why mixers don&#39;t fully break traceability</a></li><li><a href="https://jalalonchain.com/learn/why-address-clustering-matters-more-than-balances/">Why address clustering matters more than balances</a></li><li><a href="https://jalalonchain.com/learn/why-compliance-teams-care-about-peel-chains/">Why compliance teams care about &#39;peel chains&#39;</a></li></ul></div>
   <a class="back-home" href="https://jalalonchain.com/">&larr; Back to JalalOnChain</a>
 </div>
 

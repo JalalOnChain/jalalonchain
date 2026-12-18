@@ -12,28 +12,28 @@
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>Why address clustering matters more than balances — JalalOnChain</title>
-<meta name="description" content="A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent. On-chain intelligence platforms use clustering heuristics (common-input-ownership, change-address detection, deposit-address fingerprinting) to link...">
+<title>Why address clustering matters more than balances</title>
+<meta name="description" content="A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent.">
 <link rel="canonical" href="https://jalalonchain.com/learn/why-address-clustering-matters-more-than-balances/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#131B2B">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="https://jalalonchain.com/learn/why-address-clustering-matters-more-than-balances/">
-<meta property="og:title" content="Why address clustering matters more than balances — JalalOnChain">
-<meta property="og:description" content="A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent. On-chain intelligence platforms use clustering heuristics (common-input-ownership, change-address detection, deposit-address fingerprinting) to link...">
+<meta property="og:title" content="Why address clustering matters more than balances">
+<meta property="og:description" content="A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent.">
 <meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
-<meta name="twitter:title" content="Why address clustering matters more than balances — JalalOnChain">
-<meta name="twitter:description" content="A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent. On-chain intelligence platforms use clustering heuristics (common-input-ownership, change-address detection, deposit-address fingerprinting) to link...">
+<meta name="twitter:title" content="Why address clustering matters more than balances">
+<meta name="twitter:description" content="A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent.">
 <meta name="twitter:image" content="https://jalalonchain.com/assets/logo.png">
 <link rel="icon" type="image/png" href="https://jalalonchain.com/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Why address clustering matters more than balances", "datePublished": "2026-10-08T00:24:24Z", "dateModified": "2026-10-08T00:24:24Z", "author": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}, "publisher": {"@type": "Organization", "name": "JalalOnChain", "logo": {"@type": "ImageObject", "url": "https://jalalonchain.com/assets/logo.png"}}, "mainEntityOfPage": "https://jalalonchain.com/learn/why-address-clustering-matters-more-than-balances/", "description": "A single wallet's balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent. On-chain intelligence platforms use clustering heuristics (common-input-ownership, change-address detection, deposit-address fingerprinting) to link..."}
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Why address clustering matters more than balances", "datePublished": "2026-10-08T00:24:24Z", "dateModified": "2026-10-08T00:24:24Z", "author": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}, "publisher": {"@type": "Organization", "name": "JalalOnChain", "logo": {"@type": "ImageObject", "url": "https://jalalonchain.com/assets/logo.png"}}, "image": "https://jalalonchain.com/assets/logo.png", "mainEntityOfPage": "https://jalalonchain.com/learn/why-address-clustering-matters-more-than-balances/", "description": "A single wallet's balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent.", "keywords": "on-chain-forensics, clustering"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jalalonchain.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://jalalonchain.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Why address clustering matters more than balances", "item": "https://jalalonchain.com/learn/why-address-clustering-matters-more-than-balances/"}]}]}
 </script>
 <style>
   :root{ --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; color-scheme: light; }
@@ -58,6 +58,14 @@
   .tag{ font-size:11px; background:var(--teal-soft); color:var(--teal); padding:4px 10px; border-radius:99px; font-weight:600; }
   .nav-links{ display:flex; justify-content:space-between; margin-top:36px; padding-top:20px; border-top:1px solid var(--border); font-size:13.5px; gap:12px; flex-wrap:wrap; }
   .back-home{ display:inline-block; margin-top:28px; font-size:13.5px; color:var(--accent); }
+  .crumbs{ font-size:12.5px; color:var(--text-faint); margin:-14px 0 16px; }
+  .crumbs a{ color:var(--text-muted); }
+  .related{ margin-top:30px; padding:18px 20px; background:var(--surface); border:1px solid var(--border); border-radius:14px; }
+  .related h2{ font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--text-faint); margin:0 0 10px; font-family:"IBM Plex Mono",monospace; }
+  .related ul{ list-style:none; margin:0; padding:0; }
+  .related li{ padding:7px 0; border-top:1px solid var(--border); font-size:14.5px; font-weight:600; }
+  .related li:first-child{ border-top:none; }
+  .related .tool{ margin-top:12px; font-size:13.5px; color:var(--text-muted); }
 </style>
 <style>
   .theme-toggle{ width:34px; height:34px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:none; transition:border-color .15s, color .15s; }
@@ -74,11 +82,13 @@
       <span class="name">Jalal<em>OnChain</em></span>
     </header>
   </a>
-  <div class="eyebrow">Daily crypto briefing</div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://jalalonchain.com/">Home</a> &rsaquo; <a href="https://jalalonchain.com/learn/">Learn</a></nav>
+  <div class="eyebrow">Crypto briefing</div>
   <h1>Why address clustering matters more than balances</h1>
   <div class="date">October 8, 2026</div>
   <p class="body">A single wallet&#39;s balance rarely tells the real story — most large holders spread funds across dozens of addresses to obscure size and intent. On-chain intelligence platforms use clustering heuristics (common-input-ownership, change-address detection, deposit-address fingerprinting) to link these addresses into one economic entity before flagging a &#39;whale.&#39; That&#39;s why two wallets moving $60K each can be a single $120K whale move once clustered.</p>
   <div class="tags"><span class="tag">on-chain-forensics</span><span class="tag">clustering</span></div>
+  <div class="related"><h2>Related briefings</h2><ul><li><a href="https://jalalonchain.com/learn/what-a-wash-trade-looks-like-on-chain/">What a &#39;wash trade&#39; looks like on-chain</a></li><li><a href="https://jalalonchain.com/learn/why-mixers-don-t-fully-break-traceability/">Why mixers don&#39;t fully break traceability</a></li><li><a href="https://jalalonchain.com/learn/why-compliance-teams-care-about-peel-chains/">Why compliance teams care about &#39;peel chains&#39;</a></li></ul><div class="tool">Try it yourself: <a href="https://jalalonchain.com/tools/tornado-tracer/">Tornado Cash Tracer</a> &middot; <a href="https://jalalonchain.com/tools/railgun-tracer/">Railgun Tracer</a></div></div>
   <div class="nav-links">
     <span><a href="https://jalalonchain.com/learn/exchange-inflows-and-outflows-as-a-sentiment-signal/">&larr; Newer: Exchange inflows and outflows as a sentiment signal</a></span>
     <span><a href="https://jalalonchain.com/learn/why-circulating-supply-is-a-judgment-call-not-a-fact/">Older: Why &#39;circulating supply&#39; is a judgment call, not a fact &rarr;</a></span>

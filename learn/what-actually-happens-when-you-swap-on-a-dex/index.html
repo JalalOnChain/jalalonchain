@@ -13,7 +13,7 @@
   gtag('config', 'G-CVTJPLDH93');
 </script>
 <title>What actually happens when you &#39;swap&#39; on a DEX — JalalOnChain</title>
-<meta name="description" content="A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula (like Uniswap&#39;s constant-product x*y=k). Your trade size relative to pool depth determines your price impact, which is why a $500K swap on a...">
+<meta name="description" content="A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula…">
 <link rel="canonical" href="https://jalalonchain.com/learn/what-actually-happens-when-you-swap-on-a-dex/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#131B2B">
@@ -21,19 +21,19 @@
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="https://jalalonchain.com/learn/what-actually-happens-when-you-swap-on-a-dex/">
 <meta property="og:title" content="What actually happens when you &#39;swap&#39; on a DEX — JalalOnChain">
-<meta property="og:description" content="A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula (like Uniswap&#39;s constant-product x*y=k). Your trade size relative to pool depth determines your price impact, which is why a $500K swap on a...">
+<meta property="og:description" content="A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula…">
 <meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
 <meta name="twitter:title" content="What actually happens when you &#39;swap&#39; on a DEX — JalalOnChain">
-<meta name="twitter:description" content="A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula (like Uniswap&#39;s constant-product x*y=k). Your trade size relative to pool depth determines your price impact, which is why a $500K swap on a...">
+<meta name="twitter:description" content="A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula…">
 <meta name="twitter:image" content="https://jalalonchain.com/assets/logo.png">
 <link rel="icon" type="image/png" href="https://jalalonchain.com/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "What actually happens when you 'swap' on a DEX", "datePublished": "2026-10-12T01:18:58Z", "dateModified": "2026-10-12T01:18:58Z", "author": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}, "publisher": {"@type": "Organization", "name": "JalalOnChain", "logo": {"@type": "ImageObject", "url": "https://jalalonchain.com/assets/logo.png"}}, "mainEntityOfPage": "https://jalalonchain.com/learn/what-actually-happens-when-you-swap-on-a-dex/", "description": "A decentralized exchange swap doesn't match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula (like Uniswap's constant-product x*y=k). Your trade size relative to pool depth determines your price impact, which is why a $500K swap on a..."}
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "What actually happens when you 'swap' on a DEX", "datePublished": "2026-10-12T01:18:58Z", "dateModified": "2026-10-12T01:18:58Z", "author": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}, "publisher": {"@type": "Organization", "name": "JalalOnChain", "logo": {"@type": "ImageObject", "url": "https://jalalonchain.com/assets/logo.png"}}, "image": "https://jalalonchain.com/assets/logo.png", "mainEntityOfPage": "https://jalalonchain.com/learn/what-actually-happens-when-you-swap-on-a-dex/", "description": "A decentralized exchange swap doesn't match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula…", "keywords": "defi, amm"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jalalonchain.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://jalalonchain.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "What actually happens when you 'swap' on a DEX", "item": "https://jalalonchain.com/learn/what-actually-happens-when-you-swap-on-a-dex/"}]}]}
 </script>
 <style>
   :root{ --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; color-scheme: light; }
@@ -58,6 +58,14 @@
   .tag{ font-size:11px; background:var(--teal-soft); color:var(--teal); padding:4px 10px; border-radius:99px; font-weight:600; }
   .nav-links{ display:flex; justify-content:space-between; margin-top:36px; padding-top:20px; border-top:1px solid var(--border); font-size:13.5px; gap:12px; flex-wrap:wrap; }
   .back-home{ display:inline-block; margin-top:28px; font-size:13.5px; color:var(--accent); }
+  .crumbs{ font-size:12.5px; color:var(--text-faint); margin:-14px 0 16px; }
+  .crumbs a{ color:var(--text-muted); }
+  .related{ margin-top:30px; padding:18px 20px; background:var(--surface); border:1px solid var(--border); border-radius:14px; }
+  .related h2{ font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--text-faint); margin:0 0 10px; font-family:"IBM Plex Mono",monospace; }
+  .related ul{ list-style:none; margin:0; padding:0; }
+  .related li{ padding:7px 0; border-top:1px solid var(--border); font-size:14.5px; font-weight:600; }
+  .related li:first-child{ border-top:none; }
+  .related .tool{ margin-top:12px; font-size:13.5px; color:var(--text-muted); }
 </style>
 <style>
   .theme-toggle{ width:34px; height:34px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:none; transition:border-color .15s, color .15s; }
@@ -74,11 +82,13 @@
       <span class="name">Jalal<em>OnChain</em></span>
     </header>
   </a>
-  <div class="eyebrow">Daily crypto briefing</div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://jalalonchain.com/">Home</a> &rsaquo; <a href="https://jalalonchain.com/learn/">Learn</a></nav>
+  <div class="eyebrow">Crypto briefing</div>
   <h1>What actually happens when you &#39;swap&#39; on a DEX</h1>
   <div class="date">October 12, 2026</div>
   <p class="body">A decentralized exchange swap doesn&#39;t match a buyer to a seller directly — it trades against a liquidity pool using an automated market maker formula (like Uniswap&#39;s constant-product x*y=k). Your trade size relative to pool depth determines your price impact, which is why a $500K swap on a shallow pool can move price far more than the same swap on a deep one.</p>
   <div class="tags"><span class="tag">defi</span><span class="tag">amm</span></div>
+  <div class="related"><h2>Related briefings</h2><ul><li><a href="https://jalalonchain.com/learn/why-total-value-locked-can-mislead/">Why &#39;total value locked&#39; can mislead</a></li><li><a href="https://jalalonchain.com/learn/how-rug-pulls-usually-show-up-in-code-before-the-chart/">How rug pulls usually show up in code before the chart</a></li><li><a href="https://jalalonchain.com/learn/proof-of-work-vs-proof-of-stake-the-one-line-version/">Proof of work vs proof of stake, the one-line version</a></li></ul></div>
   <div class="nav-links">
     <span><a href="https://jalalonchain.com/learn/mev-the-tax-you-don-t-see-on-your-transaction/">&larr; Newer: MEV: the tax you don&#39;t see on your transaction</a></span>
     <span><a href="https://jalalonchain.com/learn/exchange-inflows-and-outflows-as-a-sentiment-signal/">Older: Exchange inflows and outflows as a sentiment signal &rarr;</a></span>

@@ -429,7 +429,7 @@
       <a href="#hub" class="nav-tab-link" data-tab="chains">Chains</a>
       <a href="#tokens">Tokens</a>
       <a href="#defi">DeFi</a>
-      <a href="#learn">Learn</a>
+      <a href="/learn/">Learn</a>
       <div class="live-pill"><span class="live-dot live" id="liveDot"></span><span id="liveText">syncing&hellip;</span></div>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" title="Light / dark"></button>
     </div>
@@ -600,13 +600,13 @@
   <div class="layout">
     <div class="feed-col">
       <div class="card k-card" id="learn">
-        <div class="k-eyebrow"><span id="kEyebrowLabel">Daily briefing</span><time id="kDate">&mdash;</time></div>
+        <div class="k-eyebrow"><span id="kEyebrowLabel">Latest lesson</span><time id="kDate">&mdash;</time></div>
         <div class="k-title" id="kTitle">Loading today&rsquo;s insight&hellip;</div>
         <div class="k-body" id="kBody"></div>
         <div class="k-tags" id="kTags"></div>
-        <div class="k-back-today" id="kBackToday" style="display:none;margin-top:10px;">&larr; back to today&rsquo;s briefing</div>
+        <div class="k-back-today" id="kBackToday" style="display:none;margin-top:10px;">&larr; back to the latest lesson</div>
         <div class="k-hist-nested">
-          <h4>Past briefings</h4>
+          <h4>Past lessons</h4>
           <div class="k-hist-scroll" id="kHistList"></div>
         </div>
       </div>
@@ -710,7 +710,7 @@
 
   function showKnowledgeDoc(doc, isToday){
     if(!doc) return;
-    document.getElementById("kEyebrowLabel").textContent = isToday ? "Daily briefing" : "Past briefing";
+    document.getElementById("kEyebrowLabel").textContent = isToday ? "Latest lesson" : "Past lesson";
     document.getElementById("kDate").innerHTML = "<a href=\"/learn/"+esc(doc.slug||doc.id)+"/\">"+esc(doc.id)+"</a>";
     document.getElementById("kTitle").textContent = doc.title||"On-chain insight";
     document.getElementById("kBody").textContent = doc.body||"";
@@ -728,7 +728,7 @@
     var hist = docs.slice(1,8);
     document.getElementById("kHistList").innerHTML = (hist.map(function(d){
       return "<a class=\"k-hist-item\" href=\"/learn/"+esc(d.slug||d.id)+"/\" data-id=\""+esc(d.id)+"\"><div class=\"ht\">"+esc(d.title||"")+"</div><div class=\"hd\">"+esc(d.id)+"</div></a>";
-    }).join("") || "<div class=\"hd\">More briefings appear here daily.</div>") + "<a class=\"k-hist-more\" href=\"/learn/\">View all briefings &rarr;</a>";
+    }).join("") || "<div class=\"hd\">New lessons appear here every few days.</div>") + "<a class=\"k-hist-more\" href=\"/learn/\">View all lessons &rarr;</a>";
   }
 
   function renderLaunches(){

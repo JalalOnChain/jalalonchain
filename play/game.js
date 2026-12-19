@@ -382,7 +382,7 @@
     for (var bi = 0; bi < lv.obs.length; bi++){ var bo = lv.obs[bi]; if (bo.x > run.d + 40) break; if (bo.t !== "boost" || bo.used) continue;
       if (run.ground && run.d > bo.x && run.d < bo.x + bo.w){ bo.used = true; run.vy = -1180; run.ground = false; run.jumps = 1; run.y -= 1; run.fx.push({ t: "txt", x: run.d, y: run.y - 70, s: "YIELD BOOST!", c: "#FBBF24", life: 0.8 }); beep(660, .15, "triangle", .05); } }
     if (!landed){
-      if (solid && run.y >= GY && run.vy >= 0){ run.y = GY; run.vy = 0; run.ground = true; run.jumps = 0; }
+      if (solid && run.y >= GY && run.vy >= 0 && prevY <= GY + 4){ run.y = GY; run.vy = 0; run.ground = true; run.jumps = 0; } // once you drop into a gap you can't pop back out
       else if (!solid && run.y >= GY) { run.ground = false; }
       else if (run.y < GY && run.vy !== 0) run.ground = false;
     }

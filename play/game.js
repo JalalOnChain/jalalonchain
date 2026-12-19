@@ -59,9 +59,12 @@
     scam:    { name: "SCAM",    from: 4, color: "#3EE8B5", hit: "FAKE AIRDROP", reward: { sol: 1 } },
     poison:  { name: "POISON",  from: 5, color: "#4FD1FF", hit: "POISONED",  reward: { sol: 3 } },
     ponzi:   { name: "PONZI",   from: 6, color: "#C084FC", hit: "COLLAPSED", reward: { eth: 1, trx: 1 } },
+    airdrop: { name: "AIRDROP", from: 3, color: "#FDE68A", hit: "FAKE AIRDROP", reward: { sol: 1 } },
     drainer: { name: "DRAINER", from: 8, color: "#FF4F7B", hit: "DRAINED",   reward: { eth: 1, sol: 1 } }
   };
-  var THREAT_ORDER = ["spam", "scam", "poison", "ponzi", "drainer"];
+  var DROP_REAL = ["\u2713 SOL AIRDROP", "\u2713 ETH AIRDROP", "\u2713 TRX AIRDROP", "\u2713 VERIFIED DROP"];
+  var DROP_FAKE = ["FREE 1000 ETH!!", "CLAIM NOW \u23F0", "S0L AIRDR0P", "ETHH GIVEAWAY", "100x BONUS!!!", "CONNECT WALLET"];
+  var THREAT_ORDER = ["spam", "airdrop", "scam", "poison", "ponzi", "drainer"];
 
   /* ================= SAVE (swap for a server store later) ================= */
   // To add player accounts later, implement a RemoteStore with the same
@@ -178,6 +181,17 @@
       x += o.w + gap;
     }
     obs.sort(function(a, b){ return a.x - b.x; });
+    var mixers = [];
+    if (w === 3 || (boss && w > 3)){
+      var nm = w === 3 ? 3 : 1;
+      for (var mi = 0; mi < nm; mi++){
+        var mx = Math.round(length * (mi + 1) / (nm + 1)), R3 = rng(level * 31 + mi);
+        obs = obs.filter(function(o){ return o.x + o.w < mx - speed * 0.9 || o.x > mx + speed * 0.9; });
+        coins = coins.filter(function(c){ return c.x < mx - speed * 0.9 || c.x > mx + speed * 0.9; });
+        var n = 8 + Math.floor(R3() * 3);
+        mixers.push({ x: mx, n: n, traced: Math.floor(R3() * n), spin: 1.6 + level * 0.01, taken: [] });
+      }
+    }
     var threats = [], R2 = rng(level * 7919 + 3);
     var tTypes = THREAT_ORDER.filter(function(k){ return level >= THREAT[k].from; });
     if (level >= 2){
@@ -191,12 +205,13 @@
         if (tk === "poison"){ // keep the two gates clear of obstacles
           for (var g = 0; g < 80; g++){ var clash = obs.some(function(o){ return o.x < tx + speed * 0.8 && o.x + o.w > tx - speed * 0.8; }); if (!clash) break; tx += 37; }
         }
+        if (mixers.some(function(m){ return Math.abs(m.x - tx) < speed * 1.4; })) continue;
         threats.push({ k: tk, x: tx, n: tk === "spam" ? Math.min(5, 2 + Math.floor(level / 20)) : 1 });
       }
       threats.sort(function(a, b){ return a.x - b.x; });
     }
     var addr = makeAddr(R2), fake = fakeAddr(addr, R2);
-    return { level: level, world: w, boss: boss, speed: speed, length: length, obs: obs, coins: coins, totalCoins: coins.length, threats: threats, addr: addr };
+    return { level: level, world: w, boss: boss, speed: speed, length: length, obs: obs, coins: coins, totalCoins: coins.length, threats: threats, addr: addr, mixers: mixers };
   }
 
   /* ================= CANVAS ================= */
@@ -224,6 +239,7 @@
             foes: [], shots: [], cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [] };
     lv.coins.forEach(function(c){ c.taken = false; c.px = c.x; c.py = c.y; });
     lv.obs.forEach(function(o){ o.gone = false; o.tm = 0; o.used = false; o.hitDone = false; });
+    lv.mixers.forEach(function(m){ m.taken = []; });
   }
 
   function playerBox(){
@@ -291,10 +307,28 @@
       if (run.hearts <= 0) lose();
     }
   }
+  function catchDrop(f){
+    if (f.real){
+      run.got.sol += 3; run.got.eth += 1; sfx.coin("sol");
+      run.fx.push({ t: "txt", x: run.d + 20, y: run.y - 90, s: "REAL AIRDROP \u2713  +3 SOL +1 ETH", c: "#34D399", life: 1.4 });
+    } else {
+      if (run.inv > 0) return;
+      if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: run.y - 90, s: "SHIELD BLOCKED FAKE AIRDROP", c: "#9AA3FF", life: 1.2 }); return; }
+      takeCoins("sol", 2); takeCoins("trx", 2);
+      run.fx.push({ t: "txt", x: run.d + 30, y: run.y - 90, s: "FAKE AIRDROP! you signed a drainer  -1 \u2665 -2 SOL -2 TRX", c: "#FF5A6A", life: 1.8 });
+      (run.hitLog = run.hitLog || []).push("airdrop");
+      run.hearts--; run.hits++; run.inv = 1.4; sfx.hit();
+      if (run.hearts <= 0) lose();
+    }
+  }
   function foeKilled(f){
+    if (f.k === "airdrop" && f.real){
+      run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 22, s: "OOPS, THAT ONE WAS REAL", c: "#FDE68A", life: 1.1 });
+      run.fx.push({ t: "boom", x: run.d + f.rx, y: f.y, c: "#FDE68A", life: 0.35 }); return;
+    }
     var T = THREAT[f.k], parts = [];
     Object.keys(T.reward).forEach(function(k){ run.got[k] += T.reward[k]; parts.push("+" + T.reward[k] + " " + COIN[k].name); });
-    run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 22, s: "BLOCKED " + T.name, c: T.color, life: 0.9 });
+    run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 22, s: "BLOCKED " + (f.k === "airdrop" ? "FAKE AIRDROP" : T.name), c: T.color, life: 0.9 });
     run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 6, s: parts.join(" "), c: "#E7ECF5", life: 0.9 });
     run.fx.push({ t: "boom", x: run.d + f.rx, y: f.y, c: T.color, life: 0.35 });
     beep(220, .12, "sawtooth", .05);
@@ -377,6 +411,8 @@
         else if (th.k === "scam"){ f.rx = edge; f.y = GY - 12; }
         else if (th.k === "ponzi"){ f.rx = edge; f.y = GY - 18; f.vy = -420; }
         else if (th.k === "drainer"){ f.rx = edge; f.y = GY - 16; }
+        else if (th.k === "airdrop"){ f.rx = edge * 0.8; f.y = -30; f.real = Math.random() < 0.5; f.hp = 1;
+          f.txt = f.real ? DROP_REAL[Math.floor(Math.random() * DROP_REAL.length)] : DROP_FAKE[Math.floor(Math.random() * DROP_FAKE.length)]; }
         else if (th.k === "poison"){ f.rx = edge + 40; f.y = GY - 60; f.gate = true; f.upOK = Math.random() < 0.5;
           var fk = fakeAddr(lv.addr, Math.random); f.top = f.upOK ? lv.addr : fk; f.bot = f.upOK ? fk : lv.addr; }
         run.foes.push(f);
@@ -389,7 +425,9 @@
       if (f.k === "spam"){ f.rx -= (sp * 0.5 + 60 + lvl) * dt; f.y = f.base + Math.sin(f.t * 5 + f.ph) * 26; }
       else if (f.k === "scam"){ f.rx -= (sp * 0.85 + lvl) * dt; }
       else if (f.k === "ponzi"){ f.rx -= (sp * 0.7 + lvl) * dt; f.vy += 1500 * dt; f.y += f.vy * dt; if (f.y >= GY - 18){ f.y = GY - 18; f.vy = -380 - (f.t % 2 < 1 ? 60 : 0); } }
-      else if (f.k === "drainer"){ f.rx -= (sp * 0.6 + lvl) * dt; } // crawls along the road towards you, slowly
+      else if (f.k === "drainer"){ f.rx -= (sp * 0.6 + lvl) * dt; }
+      else if (f.k === "airdrop"){ // floats down on a parachute, then sits on the road
+        if (f.y < GY - 16){ f.y = Math.min(GY - 16, f.y + 70 * dt); f.rx -= (sp * 0.45) * dt; } else f.rx -= sp * dt; } // crawls along the road towards you, slowly
       else if (f.k === "poison"){ f.rx -= sp * dt; if (!f.passed && f.rx <= 0){ f.passed = true; gatePass(f); } }
       if (f.rx < -PX - 60) f.alive = false;
     });
@@ -411,9 +449,24 @@
     run.foes.forEach(function(f){
       if (!f.alive || f.gate) return;
       var r = f.k === "ponzi" || f.k === "drainer" ? 16 : 12;
-      if (f.rx + r > x0 && f.rx - r < x1 && f.y + r > bb.y0 && f.y - r < bb.y1){ f.alive = false; foeHit(f); }
+      if (f.rx + r > x0 && f.rx - r < x1 && f.y + r > bb.y0 && f.y - r < bb.y1){ f.alive = false; if (f.k === "airdrop") catchDrop(f); else foeHit(f); }
     });
     run.foes = run.foes.filter(function(f){ return f.alive; });
+
+    // mixers: coins spin around a ring; grab what you can, and find the one you're tracing
+    var pb2 = playerBox();
+    lv.mixers.forEach(function(m){
+      if (Math.abs(m.x - run.d) > 220) return;
+      for (var i = 0; i < m.n; i++){
+        if (m.taken[i]) continue;
+        var a = run.t * m.spin + i * Math.PI * 2 / m.n, cx = m.x + Math.cos(a) * 78, cy = GY - 110 + Math.sin(a) * 78;
+        if (cx + 11 > pb2.x0 && cx - 11 < pb2.x1 && cy + 11 > pb2.y0 && cy - 11 < pb2.y1){
+          m.taken[i] = true;
+          if (i === m.traced){ run.got.btc += 1; run.got.sol += 2; sfx.win(); run.fx.push({ t: "txt", x: cx, y: cy - 16, s: "TRACED IT! +1 \u20BF +2 SOL", c: "#F5B93A", life: 1.4 }); }
+          else { var kk = ["trx", "sol", "trx", "eth"][i % 4]; run.got[kk] += 1; sfx.coin(kk); run.fx.push({ t: "txt", x: cx, y: cy - 10, s: "+1 " + COIN[kk].name, c: COIN[kk].color, life: 0.7 }); }
+        }
+      }
+    });
 
     // coins
     var pull = Math.max(save.upg.magnet ? 30 + save.upg.magnet * 22 : 0, run.mega > 0 ? 190 : 0);
@@ -670,6 +723,7 @@
   function drawFoe(f, t){
     var x = PX + f.rx, y = f.y, T = THREAT[f.k];
     if (f.gate){ drawGates(f, x, t); return; }
+    if (f.k === "airdrop"){ drawDrop(f, x, y, t); return; }
     ctx.save();
     ctx.shadowColor = T.color; ctx.shadowBlur = 14;
     var flash = f.hurtT > 0; if (flash) f.hurtT -= 1 / 60;
@@ -703,6 +757,46 @@
     ctx.restore();
     ctx.fillStyle = T.color; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillText(T.name, x, y - (f.k === "ponzi" ? 26 : 20));
+  }
+
+  function drawDrop(f, x, y, t){
+    // same parachute and crate for both; only the tag tells you which is real
+    var landed = y >= GY - 16;
+    if (!landed){
+      ctx.strokeStyle = "rgba(231,236,245,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 12, y - 10); ctx.lineTo(x - 22, y - 40); ctx.moveTo(x + 12, y - 10); ctx.lineTo(x + 22, y - 40); ctx.moveTo(x, y - 10); ctx.lineTo(x, y - 46); ctx.stroke();
+      ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.arc(x, y - 40, 24, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.arc(x, y - 40, 24, Math.PI, Math.PI * 1.33); ctx.lineTo(x, y - 40); ctx.fill(); ctx.beginPath(); ctx.arc(x, y - 40, 24, Math.PI * 1.66, 0); ctx.lineTo(x, y - 40); ctx.fill();
+    }
+    ctx.fillStyle = "#3b2f1a"; ctx.fillRect(x - 13, y - 11, 26, 22); ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 1.5; ctx.strokeRect(x - 12.5, y - 10.5, 25, 21);
+    ctx.beginPath(); ctx.moveTo(x - 13, y); ctx.lineTo(x + 13, y); ctx.moveTo(x, y - 11); ctx.lineTo(x, y + 11); ctx.stroke();
+    // the tag
+    ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var tw = ctx.measureText(f.txt).width + 10, ty = landed ? y - 24 : y + 22;
+    ctx.fillStyle = "rgba(11,18,32,.9)"; ctx.fillRect(x - tw / 2, ty - 7, tw, 14); ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 1; ctx.strokeRect(x - tw / 2 + .5, ty - 6.5, tw - 1, 13);
+    ctx.fillStyle = "#FDE68A"; ctx.fillText(f.txt, x, ty + 0.5);
+  }
+  function drawMixer(m, t){
+    var cx = m.x - run.d + PX, cy = GY - 110;
+    if (cx < -160 || cx > W + 160) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(192,132,252,.5)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 50;
+    ctx.beginPath(); ctx.arc(cx, cy, 78, 0, 7); ctx.stroke(); ctx.lineDashOffset = t * 30; ctx.beginPath(); ctx.arc(cx, cy, 52, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    for (var k = 0; k < 14; k++){ var a2 = -t * 3 + k * 0.45, r2 = 10 + k * 3; ctx.fillStyle = "rgba(192,132,252," + (0.5 - k * 0.03) + ")"; ctx.beginPath(); ctx.arc(cx + Math.cos(a2) * r2, cy + Math.sin(a2) * r2, 2, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#C084FC"; ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("MIXER", cx, cy);
+    ctx.font = "8px 'Share Tech Mono', monospace"; ctx.fillText("find your coin", cx, cy + 12);
+    ctx.restore();
+    for (var i = 0; i < m.n; i++){
+      if (m.taken[i]) continue;
+      var a = run.t * m.spin + i * Math.PI * 2 / m.n, px = cx + Math.cos(a) * 78, py = cy + Math.sin(a) * 78;
+      if (i === m.traced){
+        ctx.save(); ctx.shadowColor = "#F5B93A"; ctx.shadowBlur = 16; ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(px, py, 15 + Math.sin(t * 8) * 2, 0, 7); ctx.stroke(); ctx.restore();
+        drawCoin(px, py, "btc", t, 11, true);
+        ctx.fillStyle = "#F5B93A"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("YOUR TX", px, py - 21);
+      } else {
+        ctx.save(); hexPath(px, py, 10, 1); ctx.fillStyle = "#4b4560"; ctx.fill(); ctx.strokeStyle = "rgba(231,236,245,.5)"; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = "#E7ECF5"; ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", px, py + 1); ctx.restore();
+      }
+    }
   }
 
   function drawGates(f, x, t){
@@ -888,8 +982,8 @@
       ctx.fillStyle = "rgba(8,32,43,.92)"; ctx.fillRect(bx - 12, GY + 22, tw + 24, 26); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 1; ctx.strokeRect(bx - 11.5, GY + 22.5, tw + 23, 25);
       parts.forEach(function(q){ ctx.fillStyle = q[1]; ctx.fillText(q[0], bx, GY + 35.5); bx += ctx.measureText(q[0]).width; }); ctx.textBaseline = "top"; }
     if (run.banner){ var bT = THREAT[run.banner.k], ba = Math.min(1, run.banner.life * 2) * (0.65 + 0.35 * Math.sin(run.t * 18));
-      ctx.globalAlpha = ba; ctx.fillStyle = "rgba(11,18,32,.75)"; ctx.fillRect(W / 2 - 110, 40, 220, 24); ctx.strokeStyle = bT.color; ctx.lineWidth = 1.5; ctx.strokeRect(W / 2 - 110, 40, 220, 24);
-      ctx.fillStyle = bT.color; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("\u26A0 " + bT.name + " INCOMING", W / 2, 52.5); ctx.globalAlpha = 1; ctx.textBaseline = "top"; }
+      ctx.globalAlpha = ba; ctx.fillStyle = "rgba(11,18,32,.75)"; ctx.fillRect(W / 2 - 150, 40, 300, 24); ctx.strokeStyle = bT.color; ctx.lineWidth = 1.5; ctx.strokeRect(W / 2 - 150, 40, 300, 24);
+      ctx.fillStyle = bT.color; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(run.banner.k === "airdrop" ? "AIRDROP INCOMING \u00B7 REAL OR FAKE?" : "\u26A0 " + bT.name + " INCOMING", W / 2, 52.5); ctx.globalAlpha = 1; ctx.textBaseline = "top"; }
     st.forEach(function(s2, i){ i += run.banner ? 3 : 0; ctx.fillStyle = s2[1]; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(s2[0], W / 2, 42 + i * 14); ctx.textAlign = "left"; });
     if (run.spam > 0){
       ctx.globalAlpha = Math.min(1, run.spam) * 0.9;
@@ -931,6 +1025,7 @@
     var low = run.slide > 0 && run.ground, gy = run.y - (low ? 14 : 32);
     if (!(run.inv > 0 && Math.floor(t * 12) % 2)){ ctx.fillStyle = "#8fa0bd"; ctx.fillRect(PX + 8, gy - 3, 12, 6); ctx.fillStyle = "#34D399"; ctx.fillRect(PX + 18, gy - 2, 3, 4); }
     if (run.flash > 0){ ctx.fillStyle = "rgba(52,211,153,.9)"; ctx.beginPath(); ctx.arc(PX + 23, gy, 6, 0, 7); ctx.fill(); }
+    lv.mixers.forEach(function(m){ drawMixer(m, t); });
     run.foes.forEach(function(f){ drawFoe(f, t); });
     ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 10; ctx.fillStyle = "#7CF5C8";
     run.shots.forEach(function(s){ // each shot is a validator node with a link trail
@@ -999,10 +1094,11 @@
     show("scrPre");
   }
   function threatBrief(L){
-    if (!L.threats.length) return "<br><span class='small'>No threats in this block. Warm up!</span>";
+    var mixTxt = L.mixers.length ? " &nbsp;<b style='color:#C084FC;font-family:\"Share Tech Mono\",monospace'>MIXER \u00D7" + L.mixers.length + "</b>" : "";
+    if (!L.threats.length) return mixTxt ? "<br><span class='small'>In this block:</span>" + mixTxt :  "<br><span class='small'>No threats in this block. Warm up!</span>";
     var cnt = {}; L.threats.forEach(function(t){ cnt[t.k] = (cnt[t.k] || 0) + 1; });
     return "<br><span class='small'>Threats in this block:</span> " + THREAT_ORDER.filter(function(k){ return cnt[k]; }).map(function(k){
-      var T = THREAT[k]; return "<b style='color:" + T.color + ";font-family:\"Share Tech Mono\",monospace;letter-spacing:.06em'>" + T.name + " \u00D7" + cnt[k] + "</b>"; }).join(" &nbsp;");
+      var T = THREAT[k]; if (k === "airdrop") return "<b style='color:" + T.color + ";font-family:\"Share Tech Mono\",monospace;letter-spacing:.06em'>AIRDROP \u00D7" + cnt[k] + " (real or fake?)</b>"; return "<b style='color:" + T.color + ";font-family:\"Share Tech Mono\",monospace;letter-spacing:.06em'>" + T.name + " \u00D7" + cnt[k] + "</b>"; }).join(" &nbsp;") + mixTxt;
   }
   function renderPreGear(){
     var html = ["heart", "shield", "mega"].map(function(id){

@@ -31,9 +31,10 @@
 <link rel="icon" type="image/png" href="https://jalalonchain.com/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Why 'unrealized loss' whales aren't the same as insolvent whales", "datePublished": "2026-09-26T00:24:35Z", "dateModified": "2026-09-26T00:24:35Z", "author": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}, "publisher": {"@type": "Organization", "name": "JalalOnChain", "logo": {"@type": "ImageObject", "url": "https://jalalonchain.com/assets/logo.png"}}, "image": "https://jalalonchain.com/assets/logo.png", "mainEntityOfPage": "https://jalalonchain.com/learn/why-unrealized-loss-whales-aren-t-the-same-as-insolvent-whales/", "description": "A wallet showing a large paper loss on a token position (cost basis versus current price) isn't in trouble unless it's leveraged or needs to close the…", "keywords": "market-structure"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jalalonchain.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn Blockchain", "item": "https://jalalonchain.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Why 'unrealized loss' whales aren't the same as insolvent whales", "item": "https://jalalonchain.com/learn/why-unrealized-loss-whales-aren-t-the-same-as-insolvent-whales/"}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Why 'unrealized loss' whales aren't the same as insolvent whales", "datePublished": "2026-09-26T00:24:35Z", "dateModified": "2026-09-26T00:24:35Z", "author": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}, "publisher": {"@type": "Organization", "name": "JalalOnChain", "logo": {"@type": "ImageObject", "url": "https://jalalonchain.com/assets/logo.png"}}, "image": "https://jalalonchain.com/assets/logo.png", "mainEntityOfPage": "https://jalalonchain.com/learn/why-unrealized-loss-whales-aren-t-the-same-as-insolvent-whales/", "description": "A wallet showing a large paper loss on a token position (cost basis versus current price) isn't in trouble unless it's leveraged or needs to close the…", "keywords": "market-structure"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jalalonchain.com/"}, {"@type": "ListItem", "position": 2, "name": "Reading the Chain", "item": "https://jalalonchain.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Why 'unrealized loss' whales aren't the same as insolvent whales", "item": "https://jalalonchain.com/learn/why-unrealized-loss-whales-aren-t-the-same-as-insolvent-whales/"}]}]}
 </script>
 <style>
   :root{ --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; color-scheme: light; }
@@ -73,6 +74,39 @@
   .theme-toggle svg{ width:17px; height:17px; }
   .theme-toggle.float{ position:fixed; top:16px; right:16px; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 </style>
+<style>
+/* HUD details */
+.eyebrow{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--hud); font-weight:700; margin-bottom:8px; }
+h1{ position:relative; padding-bottom:12px; }
+h1::after{ content:""; position:absolute; left:0; bottom:0; width:64px; height:3px; background:linear-gradient(90deg,var(--hud),var(--hud2)); box-shadow:0 0 12px var(--hud); }
+.lede{ font-size:15px; color:var(--text-muted); margin:6px 0 22px; max-width:620px; }
+ul.hud-list{ list-style:none; margin:0; padding:0; counter-reset:n; }
+ul.hud-list li{ border:none !important; margin-bottom:8px; counter-increment:n; }
+ul.hud-list li a{ position:relative; display:flex; align-items:center; gap:14px; padding:14px 16px !important; background:color-mix(in srgb, var(--surface) 90%, transparent); border:1px solid color-mix(in srgb, var(--hud) 28%, var(--border)); clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); transition:border-color .15s, box-shadow .15s; text-decoration:none !important; }
+ul.hud-list li a::before{ content:counter(n, decimal-leading-zero); font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:12px; color:var(--hud); min-width:22px; }
+ul.hud-list li a:hover{ border-color:var(--hud); box-shadow:inset 3px 0 0 var(--hud); }
+ul.hud-list li a .t{ flex:1; }
+.lesson-card{ position:relative; background:color-mix(in srgb, var(--surface) 92%, transparent); border:1px solid color-mix(in srgb, var(--hud) 30%, var(--border)); padding:20px 22px; clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.lesson-card::before{ content:""; position:absolute; top:0; right:0; width:46px; height:3px; background:var(--hud); box-shadow:0 0 10px var(--hud); }
+.lesson-card::after{ content:""; position:absolute; bottom:0; left:0; width:46px; height:3px; background:var(--hud2); box-shadow:0 0 10px var(--hud2); }
+.lesson-card .body{ margin:0; }
+/* ===== ROBOTIC / HUD THEME (inner pages) ===== */
+:root{ --hud:#34D399; --hud2:#818CF8; --grid:rgba(52,211,153,.06); }
+:root[data-theme="light"]{ --hud:#047857; --hud2:#4F46E5; --grid:rgba(4,120,87,.07); }
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){ --hud:#047857; --hud2:#4F46E5; --grid:rgba(4,120,87,.07); } }
+body{ background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:36px 36px; background-attachment:fixed; }
+body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:200; background:repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px); }
+h1,h2,h3,header.site .name{ font-family:"Orbitron","IBM Plex Sans",sans-serif !important; letter-spacing:.03em; }
+h1{ font-weight:800; }
+.eyebrow,.crumbs,.date,.tag,.hint,.back-home,.go,li .d,.related h2,.panel h2{ font-family:"Share Tech Mono","IBM Plex Mono",monospace !important; }
+.eyebrow::before{ content:"// "; }
+.panel,.related,.tcard,.dep-card,.notice,.verdict{ border-radius:0 !important; position:relative; border-color:color-mix(in srgb, var(--hud) 35%, var(--border)) !important; clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.panel::before,.related::before,.tcard::before{ content:""; position:absolute; top:0; right:0; width:46px; height:3px; background:var(--hud); box-shadow:0 0 10px var(--hud); }
+.panel::after,.related::after,.tcard::after{ content:""; position:absolute; bottom:0; left:0; width:46px; height:3px; background:var(--hud2); box-shadow:0 0 10px var(--hud2); }
+#searchBtn,#go,.tag,.theme-toggle,input,textarea{ border-radius:2px !important; }
+#searchBtn,#go{ clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); text-transform:uppercase; letter-spacing:.05em; }
+.tag{ text-transform:uppercase; letter-spacing:.04em; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -83,11 +117,13 @@
     </header>
   </a>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://jalalonchain.com/">Home</a> &rsaquo; <a href="https://jalalonchain.com/learn/">Learn</a></nav>
-  <div class="eyebrow">Lesson</div>
+  <div class="eyebrow">Reading the Chain</div>
   <h1>Why &#39;unrealized loss&#39; whales aren&#39;t the same as insolvent whales</h1>
   <div class="date">September 26, 2026</div>
-  <p class="body">A wallet showing a large paper loss on a token position (cost basis versus current price) isn&#39;t in trouble unless it&#39;s leveraged or needs to close the position — plenty of large holders run multi-year theses through deep drawdowns without forced selling. Unrealized P&amp;L is a data point, not a prediction of behavior.</p>
-  <div class="tags"><span class="tag">market-structure</span></div>
+  <div class="lesson-card">
+    <p class="body">A wallet showing a large paper loss on a token position (cost basis versus current price) isn&#39;t in trouble unless it&#39;s leveraged or needs to close the position — plenty of large holders run multi-year theses through deep drawdowns without forced selling. Unrealized P&amp;L is a data point, not a prediction of behavior.</p>
+    <div class="tags"><span class="tag">market-structure</span></div>
+  </div>
   <div class="related"><h2>Related lessons</h2><ul><li><a href="https://jalalonchain.com/learn/what-a-wash-trade-looks-like-on-chain/">What a &#39;wash trade&#39; looks like on-chain</a></li><li><a href="https://jalalonchain.com/learn/mev-the-tax-you-don-t-see-on-your-transaction/">MEV: the tax you don&#39;t see on your transaction</a></li><li><a href="https://jalalonchain.com/learn/exchange-inflows-and-outflows-as-a-sentiment-signal/">Exchange inflows and outflows as a sentiment signal</a></li></ul></div>
   <div class="nav-links">
     <span><a href="https://jalalonchain.com/learn/how-rug-pulls-usually-show-up-in-code-before-the-chart/">&larr; Newer: How rug pulls usually show up in code before the chart</a></span>

@@ -49,6 +49,7 @@
   .chip.btc i{ background:var(--btc); } .chip.eth i{ background:var(--eth); } .chip.sol i{ background:var(--sol); } .chip.trx i{ background:var(--trx); } .chip.eth i,.chip.sol i,.chip.trx i{ font-size:9px; letter-spacing:.04em; clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 50%,calc(100% - 5px) 100%,5px 100%,0 50%); }
   #stage{ position:relative; flex:1; min-height:0; }
   canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  canvas.cos{ position:static; inset:auto; width:60px; height:55px; }
   .screen{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:16px; z-index:4; background:rgba(8,13,24,.72); backdrop-filter:blur(3px); overflow:auto; }
   .screen.on{ display:flex; }
   .panel{ position:relative; width:min(560px,100%); background:var(--surface); border:1px solid rgba(52,211,153,.4); padding:22px 22px 20px; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); max-height:100%; overflow:auto; }
@@ -130,7 +131,7 @@
       <div class="panel">
         <div class="lab">// Beta · Free · No sign-up</div>
         <h1><em>Blockchain</em> <span>Runner</span> <sup style="font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:.1em;color:#06140E;background:var(--mint);padding:2px 8px;vertical-align:super">BETA</sup></h1>
-        <p>Your little miner bot is running along the chain. Jump over blocks, slide under firewalls, dodge hacker drones and grab every coin you can. Spend your coins on upgrades to reach block 100.</p>
+        <p>You&rsquo;re a JOC investigator running along the chain. Jump the junk, slide under MEV bots, fire nodes at spam, scams, ponzis and drainers, and don&rsquo;t fall for address poisoning. Spend your coins on upgrades to reach block 100.</p>
         <div class="roles" id="roles"></div>
         <div class="btns">
           <button class="btn primary" id="bPlay" type="button">&#9654; Play</button>
@@ -147,13 +148,22 @@
       <div class="panel">
         <div class="lab">// How to play</div>
         <h2>Controls</h2>
-        <p class="keys">Jump: Space / &uarr; / W, or tap the left side<br>Slide: &darr; / S, or the SLIDE button<br>Fire a node: F / X / &rarr;, or the FIRE button<br>Pause: P / Esc</p>
-        <p>Tap jump again in the air for a double jump once you&rsquo;ve bought Rocket Boots.</p>
-        <h2 style="margin-top:12px">Dangers</h2>
-        <p><b style="color:var(--text)">Blocks</b> &mdash; jump over. <b style="color:var(--text)">Broken links</b> (gaps) &mdash; jump across. <b style="color:var(--text)">Firewalls</b> (red lasers) &mdash; slide under. <b style="color:var(--text)">Hacker drones</b> &mdash; slide under or jump over.</p>
-        <p><b style="color:var(--text)">Threats you can shoot</b> (from level 2): <b style="color:#F5B93A">SPAM</b> flies at you in waves and floods your screen with pop-ups. <b style="color:#3EE8B5">SCAM</b> rolls along the road like a fake coin; if it gets you, you're poisoned and your next coins go to the scammer's address. <b style="color:#C084FC">PONZI</b> bounces in and takes 2 shots; if it lands on you, it collapses and takes 30% of your run coins. <b style="color:#FF5A6A">EXPLOIT</b> dives from the sky after a warning and drains 1 ETH, 1 SOL and 1 TRX. Fire nodes at them for a small reward, or dodge them.</p>
+        <p class="keys">Jump: Space / &uarr; / W, or tap the screen / JUMP<br>Slide: &darr; / S, or SLIDE<br>Fire a node: F / X / D / &rarr;, or FIRE<br>Pause: P / Esc, or &#10074;&#10074;</p>
+        <p>You're a JOC investigator running along the chain. You only jump, slide and fire; the running is automatic. With Rocket Boots, tap jump again in the air for a double jump.</p>
+        <h2 style="margin-top:12px">Hearts</h2>
+        <p>Every hit costs <b style="color:var(--text)">1 heart</b>: obstacles, falling, threats and the wrong poison gate. After a hit you blink for a moment and can&rsquo;t be hit again. Firewall Shield (blue hexagon) blocks one hit.</p>
+        <h2 style="margin-top:12px">On the road</h2>
+        <p><b style="color:#F5B93A">SPAM</b> / <b style="color:#3EE8B5">SCAM</b> / <b style="color:#C084FC">PONZI</b> / <b style="color:#FF5A6A">EXPLOIT</b> junk &mdash; jump over. <b style="color:var(--text)">Broken links</b> &mdash; jump across. <b style="color:#FF8A3D">MEV bots</b> scanning the road &mdash; slide under. <b style="color:var(--text)">Hacker drones</b> &mdash; jump the low ones, slide under the high ones.</p>
+        <h2 style="margin-top:12px">Threats</h2>
+        <p>A warning flashes before each one, and the level screen tells you what&rsquo;s coming. Fire nodes at them (they aim themselves) or dodge.</p>
+        <p><b style="color:#F5B93A">SPAM</b> flies in waves; pop-ups cover your screen, &minus;1 TRX. <b style="color:#3EE8B5">SCAM</b> rolls a &ldquo;FREE&rdquo; coin at you, &minus;2 SOL. <b style="color:#C084FC">PONZI</b> bounces in (2 shots), takes 30% of your run coins. <b style="color:#FF4F7B">DRAINER</b> crawls along the road (2 shots), drains 1 ETH, 1 SOL and 1 TRX.</p>
+        <p><b style="color:#4FD1FF">ADDRESS POISONING</b>: two gates come at you with addresses that start and end the same. Check the <b style="color:#FFE27A">middle</b> against YOUR WALLET at the bottom, then jump into the top gate or run through the bottom one. Right one: +3 SOL. Wrong one: &minus;1 heart and for 6 seconds your coins go to the scammer.</p>
+        <h2 style="margin-top:12px">Worlds</h2>
+        <p>Each world plays differently. <b style="color:var(--text)">Bridge Crossing</b>: ride moving relayer platforms across chains, and watch for PENDING planks that fail. <b style="color:var(--text)">DeFi Canyon</b>: jump the liquidity pools, hit APY pads for a big boost. <b style="color:var(--text)">Rug Pull Ridge</b>: rugs get pulled from under you, and it&rsquo;s dark. <b style="color:var(--text)">Exploit Zone</b>: junk and MEV bots glitch in and out.</p>
+        <h2 style="margin-top:12px">Outfits</h2>
+        <p>Change your investigator&rsquo;s look in Upgrades &rarr; Outfits. Buy them with coins, or earn Final Block Gold by clearing level 50. Outfits are looks only.</p>
         <h2 style="margin-top:12px">Stars</h2>
-        <p>&#9733; finish &nbsp; &#9733;&#9733; finish with 1 hit or less &nbsp; &#9733;&#9733;&#9733; no hits and most of the coins.</p>
+        <p>&#9733; finish &nbsp; &#9733;&#9733; finish with 1 hit or less &nbsp; &#9733;&#9733;&#9733; no hits and at least 70% of the coins.</p>
         <div class="btns"><button class="btn primary" data-go="title" type="button">Got it</button></div>
       </div>
     </section>
@@ -178,6 +188,7 @@
           <button class="tab on" data-t="upg" type="button">Upgrades</button>
           <button class="tab" data-t="gear" type="button">Gear for next run</button>
           <button class="tab" data-t="worlds" type="button">Worlds (&#8383;)</button>
+          <button class="tab" data-t="looks" type="button">Outfits</button>
         </div>
         <div class="shop" id="shopList"></div>
         <div class="btns"><button class="btn ghost" id="shopBack" type="button">&larr; Back</button></div>

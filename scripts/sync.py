@@ -1351,6 +1351,21 @@ LEARN_PAGE_TMPL = """<!doctype html>
   .theme-toggle.float{ position:fixed; top:16px; right:16px; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 </style>
 <style>
+/* HUD details */
+.eyebrow{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--hud); font-weight:700; margin-bottom:8px; }
+h1{ position:relative; padding-bottom:12px; }
+h1::after{ content:""; position:absolute; left:0; bottom:0; width:64px; height:3px; background:linear-gradient(90deg,var(--hud),var(--hud2)); box-shadow:0 0 12px var(--hud); }
+.lede{ font-size:15px; color:var(--text-muted); margin:6px 0 22px; max-width:620px; }
+ul.hud-list{ list-style:none; margin:0; padding:0; counter-reset:n; }
+ul.hud-list li{ border:none !important; margin-bottom:8px; counter-increment:n; }
+ul.hud-list li a{ position:relative; display:flex; align-items:center; gap:14px; padding:14px 16px !important; background:color-mix(in srgb, var(--surface) 90%%, transparent); border:1px solid color-mix(in srgb, var(--hud) 28%%, var(--border)); clip-path:polygon(10px 0,100%% 0,100%% calc(100%% - 10px),calc(100%% - 10px) 100%%,0 100%%,0 10px); transition:border-color .15s, box-shadow .15s; text-decoration:none !important; }
+ul.hud-list li a::before{ content:counter(n, decimal-leading-zero); font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:12px; color:var(--hud); min-width:22px; }
+ul.hud-list li a:hover{ border-color:var(--hud); box-shadow:inset 3px 0 0 var(--hud); }
+ul.hud-list li a .t{ flex:1; }
+.lesson-card{ position:relative; background:color-mix(in srgb, var(--surface) 92%%, transparent); border:1px solid color-mix(in srgb, var(--hud) 30%%, var(--border)); padding:20px 22px; clip-path:polygon(12px 0,100%% 0,100%% calc(100%% - 12px),calc(100%% - 12px) 100%%,0 100%%,0 12px); }
+.lesson-card::before{ content:""; position:absolute; top:0; right:0; width:46px; height:3px; background:var(--hud); box-shadow:0 0 10px var(--hud); }
+.lesson-card::after{ content:""; position:absolute; bottom:0; left:0; width:46px; height:3px; background:var(--hud2); box-shadow:0 0 10px var(--hud2); }
+.lesson-card .body{ margin:0; }
 /* ===== ROBOTIC / HUD THEME (inner pages) ===== */
 :root{ --hud:#34D399; --hud2:#818CF8; --grid:rgba(52,211,153,.06); }
 :root[data-theme="light"]{ --hud:#047857; --hud2:#4F46E5; --grid:rgba(4,120,87,.07); }
@@ -1378,11 +1393,13 @@ h1{ font-weight:800; }
     </header>
   </a>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="%(site)s/">Home</a> &rsaquo; <a href="%(site)s/learn/">Learn</a></nav>
-  <div class="eyebrow">Lesson</div>
+  <div class="eyebrow">Reading the Chain</div>
   <h1>%(title_html)s</h1>
   <div class="date">%(date_display)s</div>
-  <p class="body">%(body_html)s</p>
-  <div class="tags">%(tags_html)s</div>
+  <div class="lesson-card">
+    <p class="body">%(body_html)s</p>
+    <div class="tags">%(tags_html)s</div>
+  </div>
   %(related_html)s
   <div class="nav-links">
     <span>%(newer_link)s</span>
@@ -1542,7 +1559,7 @@ def sync_learn_pages():
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
-                        {"@type": "ListItem", "position": 2, "name": "Learn Blockchain", "item": SITE_URL + "/learn/"},
+                        {"@type": "ListItem", "position": 2, "name": "Reading the Chain", "item": SITE_URL + "/learn/"},
                         {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
                     ],
                 },
@@ -1603,7 +1620,7 @@ def sync_learn_pages():
     archive_jsonld = json.dumps({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Learn Blockchain — JalalOnChain",
+        "name": "Learn — Reading the Chain — JalalOnChain",
         "url": SITE_URL + "/learn/",
     }, ensure_ascii=False)
     archive_tmpl = """<!doctype html>
@@ -1620,20 +1637,20 @@ def sync_learn_pages():
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>Learn Blockchain: Plain-English Lessons — JalalOnChain</title>
-<meta name="description" content="Short, plain-English lessons on how blockchain and crypto really work: mixers, bridges, MEV, stablecoins, proof of reserves, compliance and more.">
+<title>Reading the Chain: Plain-English On-Chain Lessons — JalalOnChain</title>
+<meta name="description" content="Plain-English lessons on reading the chain: mixers, peel chains, exchange flows, proof of reserves and how investigators trace funds.">
 <link rel="canonical" href="%(site)s/learn/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="%(site)s/learn/">
-<meta property="og:title" content="Learn Blockchain: Plain-English Lessons — JalalOnChain">
-<meta property="og:description" content="Short, plain-English lessons on how blockchain and crypto really work: mixers, bridges, MEV, stablecoins, proof of reserves and more.">
+<meta property="og:title" content="Reading the Chain: Plain-English On-Chain Lessons — JalalOnChain">
+<meta property="og:description" content="Plain-English lessons on reading the chain: mixers, peel chains, exchange flows, proof of reserves and how investigators trace funds.">
 <meta property="og:image" content="%(site)s/assets/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
-<meta name="twitter:title" content="Learn Blockchain: Plain-English Lessons — JalalOnChain">
-<meta name="twitter:description" content="Short, plain-English lessons on how blockchain and crypto really work: mixers, bridges, MEV, stablecoins, proof of reserves and more.">
+<meta name="twitter:title" content="Reading the Chain: Plain-English On-Chain Lessons — JalalOnChain">
+<meta name="twitter:description" content="Plain-English lessons on reading the chain: mixers, peel chains, exchange flows, proof of reserves and how investigators trace funds.">
 <meta name="twitter:image" content="%(site)s/assets/logo.png">
 <meta name="theme-color" content="#131B2B">
 <link rel="icon" type="image/png" href="%(site)s/assets/logo.png">
@@ -1675,6 +1692,21 @@ def sync_learn_pages():
   .theme-toggle.float{ position:fixed; top:16px; right:16px; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,.12); }
 </style>
 <style>
+/* HUD details */
+.eyebrow{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--hud); font-weight:700; margin-bottom:8px; }
+h1{ position:relative; padding-bottom:12px; }
+h1::after{ content:""; position:absolute; left:0; bottom:0; width:64px; height:3px; background:linear-gradient(90deg,var(--hud),var(--hud2)); box-shadow:0 0 12px var(--hud); }
+.lede{ font-size:15px; color:var(--text-muted); margin:6px 0 22px; max-width:620px; }
+ul.hud-list{ list-style:none; margin:0; padding:0; counter-reset:n; }
+ul.hud-list li{ border:none !important; margin-bottom:8px; counter-increment:n; }
+ul.hud-list li a{ position:relative; display:flex; align-items:center; gap:14px; padding:14px 16px !important; background:color-mix(in srgb, var(--surface) 90%%, transparent); border:1px solid color-mix(in srgb, var(--hud) 28%%, var(--border)); clip-path:polygon(10px 0,100%% 0,100%% calc(100%% - 10px),calc(100%% - 10px) 100%%,0 100%%,0 10px); transition:border-color .15s, box-shadow .15s; text-decoration:none !important; }
+ul.hud-list li a::before{ content:counter(n, decimal-leading-zero); font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:12px; color:var(--hud); min-width:22px; }
+ul.hud-list li a:hover{ border-color:var(--hud); box-shadow:inset 3px 0 0 var(--hud); }
+ul.hud-list li a .t{ flex:1; }
+.lesson-card{ position:relative; background:color-mix(in srgb, var(--surface) 92%%, transparent); border:1px solid color-mix(in srgb, var(--hud) 30%%, var(--border)); padding:20px 22px; clip-path:polygon(12px 0,100%% 0,100%% calc(100%% - 12px),calc(100%% - 12px) 100%%,0 100%%,0 12px); }
+.lesson-card::before{ content:""; position:absolute; top:0; right:0; width:46px; height:3px; background:var(--hud); box-shadow:0 0 10px var(--hud); }
+.lesson-card::after{ content:""; position:absolute; bottom:0; left:0; width:46px; height:3px; background:var(--hud2); box-shadow:0 0 10px var(--hud2); }
+.lesson-card .body{ margin:0; }
 /* ===== ROBOTIC / HUD THEME (inner pages) ===== */
 :root{ --hud:#34D399; --hud2:#818CF8; --grid:rgba(52,211,153,.06); }
 :root[data-theme="light"]{ --hud:#047857; --hud2:#4F46E5; --grid:rgba(4,120,87,.07); }
@@ -1701,8 +1733,10 @@ h1{ font-weight:800; }
       <span class="name">Jalal<em>OnChain</em></span>
     </header>
   </a>
-  <h1>Learn Blockchain</h1>
-  <ul>
+  <div class="eyebrow">Learn</div>
+  <h1>Reading the Chain</h1>
+  <p class="lede">Plain-English lessons on how money moves on-chain, what the signals really mean, and how investigators trace funds.</p>
+  <ul class="hud-list">
 %(rows)s
   </ul>
   <a class="back-home" href="%(site)s/">&larr; Back to JalalOnChain</a>

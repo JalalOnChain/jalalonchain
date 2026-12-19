@@ -313,6 +313,15 @@
   .copy-btn{ background:var(--surface); border:1px solid var(--border); color:var(--text-muted); border-radius:6px; padding:5px 9px; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap; }
   .copy-btn:hover{ border-color:var(--teal); color:var(--teal); }
   .copy-btn.copied{ background:var(--good-soft); border-color:var(--good); color:var(--good); }
+  .foot-support-head{ flex-direction:column; align-items:flex-start !important; gap:2px !important; }
+  .foot-support-tagline-main{ font-style:normal !important; }
+  .foot-support-sub{ font-size:13px; color:var(--text-muted); }
+  .coin-pill{ display:inline-flex; flex-direction:column; align-items:flex-start; gap:1px; padding:8px 14px !important; text-transform:none !important; }
+  .coin-pill b{ font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:13px; letter-spacing:.06em; }
+  .coin-pill span{ font-size:10.5px; font-weight:500; color:var(--text-faint); }
+  .coin-pill.active span{ color:inherit; opacity:.8; }
+  .addr-net{ font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin:4px 0 6px; }
+  .addr-warn{ font-size:11.5px; color:var(--text-faint); margin-top:8px; }
   .addr-row{ display:flex; flex-direction:column; gap:6px; padding:10px 0; border-top:1px solid var(--border); }
   .addr-row:first-child{ border-top:none; }
   .addr-row .addr-label{ font-size:11.5px; font-weight:700; color:var(--text); }
@@ -678,13 +687,10 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   <footer class="page-foot">
     <div class="foot-support" id="support">
       <div class="foot-support-head">
-        <h4 class="foot-support-tagline-main">The ledger never sleeps. Neither does the espresso machine.</h4>
+        <h4 class="foot-support-tagline-main">Powered by espresso. Settled on-chain.</h4>
+        <span class="foot-support-sub">Any coin below.</span>
       </div>
       <div class="card support-card">
-        <div class="support-tabs" id="supportTabs">
-          <button class="support-tab active" data-mode="currency">By currency</button>
-          <button class="support-tab" data-mode="direct">Direct addresses</button>
-        </div>
         <div id="supportBody"></div>
       </div>
     </div>
@@ -1100,7 +1106,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     {symbol:"SOL", name:"Solana", address:"GWWfWA5i2vgviRfC1v3FsUR3RNvyQ8PvqH5PP6Aq8miL"},
     {symbol:"TRX", name:"Tron", address:"TDUQgihTSbcHBsg4oTsjCMoaHrMDaiH3cn"}
   ];
-  var supportState = { mode:"currency", selected:"BTC" };
+  var supportState = { selected:"BTC" };
 
   function fallbackCopy(text){
     var ta = document.createElement("textarea");
@@ -1125,17 +1131,13 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   }
   function renderSupport(){
     var body = document.getElementById("supportBody");
-    if(supportState.mode === "currency"){
-      var pills = SUPPORT_ADDRESSES.map(function(c){
-        return "<button class=\"coin-pill"+(c.symbol===supportState.selected?" active":"")+"\" data-sym=\""+esc(c.symbol)+"\">"+esc(c.symbol)+"</button>";
-      }).join("");
-      var sel = findCoin(supportState.selected);
-      body.innerHTML = "<div class=\"coin-pills\">"+pills+"</div>"+addrBoxHtml(sel.address);
-    } else {
-      body.innerHTML = SUPPORT_ADDRESSES.map(function(c){
-        return "<div class=\"addr-row\"><div class=\"addr-label\"><span class=\"coin-sym\">"+esc(c.symbol)+"</span>"+esc(c.name)+"</div>"+addrBoxHtml(c.address)+"</div>";
-      }).join("");
-    }
+    var pills = SUPPORT_ADDRESSES.map(function(c){
+      return "<button class=\"coin-pill"+(c.symbol===supportState.selected?" active":"")+"\" data-sym=\""+esc(c.symbol)+"\"><b>"+esc(c.symbol)+"</b><span>"+esc(c.name)+"</span></button>";
+    }).join("");
+    var sel = findCoin(supportState.selected);
+    body.innerHTML = "<div class=\"coin-pills\">"+pills+"</div>"
+      + "<div class=\"addr-net\">"+esc(sel.name)+" address</div>" + addrBoxHtml(sel.address)
+      + "<div class=\"addr-warn\">Send only on the "+esc(sel.name)+" network. Funds sent on the wrong network can&rsquo;t be recovered.</div>";
   }
 
   function renderStatus(){
@@ -1196,11 +1198,6 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     if(docs[0]) showKnowledgeDoc(docs[0], true);
   });
 
-  document.getElementById("supportTabs").addEventListener("click", function(e){
-    var btn = e.target.closest(".support-tab"); if(!btn) return;
-    document.querySelectorAll("#supportTabs .support-tab").forEach(function(b){ b.classList.remove("active"); });
-    btn.classList.add("active"); supportState.mode = btn.dataset.mode; renderSupport();
-  });
   document.getElementById("supportBody").addEventListener("click", function(e){
     var pill = e.target.closest(".coin-pill");
     if(pill){ supportState.selected = pill.dataset.sym; renderSupport(); return; }

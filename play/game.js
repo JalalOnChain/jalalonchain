@@ -9,9 +9,9 @@
 
   var COIN = {
     btc: { sym: "\u20BF", name: "BTC", color: "#F5B93A", job: "Unlocks new worlds (rare)" },
-    eth: { sym: "\u039E", name: "ETH", color: "#9AA3FF", job: "Power-ups: boots, magnet, shield" },
-    sol: { sym: "\u25CE", name: "SOL", color: "#3EE8B5", job: "Speed perks: revive chips, lucky miner" },
-    trx: { sym: "\u0166", name: "TRX", color: "#FF5A6A", job: "Hearts: armour and extra lives" }
+    eth: { sym: "ETH", name: "ETH", color: "#9AA3FF", job: "Power-ups: boots, magnet, shield" },
+    sol: { sym: "SOL", name: "SOL", color: "#3EE8B5", job: "Luck: revive chips, lucky miner" },
+    trx: { sym: "TRX", name: "TRX", color: "#FF5A6A", job: "Hearts: armour and extra lives" }
   };
   var COIN_KEYS = ["btc", "eth", "sol", "trx"];
 
@@ -42,6 +42,14 @@
     { id: "revive", name: "Revive chip",  coin: "sol", price: 20, desc: "Keep running after you lose your last heart." }
   ];
   var GEAR_MAX = 9;
+  var BAD = ["SPAM", "SCAM", "PONZI", "EXPLOIT"];
+  // moving threats you can shoot. Each one does something different if it reaches you.
+  var THREAT = {
+    spam:    { name: "SPAM",    from: 2, color: "#F5B93A", hit: "SPAMMED",  reward: { trx: 1 } },
+    scam:    { name: "SCAM",    from: 4, color: "#3EE8B5", hit: "POISONED", reward: { sol: 1 } },
+    ponzi:   { name: "PONZI",   from: 6, color: "#C084FC", hit: "COLLAPSED", reward: { eth: 1, trx: 1 } },
+    exploit: { name: "EXPLOIT", from: 8, color: "#FF5A6A", hit: "DRAINED",  reward: { eth: 2 } }
+  };
 
   /* ================= SAVE (swap for a server store later) ================= */
   // To add player accounts later, implement a RemoteStore with the same
@@ -65,7 +73,7 @@
   /* ================= DOM HELPERS ================= */
   var $ = function(id){ return document.getElementById(id); };
   function chip(k, n){ return '<span class="chip ' + k + '"><i>' + COIN[k].sym + '</i>' + (n == null ? COIN[k].name : n) + '</span>'; }
-  function priceChip(k, n){ return '<span class="chip ' + k + '"><i>' + COIN[k].sym + '</i>' + n + ' ' + COIN[k].name + '</span>'; }
+  function priceChip(k, n){ return '<span class="chip ' + k + '"><i>' + COIN[k].sym + '</i>' + n + (COIN[k].sym.length > 1 ? '' : ' ' + COIN[k].name) + '</span>'; }
   function renderWallet(){ $("wallet").innerHTML = COIN_KEYS.map(function(k){ return chip(k, Math.floor(save.coins[k])); }).join(""); }
   var toastT = 0;
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function(){ t.style.display = "none"; }, 1800); }
@@ -118,11 +126,11 @@
       var o;
       if (t === "block"){
         var tall = w >= 3 && R() < 0.25;
-        o = { t: "block", x: x, w: 34 + Math.floor(R() * 20), h: tall ? 72 + Math.floor(R() * 12) : 34 + Math.floor(R() * 30) };
+        o = { t: "block", x: x, w: 46 + Math.floor(R() * 14), h: tall ? 72 + Math.floor(R() * 12) : 34 + Math.floor(R() * 30), lab: BAD[Math.floor(R() * BAD.length)] };
         coinArc(x + o.w / 2, speed * 0.55, o.h + 40);
       } else if (t === "pit"){
         var pw = Math.min(70 + level * 1.3, speed * 0.42, 190);
-        o = { t: "pit", x: x, w: Math.round(pw * (0.8 + R() * 0.2)) };
+        o = { t: "pit", x: x, w: Math.round(pw * (0.8 + R() * 0.2)), lab: BAD[Math.floor(R() * BAD.length)] };
         coinArc(x + o.w / 2, o.w + 60, 90);
       } else if (t === "drone"){
         var low = R() < 0.4;
@@ -137,7 +145,17 @@
       if (R() < 0.35) coinLine(x + o.w + gap * 0.35, 3, GY - 30 - Math.floor(R() * 3) * 26);
       x += o.w + gap;
     }
-    return { level: level, world: w, boss: boss, speed: speed, length: length, obs: obs, coins: coins, totalCoins: coins.length };
+    var threats = [], R2 = rng(level * 7919 + 3);
+    var tTypes = Object.keys(THREAT).filter(function(k){ return level >= THREAT[k].from || w >= 1; });
+    if (level >= 2){
+      var tx = speed * 4, every = Math.max(2.4, 5.2 - level * 0.03);
+      while (tx < length - speed * 3){
+        var tk = tTypes[Math.floor(R2() * tTypes.length)];
+        threats.push({ k: tk, x: tx, n: tk === "spam" ? 3 : 1 });
+        tx += speed * (every * (0.8 + R2() * 0.5));
+      }
+    }
+    return { level: level, world: w, boss: boss, speed: speed, length: length, obs: obs, coins: coins, totalCoins: coins.length, threats: threats };
   }
 
   /* ================= CANVAS ================= */
@@ -161,7 +179,8 @@
     var hearts = 3 + save.upg.armor + (gearUse.heart ? 1 : 0);
     run = { d: 0, y: GY, vy: 0, ground: true, jumps: 0, slide: 0, hearts: hearts, maxHearts: hearts, hits: 0, inv: 0,
             shield: !!gearUse.shield, mega: gearUse.mega ? 15 : 0, got: { btc: 0, eth: 0, sol: 0, trx: 0 }, taken: 0,
-            t: 0, fx: [], over: false, revived: false };
+            t: 0, fx: [], over: false, revived: false,
+            foes: [], shots: [], cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, popups: [] };
     lv.coins.forEach(function(c){ c.taken = false; c.px = c.x; c.py = c.y; });
   }
 
@@ -187,6 +206,37 @@
     if (!run.ground){ run.vy = Math.max(run.vy, 900); }
     run.slide = 0.6;
   }
+  function shoot(){
+    if (state !== "run" || run.cool > 0) return;
+    run.cool = 0.28; run.flash = 0.08;
+    var low = run.slide > 0 && run.ground;
+    run.shots.push({ rx: 18, y: run.y - (low ? 14 : 32), life: 0.9 });
+    beep(1500, .05, "square", .03);
+  }
+  function takeCoins(k, n){ // from this run first, then from the wallet
+    var fromRun = Math.min(run.got[k], n); run.got[k] -= fromRun;
+    var rest = n - fromRun; if (rest > 0){ save.coins[k] = Math.max(0, save.coins[k] - rest); persist(); }
+  }
+  function foeHit(f){
+    var T = THREAT[f.k], y = run.y - 80;
+    if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: y, s: "SHIELD", life: 1 }); beep(300, .15, "triangle", .05); return; }
+    run.hits++; run.inv = Math.max(run.inv, 0.6); sfx.hit(); (run.hitLog = run.hitLog || []).push(f.k);
+    var msg = T.hit;
+    if (f.k === "spam"){ run.spam = 3; takeCoins("trx", 1); msg += "  -1 TRX"; run.popups = []; for (var i = 0; i < 5; i++) run.popups.push({ x: Math.random(), y: Math.random(), s: ["FREE AIRDROP!!", "CLAIM 1000 ETH", "YOU WON!!!", "CONNECT WALLET", "100x GEM \uD83D\uDE80"][i] }); }
+    else if (f.k === "scam"){ run.poison = 6; msg += " \u00B7 next coins go to 0xdEaD"; }
+    else if (f.k === "ponzi"){ var lost = []; COIN_KEYS.forEach(function(k){ var n = Math.ceil(run.got[k] * 0.3); if (n){ run.got[k] -= n; lost.push("-" + n + " " + COIN[k].name); } }); msg += lost.length ? "  " + lost.join(" ") : ""; }
+    else if (f.k === "exploit"){ takeCoins("eth", 1); takeCoins("sol", 1); takeCoins("trx", 1); msg += "  -1 ETH -1 SOL -1 TRX"; }
+    run.fx.push({ t: "txt", x: run.d + 40, y: y, s: msg, c: T.color, life: 1.6 });
+  }
+  function foeKilled(f){
+    var T = THREAT[f.k], parts = [];
+    Object.keys(T.reward).forEach(function(k){ run.got[k] += T.reward[k]; parts.push("+" + T.reward[k] + " " + COIN[k].name); });
+    run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 22, s: "BLOCKED " + T.name, c: T.color, life: 0.9 });
+    run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 6, s: parts.join(" "), c: "#E7ECF5", life: 0.9 });
+    run.fx.push({ t: "boom", x: run.d + f.rx, y: f.y, c: T.color, life: 0.35 });
+    beep(220, .12, "sawtooth", .05);
+  }
+
   function hurt(){
     if (run.inv > 0) return;
     if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: run.y - 70, s: "SHIELD", life: 1 }); beep(300, .15, "triangle", .05); return; }
@@ -230,6 +280,58 @@
       if (hit && !ob.hitDone){ ob.hitDone = true; hurt(); if (state !== "run") return; }
     }
 
+    // threats: positions are kept relative to the robot (rx = 0 is the robot)
+    if (run.cool > 0) run.cool -= dt;
+    if (run.flash > 0) run.flash -= dt;
+    if (run.poison > 0) run.poison -= dt;
+    if (run.spam > 0) run.spam -= dt;
+    var edge = W - PX + 30;
+    while (run.ti < lv.threats.length && run.d >= lv.threats[run.ti].x){
+      var th = lv.threats[run.ti++];
+      for (var q = 0; q < th.n; q++){
+        var f = { k: th.k, t: 0, alive: true, hp: th.k === "ponzi" ? 2 : 1 };
+        if (th.k === "spam"){ f.rx = edge + q * 46; f.base = GY - 52 - (q % 2) * 12; f.ph = q * 1.3; f.y = f.base; }
+        else if (th.k === "scam"){ f.rx = edge; f.y = GY - 12; }
+        else if (th.k === "ponzi"){ f.rx = edge; f.y = GY - 18; f.vy = -420; }
+        else { f.rx = Math.min(edge - 40, 360); f.y = -30; f.warn = 0.8; }
+        run.foes.push(f);
+      }
+    }
+    var lvl = lv.level;
+    run.foes.forEach(function(f){
+      if (!f.alive) return;
+      f.t += dt;
+      if (f.k === "spam"){ f.rx -= (sp * 0.55 + 90 + lvl) * dt; f.y = f.base + Math.sin(f.t * 5 + f.ph) * 26; }
+      else if (f.k === "scam"){ f.rx -= (sp + 120 + lvl) * dt; }
+      else if (f.k === "ponzi"){ f.rx -= (sp + 40) * dt; f.vy += 1500 * dt; f.y += f.vy * dt; if (f.y >= GY - 18){ f.y = GY - 18; f.vy = -380 - (f.t % 2 < 1 ? 60 : 0); } }
+      else if (f.k === "exploit"){
+        if (f.warn > 0){ f.warn -= dt; if (f.warn <= 0){ var ty = run.y - 30, dx0 = -f.rx, dy0 = ty - f.y, L = Math.sqrt(dx0 * dx0 + dy0 * dy0), v = 380 + lvl * 2; f.vx = dx0 / L * v; f.vyy = dy0 / L * v; } }
+        else { f.rx += f.vx * dt; f.y += f.vyy * dt; if (f.y > GY - 10){ f.y = GY - 10; f.vyy = 0; f.vx = -(sp + 200); } }
+      }
+      if (f.rx < -PX - 60) f.alive = false;
+    });
+    // shots
+    run.shots.forEach(function(s){
+      s.rx += 760 * dt; s.life -= dt;
+      // nodes lock on to the nearest threat ahead, so diving and flying ones can be hit
+      var tgt = null, best = 1e9;
+      run.foes.forEach(function(f){ if (!f.alive || (f.k === "exploit" && f.warn > 0)) return; var dd = f.rx - s.rx; if (dd > -10 && dd < 340 && dd < best){ best = dd; tgt = f; } });
+      if (tgt){ var vy = Math.max(-520, Math.min(520, (tgt.y - s.y) * 9)); s.y += vy * dt; }
+      run.foes.forEach(function(f){
+        if (!f.alive || s.life <= 0 || (f.k === "exploit" && f.warn > 0)) return;
+        var r = f.k === "ponzi" ? 20 : 15;
+        if (Math.abs(s.rx - f.rx) < r + 8 && Math.abs(s.y - f.y) < r + 9){ s.life = 0; f.hp--; if (f.hp <= 0){ f.alive = false; foeKilled(f); } else { f.hurtT = 0.15; beep(500, .05, "square", .03); } }
+      });
+    });
+    run.shots = run.shots.filter(function(s){ return s.life > 0 && s.rx < W; });
+    var bb = playerBox(), x0 = bb.x0 - run.d, x1 = bb.x1 - run.d;
+    run.foes.forEach(function(f){
+      if (!f.alive || (f.k === "exploit" && f.warn > 0)) return;
+      var r = f.k === "ponzi" ? 16 : 12;
+      if (f.rx + r > x0 && f.rx - r < x1 && f.y + r > bb.y0 && f.y - r < bb.y1){ f.alive = false; foeHit(f); }
+    });
+    run.foes = run.foes.filter(function(f){ return f.alive; });
+
     // coins
     var pull = Math.max(save.upg.magnet ? 30 + save.upg.magnet * 22 : 0, run.mega > 0 ? 190 : 0);
     var pcx = run.d, pcy = run.y - 26;
@@ -241,13 +343,14 @@
       if (pull && dist < pull){ var f = Math.min(1, dt * 9); k.px += dx * f; k.py += dy * f; }
       if (k.px + 11 > b.x0 && k.px - 11 < b.x1 && k.py + 11 > b.y0 && k.py - 11 < b.y1){
         k.taken = true; run.taken++;
+        if (run.poison > 0){ run.fx.push({ t: "txt", x: k.px, y: k.py - 10, s: "\u2192 0xdEaD", c: "#3EE8B5", life: 0.7 }); beep(160, .06, "square", .03); continue; }
         var n = 1 + (save.upg.lucky && Math.random() < save.upg.lucky * 0.08 ? 1 : 0);
         run.got[k.k] += n; sfx.coin(k.k);
         run.fx.push({ t: "txt", x: k.px, y: k.py - 10, s: "+" + n + " " + COIN[k.k].name, c: COIN[k.k].color, life: 0.7 });
       }
     }
     // effects
-    run.fx = run.fx.filter(function(f){ f.life -= dt; f.y -= 40 * dt; return f.life > 0; });
+    run.fx = run.fx.filter(function(f){ f.life -= dt; if (f.t !== "boom") f.y -= 40 * dt; return f.life > 0; });
 
     if (run.d >= lv.length) win();
   }
@@ -267,7 +370,7 @@
     ctx.shadowBlur = 0;
     ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.stroke();
     if (sx > 0.45){
-      ctx.fillStyle = "#0B1220"; ctx.font = "bold " + Math.round(r * 1.25) + "px 'Share Tech Mono', monospace";
+      var tk = COIN[k].sym.length > 1; ctx.fillStyle = "#0B1220"; ctx.font = "bold " + (tk ? (r * 0.78).toFixed(1) : Math.round(r * 1.25)) + "px 'Share Tech Mono', monospace";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.save(); ctx.translate(x, y + 1); ctx.scale(sx, 1); ctx.fillText(COIN[k].sym, 0, 0); ctx.restore();
     }
@@ -335,12 +438,15 @@
       ctx.fillStyle = "#2a3d63"; ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + 8, y - 8); ctx.lineTo(sx + o.w + 8, y - 8); ctx.lineTo(sx + o.w, y); ctx.fill();
       ctx.fillStyle = "#15203a"; ctx.beginPath(); ctx.moveTo(sx + o.w, y); ctx.lineTo(sx + o.w + 8, y - 8); ctx.lineTo(sx + o.w + 8, GY - 8); ctx.lineTo(sx + o.w, GY); ctx.fill();
       ctx.strokeStyle = WORLDS[world].accent; ctx.lineWidth = 1.2; ctx.strokeRect(sx + .5, y + .5, o.w - 1, o.h - 1);
-      ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.font = "10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("#" + ((o.x | 0) % 997), sx + o.w / 2, y + o.h / 2);
+      var lab = o.lab || "SPAM", fs = Math.min(11, (o.w - 6) / (lab.length * 0.62));
+      ctx.fillStyle = "#FF7A86"; ctx.font = "bold " + fs.toFixed(1) + "px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(lab, sx + o.w / 2, y + o.h / 2);
     } else if (o.t === "pit"){
       ctx.fillStyle = "rgba(248,113,113,.18)"; ctx.fillRect(sx, GY, o.w, 22);
       ctx.strokeStyle = "#F87171"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(sx, GY + 2); ctx.lineTo(sx + o.w, GY + 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#FF7A86"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(o.lab || "SCAM", sx + o.w / 2, GY + 13);
     } else if (o.t === "drone"){
       var cy = o.cy + Math.sin(t * 4 + o.ph) * 5, cx = sx + o.w / 2;
       ctx.save(); ctx.shadowColor = "#F87171"; ctx.shadowBlur = 12;
@@ -361,6 +467,49 @@
       ctx.fillStyle = "rgba(255,77,94,.9)"; ctx.font = "9px 'Share Tech Mono', monospace"; ctx.textAlign = "center";
       ctx.fillText("FIREWALL", sx + o.w / 2, bot + 12);
     }
+  }
+
+  function drawFoe(f, t){
+    var x = PX + f.rx, y = f.y, T = THREAT[f.k];
+    ctx.save();
+    if (f.k === "exploit" && f.warn > 0){
+      var a = 0.5 + 0.5 * Math.sin(t * 30);
+      ctx.fillStyle = "rgba(255,90,106," + a + ")"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText("\u26A0 EXPLOIT INCOMING", x, 46);
+      ctx.restore(); return;
+    }
+    ctx.shadowColor = T.color; ctx.shadowBlur = 14;
+    var flash = f.hurtT > 0; if (flash) f.hurtT -= 1 / 60;
+    if (f.k === "spam"){
+      // envelope
+      ctx.fillStyle = "#2a2412"; ctx.fillRect(x - 14, y - 9, 28, 18);
+      ctx.strokeStyle = T.color; ctx.lineWidth = 2; ctx.strokeRect(x - 14, y - 9, 28, 18);
+      ctx.beginPath(); ctx.moveTo(x - 14, y - 9); ctx.lineTo(x, y + 2); ctx.lineTo(x + 14, y - 9); ctx.stroke();
+      // little wings
+      var wv = Math.sin(t * 25) * 5; ctx.beginPath(); ctx.moveTo(x - 6, y - 9); ctx.lineTo(x - 16, y - 18 - wv); ctx.moveTo(x + 6, y - 9); ctx.lineTo(x + 16, y - 18 - wv); ctx.stroke();
+    } else if (f.k === "scam"){
+      // a look-alike coin rolling at you
+      ctx.translate(x, y); ctx.rotate(-f.t * 10);
+      hexPath(0, 0, 12, 1); ctx.fillStyle = "#16302a"; ctx.fill(); ctx.strokeStyle = T.color; ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.rotate(f.t * 10); ctx.shadowBlur = 0; ctx.fillStyle = T.color; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("0x", 0, 1);
+      ctx.translate(-x, -y);
+    } else if (f.k === "ponzi"){
+      // bouncing pyramid
+      ctx.beginPath(); ctx.moveTo(x, y - 20); ctx.lineTo(x + 18, y + 14); ctx.lineTo(x - 18, y + 14); ctx.closePath();
+      ctx.fillStyle = flash ? "#fff" : "#2a1838"; ctx.fill(); ctx.strokeStyle = T.color; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 9, y - 3); ctx.lineTo(x + 9, y - 3); ctx.moveTo(x - 13, y + 5); ctx.lineTo(x + 13, y + 5); ctx.stroke();
+      ctx.fillStyle = T.color; ctx.beginPath(); ctx.arc(x, y - 9, 2.5, 0, 7); ctx.fill();
+    } else {
+      // diving exploit: a red bug with a trail
+      var ang = Math.atan2(f.vyy || 0, f.vx || -1);
+      ctx.strokeStyle = "rgba(255,90,106,.35)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(ang) * 40, y - Math.sin(ang) * 40); ctx.stroke();
+      ctx.fillStyle = "#3a1420"; ctx.beginPath(); ctx.ellipse(x, y, 12, 9, ang, 0, 7); ctx.fill(); ctx.strokeStyle = T.color; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); for (var i = -1; i <= 1; i++){ ctx.moveTo(x - 6 + i * 6, y - 8); ctx.lineTo(x - 9 + i * 7, y - 14); ctx.moveTo(x - 6 + i * 6, y + 8); ctx.lineTo(x - 9 + i * 7, y + 14); } ctx.stroke();
+      ctx.fillStyle = T.color; ctx.beginPath(); ctx.arc(x + Math.cos(ang) * 8, y + Math.sin(ang) * 8, 3, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle = T.color; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(T.name, x, y - (f.k === "ponzi" ? 26 : 20));
   }
 
   function drawFinish(d, t){
@@ -414,6 +563,20 @@
     for (var i = 0; i < run.maxHearts; i++){ ctx.fillStyle = i < run.hearts ? "#FF5A6A" : "rgba(255,255,255,.15)"; ctx.fillText("\u2665", 12 + i * 20, 10); }
     if (run.shield){ ctx.fillStyle = "#9AA3FF"; ctx.font = "12px 'Share Tech Mono', monospace"; ctx.fillText("SHIELD", 14, 32); }
     if (run.mega > 0){ ctx.fillStyle = "#9AA3FF"; ctx.font = "12px 'Share Tech Mono', monospace"; ctx.fillText("MAGNET " + Math.ceil(run.mega) + "s", 14, run.shield ? 46 : 32); }
+    var st = [];
+    if (run.poison > 0) st.push(["POISONED " + Math.ceil(run.poison) + "s \u00B7 coins go to 0xdEaD", "#3EE8B5"]);
+    st.forEach(function(s2, i){ ctx.fillStyle = s2[1]; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(s2[0], W / 2, 42 + i * 14); ctx.textAlign = "left"; });
+    if (run.spam > 0){
+      ctx.globalAlpha = Math.min(1, run.spam) * 0.9;
+      run.popups.forEach(function(pp, i){
+        var bx = 40 + pp.x * (W - 220), by = 70 + pp.y * (H - 170);
+        ctx.fillStyle = "#1b1a10"; ctx.fillRect(bx, by, 170, 46); ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 170, 46);
+        ctx.fillStyle = "#F5B93A"; ctx.fillRect(bx, by, 170, 12);
+        ctx.fillStyle = "#0B1220"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("\u2715  SPAM", bx + 6, by + 6);
+        ctx.fillStyle = "#F5B93A"; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(pp.s, bx + 85, by + 30);
+      });
+      ctx.globalAlpha = 1; ctx.textBaseline = "top";
+    }
     // progress
     var pw = Math.min(280, W * 0.4), px = (W - pw) / 2, p = Math.min(1, run.d / lv.length);
     ctx.fillStyle = "rgba(255,255,255,.1)"; ctx.fillRect(px, 14, pw, 6);
@@ -440,7 +603,23 @@
     if (run.mega > 0 || save.upg.magnet){ ctx.strokeStyle = "rgba(154,163,255," + (run.mega > 0 ? .25 : .08) + ")"; ctx.beginPath(); ctx.arc(PX, run.y - 26, run.mega > 0 ? 190 : 30 + save.upg.magnet * 22, 0, 7); ctx.stroke(); }
     if (run.shield){ ctx.strokeStyle = "rgba(154,163,255,.7)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(PX, run.y - 28, 36, 0, 7); ctx.stroke(); }
     drawRobot(PX, run.y, t, run.slide > 0 && run.ground, run.inv > 0);
-    run.fx.forEach(function(f){ ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c || "#E7ECF5"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(f.s, f.x - run.d + PX, f.y); ctx.globalAlpha = 1; });
+    // blaster
+    var low = run.slide > 0 && run.ground, gy = run.y - (low ? 14 : 32);
+    if (!(run.inv > 0 && Math.floor(t * 12) % 2)){ ctx.fillStyle = "#8fa0bd"; ctx.fillRect(PX + 8, gy - 3, 12, 6); ctx.fillStyle = "#34D399"; ctx.fillRect(PX + 18, gy - 2, 3, 4); }
+    if (run.flash > 0){ ctx.fillStyle = "rgba(52,211,153,.9)"; ctx.beginPath(); ctx.arc(PX + 23, gy, 6, 0, 7); ctx.fill(); }
+    run.foes.forEach(function(f){ drawFoe(f, t); });
+    ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 10; ctx.fillStyle = "#7CF5C8";
+    run.shots.forEach(function(s){ // each shot is a validator node with a link trail
+      var sx = PX + s.rx;
+      ctx.strokeStyle = "rgba(124,245,200,.45)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx - 22, s.y); ctx.lineTo(sx - 5, s.y); ctx.stroke();
+      ctx.fillStyle = "rgba(124,245,200,.5)"; ctx.beginPath(); ctx.arc(sx - 24, s.y, 2, 0, 7); ctx.fill();
+      ctx.fillStyle = "#7CF5C8"; ctx.beginPath(); ctx.arc(sx, s.y, 5, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#E7FFF6"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, s.y, 8, 0, 7); ctx.stroke();
+    });
+    ctx.restore();
+    run.fx.forEach(function(f){ if (f.t !== "boom") return; var r = (0.35 - f.life) * 120; ctx.strokeStyle = f.c; ctx.globalAlpha = f.life * 2.5; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x - run.d + PX, f.y, r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; });
+    if (run.poison > 0){ ctx.fillStyle = "rgba(62,232,181," + (0.07 + 0.04 * Math.sin(t * 8)) + ")"; ctx.fillRect(0, 0, W, H); }
+    run.fx.forEach(function(f){ if (f.t === "boom") return; ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c || "#E7ECF5"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(f.s, f.x - run.d + PX, f.y); ctx.globalAlpha = 1; });
     drawHUD();
   }
 
@@ -680,6 +859,7 @@
     if (state === "run"){
       if (k === " " || k === "ArrowUp" || k === "w" || k === "W"){ e.preventDefault(); jump(); }
       else if (k === "ArrowDown" || k === "s" || k === "S"){ e.preventDefault(); slide(); }
+      else if (k === "f" || k === "F" || k === "x" || k === "X" || k === "ArrowRight" || k === "Enter" || k === "d" || k === "D"){ e.preventDefault(); shoot(); }
       else if (k === "p" || k === "P" || k === "Escape"){ pause(); }
     } else if (state === "pause" && (k === "p" || k === "P" || k === "Escape")) resume();
     else if (state === "pre" && (k === "Enter" || k === " ")){ e.preventDefault(); startRun(); }
@@ -691,11 +871,12 @@
   });
   $("tJump").addEventListener("pointerdown", function(e){ e.preventDefault(); jump(); });
   $("tSlide").addEventListener("pointerdown", function(e){ e.preventDefault(); slide(); });
+  $("tShoot").addEventListener("pointerdown", function(e){ e.preventDefault(); shoot(); });
   document.addEventListener("visibilitychange", function(){ if (document.hidden) pause(); });
   if (window.matchMedia && matchMedia("(pointer: coarse)").matches) document.body.classList.add("coarse");
 
   // small read-only hook used for automated play-testing
-  window.__BR = { state: function(){ return state; }, run: function(){ return run; }, level: function(){ return lv; }, jump: jump, slide: slide, save: function(){ return save; }, open: openLevel, start: startRun };
+  window.__BR = { state: function(){ return state; }, run: function(){ return run; }, level: function(){ return lv; }, jump: jump, slide: slide, shoot: shoot, save: function(){ return save; }, open: openLevel, start: startRun };
 
   renderWallet(); resize(); requestAnimationFrame(frame);
 })();

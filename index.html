@@ -177,6 +177,12 @@
   .hero{ position:relative; overflow:hidden; isolation:isolate; }
   .joc-net{ position:absolute; inset:0; z-index:0; pointer-events:none; }
   .hero > :not(.joc-net){ position:relative; z-index:1; }
+  .nav-links a.nav-play{ color:#06140E !important; background:var(--accent); padding:5px 12px; clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px); font-weight:700; }
+  .nav-links a.nav-play::before{ content:"" !important; }
+  .nav-links a.nav-play{ display:inline-flex; flex-direction:column; line-height:1.05; padding:4px 14px 4px 12px; }
+  .nav-links a.nav-play b{ font-size:13px; }
+  .nav-links a.nav-play small{ font-size:9px; letter-spacing:.1em; opacity:.8; }
+  .nav-links a.nav-play:hover{ filter:brightness(1.1); color:#06140E !important; }
   /* ---- hero ---- */
   .hero{
     margin-top:18px; padding:26px 28px 24px; border-radius:22px;
@@ -500,6 +506,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       <a href="#tokens">Tokens</a>
       <a href="#defi">DeFi</a>
       <a href="/learn/">Learn</a>
+      <a href="/play/" class="nav-play"><b>&#9654; Play</b><small>Blockchain Runner</small></a>
       <div class="live-pill"><span class="live-dot live" id="liveDot"></span><span id="liveText">syncing&hellip;</span></div>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" title="Light / dark"></button>
     </div>
@@ -1250,6 +1257,10 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     <a class="rail-link" href="#tokens">New tokens</a>
     <a class="rail-link" href="#defi">New DeFi</a>
     <a class="rail-link" href="/learn/">Reading the Chain</a>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-h">GAMES // PLAY</div>
+    <a class="rail-link" href="/play/">Blockchain Runner <span style="color:var(--hud);font-size:10px">BETA</span></a>
   </div>
   <div class="rail-sec">
     <div class="rail-h">TOOLS // TRACE</div>

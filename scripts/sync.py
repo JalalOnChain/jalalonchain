@@ -1773,6 +1773,7 @@ def sync_sitemap(learn_items):
         (SITE_URL + "/tools/", "weekly", "0.7"),
         (SITE_URL + "/tools/tornado-tracer/", "weekly", "0.6"),
         (SITE_URL + "/tools/railgun-tracer/", "weekly", "0.6"),
+        (SITE_URL + "/play/", "weekly", "0.7"),
     ]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     newest = max((it.get("id", "") for it in learn_items), default=today) or today

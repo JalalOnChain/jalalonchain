@@ -348,7 +348,7 @@
     var need = 1, realDt = dt;
     run.foes.forEach(function(f){
       if (f.gate && !f.passed){
-        if (!f.scanned && f.rx < W * 0.62){ f.scanned = true; f.scan = 1.0; beep(520, .12, "sine", .04); }
+        if (!f.scanned && f.rx < Math.min(W * 0.55, W - PX - 150)){ f.scanned = true; f.scan = 1.0; run.scanGate = f; beep(520, .12, "sine", .04); }
         if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
       }
       if (f.k === "airdrop" && f.rx > -20 && f.rx < W - PX - 20){
@@ -854,7 +854,6 @@
     gate(GY - 196, GY - 104, f.top, "JUMP");
     gate(GY - 62, GY, f.bot, "RUN");
     if (f.scan > 0){ // point at the middle chunk of both addresses
-      drawScan(f, x - 60, x + 80, GY - 222, GY - 72, "CHECK THE MIDDLE", 1.0);
     }
   }
 
@@ -1013,6 +1012,27 @@
     if (run.mega > 0){ ctx.fillStyle = "#F5B93A"; ctx.font = "12px 'Share Tech Mono', monospace"; ctx.fillText("MAGNET " + Math.ceil(run.mega) + "s", 14, run.shield ? 46 : 32); }
     var st = [];
     if (run.poison > 0) st.push(["POISONED " + Math.ceil(run.poison) + "s \u00B7 your coins go to " + run.poisonTo, "#4FD1FF"]);
+    var sg = run.scanGate;
+    if (sg && sg.scan > 0){
+      var cw = 360, ch = 112, cx0 = 14, cy0 = 76;
+      ctx.fillStyle = "rgba(3,8,16,.35)"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(8,32,43,.96)"; ctx.fillRect(cx0, cy0, cw, ch); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 2; ctx.strokeRect(cx0 + 1, cy0 + 1, cw - 2, ch - 2);
+      ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("\u25C9 ADDRESS CHECK \u00B7 CHECK THE MIDDLE", cx0 + 14, cy0 + 16);
+      ctx.strokeStyle = "rgba(79,209,255,.3)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx0 + cw - 20, cy0 + 16, 9, 0, 7); ctx.stroke();
+      ctx.strokeStyle = "#4FD1FF"; ctx.beginPath(); ctx.arc(cx0 + cw - 20, cy0 + 16, 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sg.scan); ctx.stroke();
+      [["YOUR WALLET", lv.addr], ["TOP GATE (JUMP)", sg.top], ["BOTTOM GATE (RUN)", sg.bot]].forEach(function(row, i){
+        var ry = cy0 + 42 + i * 24, a = row[1];
+        ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.fillStyle = i ? "#9fb3c8" : "#E7ECF5"; ctx.fillText(row[0], cx0 + 14, ry);
+        ctx.font = "bold 14px 'Share Tech Mono', monospace";
+        var x1 = cx0 + 168, p1 = "0x" + a.a + " ", w1 = ctx.measureText(p1).width, w2 = ctx.measureText(a.m).width;
+        ctx.fillStyle = "#cfe9f5"; ctx.fillText(p1, x1, ry);
+        ctx.fillStyle = "rgba(255,226,122,.16)"; ctx.fillRect(x1 + w1 - 2, ry - 9, w2 + 4, 18);
+        ctx.fillStyle = "#FFE27A"; ctx.fillText(a.m, x1 + w1, ry);
+        ctx.fillStyle = "#cfe9f5"; ctx.fillText(" \u2026" + a.z, x1 + w1 + w2, ry);
+      });
+      ctx.textBaseline = "top";
+    }
     if (run.foes.some(function(f){ return f.gate && !f.passed; })){
       ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
       var parts = [["YOUR WALLET  0x" + lv.addr.a + " ", "#4FD1FF"], [lv.addr.m, "#FFE27A"], [" \u2026" + lv.addr.z + "  \u00B7  jump or run through the matching gate", "#4FD1FF"]];

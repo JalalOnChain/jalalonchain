@@ -343,6 +343,24 @@
   }
 
   function update(dt){
+    // VERIFY MODE: the game slows down while a poison gate or an airdrop needs checking
+    // first a ~2 second near-pause with a scan animation, then slow motion until you've decided
+    var need = 1, realDt = dt;
+    run.foes.forEach(function(f){
+      if (f.gate && !f.passed){
+        if (!f.scanned && f.rx < W * 0.62){ f.scanned = true; f.scan = 2.0; beep(520, .12, "sine", .04); }
+        if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
+        else if (f.rx < W - PX - 20) need = Math.min(need, f.rx > 40 ? 0.3 : 0.5);
+      }
+      if (f.k === "airdrop" && f.rx > -20 && f.rx < W - PX - 20){
+        if (!f.scanned && f.y > 70){ f.scanned = true; f.scan = 1.6; beep(520, .12, "sine", .04); }
+        if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
+        else need = Math.min(need, 0.5);
+      }
+    });
+    run.ts = run.ts || 1; run.ts += (need - run.ts) * Math.min(1, dt * (need < run.ts ? 10 : 4));
+    run.verify = need < 1;
+    dt *= run.ts;
     run.t += dt;
     var sp = lv.speed;
     run.d += sp * dt;
@@ -774,6 +792,7 @@
     var tw = ctx.measureText(f.txt).width + 10, ty = landed ? y - 24 : y + 22;
     ctx.fillStyle = "rgba(11,18,32,.9)"; ctx.fillRect(x - tw / 2, ty - 7, tw, 14); ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 1; ctx.strokeRect(x - tw / 2 + .5, ty - 6.5, tw - 1, 13);
     ctx.fillStyle = "#FDE68A"; ctx.fillText(f.txt, x, ty + 0.5);
+    if (f.scan > 0) drawScan(f, x - tw / 2, x + tw / 2, ty - 7, ty + 7, "REAL OR FAKE?", 1.6);
   }
   function drawMixer(m, t){
     var cx = m.x - run.d + PX, cy = GY - 110;
@@ -799,6 +818,23 @@
     }
   }
 
+  function drawScan(f, x0, x1, y0, y1, label, total){
+    if (!(f.scan > 0)) return;
+    var p = 1 - f.scan / total, sx = x0 + (x1 - x0) * ((Math.sin(p * Math.PI * 3 - Math.PI / 2) + 1) / 2);
+    ctx.save();
+    ctx.strokeStyle = "rgba(79,209,255,.85)"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.strokeRect(x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(79,209,255,.18)"; ctx.fillRect(sx - 6, y0 - 6, 12, y1 - y0 + 12);
+    // magnifying glass
+    var gy = y0 + (y1 - y0) / 2; ctx.strokeStyle = "#E7FFF6"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx, gy, 11, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx + 8, gy + 8); ctx.lineTo(sx + 16, gy + 16); ctx.stroke();
+    // countdown ring + label
+    var cx = x1 + 34, cy = y0 + 4; ctx.strokeStyle = "rgba(79,209,255,.25)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "#4FD1FF"; ctx.beginPath(); ctx.arc(cx, cy, 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (f.scan / total)); ctx.stroke();
+    ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(Math.ceil(f.scan), cx, cy + 1);
+    ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.fillText(label, cx, cy + 22);
+    ctx.restore();
+  }
+
   function drawGates(f, x, t){
     var col = THREAT.poison.color;
     function gate(y0, y1, a, lab){
@@ -813,11 +849,15 @@
       ctx.fillStyle = "#08202b"; ctx.fillRect(px, py - 8, tw + 12, 16); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py - 7.5, tw + 11, 15);
       ctx.textAlign = "left"; ctx.fillStyle = "#cfe9f5"; ctx.fillText(s1, px + 6, py);
       ctx.fillStyle = "#FFE27A"; ctx.fillText(s2, px + 6 + w1 + 3, py); // the middle is where fakes differ
+      if (f.scan > 0){ ctx.strokeStyle = "rgba(255,226,122," + (0.55 + 0.45 * Math.sin(t * 40)) + ")"; ctx.lineWidth = 2; ctx.strokeRect(px + 6 + w1, py - 10, w2 + 6, 20); }
       ctx.fillStyle = "#cfe9f5"; ctx.fillText(s3, px + 6 + w1 + w2 + 6, py);
       ctx.fillStyle = col; ctx.font = "8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(lab, x + 11, y1 - 6);
     }
     gate(GY - 196, GY - 104, f.top, "JUMP");
     gate(GY - 62, GY, f.bot, "RUN");
+    if (f.scan > 0){ // point at the middle chunk of both addresses
+      drawScan(f, x - 60, x + 80, GY - 222, GY - 72, "CHECK THE MIDDLE", 2.0);
+    }
   }
 
   function drawAuras(t){
@@ -979,9 +1019,9 @@
       ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
       var parts = [["YOUR WALLET  0x" + lv.addr.a + " ", "#4FD1FF"], [lv.addr.m, "#FFE27A"], [" \u2026" + lv.addr.z + "  \u00B7  jump or run through the matching gate", "#4FD1FF"]];
       var tw = parts.reduce(function(a2, q){ return a2 + ctx.measureText(q[0]).width; }, 0), bx = W / 2 - tw / 2;
-      ctx.fillStyle = "rgba(8,32,43,.92)"; ctx.fillRect(bx - 12, GY + 22, tw + 24, 26); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 1; ctx.strokeRect(bx - 11.5, GY + 22.5, tw + 23, 25);
-      parts.forEach(function(q){ ctx.fillStyle = q[1]; ctx.fillText(q[0], bx, GY + 35.5); bx += ctx.measureText(q[0]).width; }); ctx.textBaseline = "top"; }
-    if (run.banner){ var bT = THREAT[run.banner.k], ba = Math.min(1, run.banner.life * 2) * (0.65 + 0.35 * Math.sin(run.t * 18));
+      ctx.fillStyle = "rgba(8,32,43,.92)"; ctx.fillRect(bx - 12, GY + 4, tw + 24, 26); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 1; ctx.strokeRect(bx - 11.5, GY + 4.5, tw + 23, 25);
+      parts.forEach(function(q){ ctx.fillStyle = q[1]; ctx.fillText(q[0], bx, GY + 17.5); bx += ctx.measureText(q[0]).width; }); ctx.textBaseline = "top"; }
+    if (run.banner && !run.verify){ var bT = THREAT[run.banner.k], ba = Math.min(1, run.banner.life * 2) * (0.65 + 0.35 * Math.sin(run.t * 18));
       ctx.globalAlpha = ba; ctx.fillStyle = "rgba(11,18,32,.75)"; ctx.fillRect(W / 2 - 150, 40, 300, 24); ctx.strokeStyle = bT.color; ctx.lineWidth = 1.5; ctx.strokeRect(W / 2 - 150, 40, 300, 24);
       ctx.fillStyle = bT.color; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(run.banner.k === "airdrop" ? "AIRDROP INCOMING \u00B7 REAL OR FAKE?" : "\u26A0 " + bT.name + " INCOMING", W / 2, 52.5); ctx.globalAlpha = 1; ctx.textBaseline = "top"; }
     st.forEach(function(s2, i){ i += run.banner ? 3 : 0; ctx.fillStyle = s2[1]; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(s2[0], W / 2, 42 + i * 14); ctx.textAlign = "left"; });
@@ -1037,6 +1077,12 @@
     });
     ctx.restore();
     run.fx.forEach(function(f){ if (f.t !== "boom") return; var r = (0.35 - f.life) * 120; ctx.strokeStyle = f.c; ctx.globalAlpha = f.life * 2.5; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x - run.d + PX, f.y, r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; });
+    if (run.verify || (run.ts && run.ts < 0.95)){
+      var va = Math.min(1, (1 - (run.ts || 1)) * 1.6);
+      ctx.fillStyle = "rgba(0,0,0," + (0.35 * va) + ")"; ctx.fillRect(0, 0, W, 26); ctx.fillRect(0, H - 26, W, 26);
+      ctx.globalAlpha = va; ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("\u25C9 VERIFY MODE \u00B7 slowed down so you can check", W / 2, H - 13); ctx.globalAlpha = 1; ctx.textBaseline = "alphabetic";
+    }
     if (lv.world === 7){ var fog = ctx.createRadialGradient(PX + 40, run.y - 40, 120, PX + 40, run.y - 40, 430); fog.addColorStop(0, "rgba(3,5,10,0)"); fog.addColorStop(1, "rgba(3,5,10,.82)"); ctx.fillStyle = fog; ctx.fillRect(0, 0, W, H); }
     if (run.poison > 0){ ctx.fillStyle = "rgba(79,209,255," + (0.07 + 0.04 * Math.sin(t * 8)) + ")"; ctx.fillRect(0, 0, W, H); }
     run.fx.forEach(function(f){ if (f.t === "boom") return; ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c || "#E7ECF5"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(f.s, f.x - run.d + PX, f.y); ctx.globalAlpha = 1; });

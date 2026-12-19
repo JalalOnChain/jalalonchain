@@ -34,6 +34,7 @@
 <link rel="icon" type="image/png" href="./assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script type="application/ld+json">
 {
@@ -406,6 +407,66 @@
   .foot-credit{ font-size:10.5px; color:var(--text-faint); opacity:.8; }
   ::-webkit-scrollbar{ width:8px; height:8px; }
   ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:4px; }
+
+/* ===== ROBOTIC / HUD THEME ===== */
+:root{ --hud:#34D399; --hud2:#818CF8; --grid:rgba(52,211,153,.06); --cut:12px; }
+:root[data-theme="light"]{ --hud:#047857; --hud2:#4F46E5; --grid:rgba(4,120,87,.07); }
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){ --hud:#047857; --hud2:#4F46E5; --grid:rgba(4,120,87,.07); } }
+html,body{ background-color:var(--bg); }
+body{
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:36px 36px; background-attachment:fixed;
+}
+body::after{ content:""; position:fixed; inset:0; pointer-events:none; z-index:200;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px); }
+h1,h2,h3,h4,.brand-text .name,.hub-tab,.k-eyebrow span,.feed-head h3,.section-head h2{ font-family:"Orbitron","IBM Plex Sans",sans-serif !important; letter-spacing:.04em; }
+h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
+.hero h1{ font-weight:800; letter-spacing:.02em; }
+.brand-tag, .brand-text .tag{ font-family:"Share Tech Mono","IBM Plex Mono",monospace !important; }
+/* cut-corner panels */
+.card,.hero,.hero-side,.soon,.hero-side a{
+  border-radius:0 !important;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+}
+.card,.hero-side,.soon{ border:1px solid color-mix(in srgb, var(--hud) 35%, var(--border)) !important; position:relative; }
+.card::before,.hero::before{ content:""; position:absolute; top:0; right:0; width:46px; height:3px; background:var(--hud); box-shadow:0 0 10px var(--hud); z-index:2; }
+.card::after,.hero::after{ content:""; position:absolute; bottom:0; left:0; width:46px; height:3px; background:var(--hud2); box-shadow:0 0 10px var(--hud2); z-index:2; }
+.hero{ border:1px solid color-mix(in srgb, var(--hud) 40%, transparent); }
+/* tabs + buttons */
+.hub-tab,.coin-pill,.support-tab,.hero-search button,.sub-btn{ border-radius:0 !important; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); text-transform:uppercase; font-size:11.5px !important; letter-spacing:.02em !important; }
+.hub-tab{ padding-left:14px !important; padding-right:14px !important; }
+.hub-tab.active{ box-shadow:0 0 18px -4px var(--tab-color) !important; }
+.live-pill,.theme-toggle,.dom-chip,.tag,.k-tags span{ border-radius:2px !important; }
+.live-pill{ font-family:"Share Tech Mono",monospace; text-transform:uppercase; letter-spacing:.06em; }
+/* topbar */
+.topbar{ background:color-mix(in srgb, var(--bg) 88%, transparent) !important; backdrop-filter:blur(6px); border-bottom:1px solid color-mix(in srgb, var(--hud) 40%, var(--border)) !important; }
+.topbar::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:linear-gradient(90deg, transparent, var(--hud), var(--hud2), transparent); opacity:.8; }
+.nav-links a{ font-family:"Share Tech Mono",monospace; text-transform:uppercase; letter-spacing:.08em; }
+.nav-links a::before{ content:"// "; color:var(--hud); opacity:.7; }
+/* labels */
+.source-note,.feed-count,time,.k-eyebrow time{ font-family:"Share Tech Mono","IBM Plex Mono",monospace !important; }
+.hero-side-h::before{ content:"▮ "; color:var(--hud); }
+
+/* ===== side rails (wide screens) ===== */
+.rail{ display:none; position:fixed; top:108px; width:200px; z-index:40; max-height:calc(100vh - 130px); overflow:auto; scrollbar-width:none; }
+.rail::-webkit-scrollbar{ display:none; }
+.rail-left{ left:calc((100vw - 1180px)/2 - 226px); }
+.rail-right{ right:calc((100vw - 1180px)/2 - 226px); }
+@media (min-width:1640px){ .rail{ display:block; } #hubTabs{ display:none !important; } }
+.rail-h{ font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; color:var(--hud); margin:0 0 8px; }
+.rail-h + * { }
+.rail-sec{ margin-bottom:18px; }
+.rail-item,.rail-link{ display:block; width:100%; text-align:left; background:color-mix(in srgb, var(--surface) 88%, transparent); border:1px solid color-mix(in srgb, var(--hud) 28%, var(--border)); padding:9px 12px; margin-bottom:6px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+.rail-item span{ display:block; font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.08em; color:var(--text-faint); }
+.rail-item b{ display:block; font-family:"Orbitron","IBM Plex Sans",sans-serif; font-size:16px; color:var(--text); margin-top:2px; font-variant-numeric:tabular-nums; }
+.rail-item i{ font-style:normal; font-family:"Share Tech Mono","IBM Plex Mono",monospace; font-size:11px; color:var(--text-muted); }
+.rail .up{ color:var(--good) !important; } .rail .dn{ color:var(--bad) !important; }
+.rail-link{ font:500 12.5px "Share Tech Mono","IBM Plex Mono",monospace; text-transform:uppercase; letter-spacing:.05em; color:var(--text) !important; text-decoration:none !important; cursor:pointer; }
+.rail-link::before{ content:"\203A  "; color:var(--hud); }
+.rail-link:hover{ border-color:var(--hud); color:var(--hud) !important; }
+.rail-link.active{ border-color:var(--hud); color:var(--hud) !important; box-shadow:inset 3px 0 0 var(--hud); }
 </style>
 <style>
   .theme-toggle{ width:34px; height:34px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex:none; transition:border-color .15s, color .15s; }
@@ -1174,5 +1235,70 @@
 </script>
 <script src="/assets/net.js"></script>
 <script>(function(){ var h=document.querySelector(".hero"); if(h && window.JOCNet) JOCNet.mount(h,{ count:110 }); })();</script>
+
+<aside class="rail rail-left" aria-label="Sections">
+  <div class="rail-sec">
+    <div class="rail-h">FEED // SECTIONS</div>
+    <button type="button" class="rail-link active" data-tab="news">News</button>
+    <button type="button" class="rail-link" data-tab="enforcement">Enforcement alerts</button>
+    <button type="button" class="rail-link" data-tab="ofac">OFAC sanctions</button>
+    <button type="button" class="rail-link" data-tab="whales">Whale activity</button>
+    <button type="button" class="rail-link" data-tab="chains">New chains</button>
+    <button type="button" class="rail-link" data-tab="exchanges">Exchanges</button>
+    <button type="button" class="rail-link" data-tab="closed">Closed exchanges</button>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-h">MARKETS // JUMP</div>
+    <a class="rail-link" href="#prices">Live prices</a>
+    <a class="rail-link" href="#tokens">New tokens</a>
+    <a class="rail-link" href="#defi">New DeFi</a>
+    <a class="rail-link" href="/learn/">Learn Blockchain</a>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-h">TOOLS // TRACE</div>
+    <a class="rail-link" href="/tools/tornado-tracer/">Tornado Cash Tracer</a>
+    <a class="rail-link" href="/tools/railgun-tracer/">Railgun Tracer</a>
+  </div>
+</aside>
+<aside class="rail rail-right" aria-label="Market status">
+  <div class="rail-sec">
+    <div class="rail-h">SYS // MARKET</div>
+    <div class="rail-item"><span>BTC</span><b id="rBtc">&mdash;</b><i id="rBtcC">&nbsp;</i></div>
+    <div class="rail-item"><span>ETH</span><b id="rEth">&mdash;</b><i id="rEthC">&nbsp;</i></div>
+    <div class="rail-item"><span>FEAR &amp; GREED</span><b id="rFg">&mdash;</b><i id="rFgL">&nbsp;</i></div>
+    <div class="rail-item"><span>BTC DOMINANCE</span><b id="rDom">&mdash;</b><i id="rDom2">&nbsp;</i></div>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-h">SYS // FEED</div>
+    <div class="rail-item"><span>LAST SYNC (IST)</span><b id="rSync">&mdash;</b><i>UPDATED HOURLY</i></div>
+  </div>
+</aside>
+<script>
+(function(){
+  var rail=document.querySelector(".rail-left"); if(!rail) return;
+  rail.addEventListener("click",function(e){
+    var b=e.target.closest(".rail-link[data-tab]"); if(!b) return;
+    var t=document.querySelector('.hub-tab[data-tab="'+b.dataset.tab+'"]'); if(t) t.click();
+    var hub=document.getElementById("hub"); if(hub) window.scrollTo({ top: hub.getBoundingClientRect().top + window.scrollY - 96, behavior:"smooth" });
+  });
+  new MutationObserver(function(){
+    var a=document.querySelector(".hub-tab.active"); if(!a) return;
+    rail.querySelectorAll(".rail-link[data-tab]").forEach(function(x){ x.classList.toggle("active", x.dataset.tab===a.dataset.tab); });
+  }).observe(document.getElementById("hubTabs"),{ subtree:true, attributes:true, attributeFilter:["class"] });
+  function j(u){ return fetch(u+"?t="+Date.now()).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
+  function usd(n){ return "$"+Number(n).toLocaleString("en-US",{ maximumFractionDigits: n<10?4:2 }); }
+  function chg(el,v){ if(v==null||isNaN(v)) return; el.textContent=(v>=0?"\u25B2 ":"\u25BC ")+Math.abs(v).toFixed(2)+"% 24H"; el.className=v>=0?"up":"dn"; }
+  Promise.all([j("./data/prices.json"),j("./data/sentiment.json"),j("./data/dominance.json")]).then(function(r){
+    var p=r[0]&&r[0].items||[], f=r[1], d=r[2];
+    var b=p.find(function(x){return x.symbol==="BTC";}), e=p.find(function(x){return x.symbol==="ETH";});
+    if(b){ document.getElementById("rBtc").textContent=usd(b.price); chg(document.getElementById("rBtcC"),b.change24h); }
+    if(e){ document.getElementById("rEth").textContent=usd(e.price); chg(document.getElementById("rEthC"),e.change24h); }
+    if(f){ var fe=document.getElementById("rFg"); fe.textContent=f.value; var fl=document.getElementById("rFgL"); fl.textContent=String(f.label||"").toUpperCase(); var cls=f.value<45?"dn":(f.value>55?"up":""); fe.className=cls; fl.className=cls; }
+    if(d&&d.items){ var bd=d.items.find(function(x){return x.symbol==="BTC";}), ed=d.items.find(function(x){return x.symbol==="ETH";}); if(bd) document.getElementById("rDom").textContent=bd.pct.toFixed(1)+"%"; if(ed) document.getElementById("rDom2").textContent="ETH "+ed.pct.toFixed(1)+"%"; }
+    var ts=(r[0]&&r[0].updatedAt)||(f&&f.updatedAt);
+    if(ts){ document.getElementById("rSync").textContent=new Date(ts).toLocaleTimeString("en-IN",{ hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Asia/Kolkata" }); }
+  });
+})();
+</script>
 </body>
 </html>

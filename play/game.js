@@ -348,17 +348,15 @@
     var need = 1, realDt = dt;
     run.foes.forEach(function(f){
       if (f.gate && !f.passed){
-        if (!f.scanned && f.rx < W * 0.62){ f.scanned = true; f.scan = 2.0; beep(520, .12, "sine", .04); }
+        if (!f.scanned && f.rx < W * 0.62){ f.scanned = true; f.scan = 1.0; beep(520, .12, "sine", .04); }
         if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
-        else if (f.rx < W - PX - 20) need = Math.min(need, f.rx > 40 ? 0.3 : 0.5);
       }
       if (f.k === "airdrop" && f.rx > -20 && f.rx < W - PX - 20){
-        if (!f.scanned && f.y > 70){ f.scanned = true; f.scan = 1.6; beep(520, .12, "sine", .04); }
+        if (!f.scanned && f.y > 70){ f.scanned = true; f.scan = 0.5; beep(520, .12, "sine", .04); }
         if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
-        else need = Math.min(need, 0.5);
       }
     });
-    run.ts = run.ts || 1; run.ts += (need - run.ts) * Math.min(1, dt * (need < run.ts ? 10 : 4));
+    run.ts = run.ts || 1; run.ts += (need - run.ts) * Math.min(1, dt * (need < run.ts ? 14 : 8));
     run.verify = need < 1;
     dt *= run.ts;
     run.t += dt;
@@ -792,7 +790,7 @@
     var tw = ctx.measureText(f.txt).width + 10, ty = landed ? y - 24 : y + 22;
     ctx.fillStyle = "rgba(11,18,32,.9)"; ctx.fillRect(x - tw / 2, ty - 7, tw, 14); ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 1; ctx.strokeRect(x - tw / 2 + .5, ty - 6.5, tw - 1, 13);
     ctx.fillStyle = "#FDE68A"; ctx.fillText(f.txt, x, ty + 0.5);
-    if (f.scan > 0) drawScan(f, x - tw / 2, x + tw / 2, ty - 7, ty + 7, "REAL OR FAKE?", 1.6);
+    if (f.scan > 0) drawScan(f, x - tw / 2, x + tw / 2, ty - 7, ty + 7, "REAL OR FAKE?", 0.5);
   }
   function drawMixer(m, t){
     var cx = m.x - run.d + PX, cy = GY - 110;
@@ -856,7 +854,7 @@
     gate(GY - 196, GY - 104, f.top, "JUMP");
     gate(GY - 62, GY, f.bot, "RUN");
     if (f.scan > 0){ // point at the middle chunk of both addresses
-      drawScan(f, x - 60, x + 80, GY - 222, GY - 72, "CHECK THE MIDDLE", 2.0);
+      drawScan(f, x - 60, x + 80, GY - 222, GY - 72, "CHECK THE MIDDLE", 1.0);
     }
   }
 
@@ -1081,7 +1079,7 @@
       var va = Math.min(1, (1 - (run.ts || 1)) * 1.6);
       ctx.fillStyle = "rgba(0,0,0," + (0.35 * va) + ")"; ctx.fillRect(0, 0, W, 26); ctx.fillRect(0, H - 26, W, 26);
       ctx.globalAlpha = va; ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("\u25C9 VERIFY MODE \u00B7 slowed down so you can check", W / 2, H - 13); ctx.globalAlpha = 1; ctx.textBaseline = "alphabetic";
+      ctx.fillText("\u25C9 VERIFY MODE", W / 2, H - 13); ctx.globalAlpha = 1; ctx.textBaseline = "alphabetic";
     }
     if (lv.world === 7){ var fog = ctx.createRadialGradient(PX + 40, run.y - 40, 120, PX + 40, run.y - 40, 430); fog.addColorStop(0, "rgba(3,5,10,0)"); fog.addColorStop(1, "rgba(3,5,10,.82)"); ctx.fillStyle = fog; ctx.fillRect(0, 0, W, H); }
     if (run.poison > 0){ ctx.fillStyle = "rgba(79,209,255," + (0.07 + 0.04 * Math.sin(t * 8)) + ")"; ctx.fillRect(0, 0, W, H); }

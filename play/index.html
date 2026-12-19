@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CVTJPLDH93"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CVTJPLDH93');
+</script>
+<title>Blockchain Runner (Beta) — Free Crypto Runner Game | JalalOnChain</title>
+<meta name="description" content="Run along the blockchain, dodge hackers and firewalls, and collect pretend BTC, ETH, SOL and TRX to upgrade your robot. 100 levels, free, no sign-up.">
+<link rel="canonical" href="https://jalalonchain.com/play/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JalalOnChain">
+<meta property="og:url" content="https://jalalonchain.com/play/">
+<meta property="og:title" content="Blockchain Runner — JalalOnChain">
+<meta property="og:description" content="A free runner game: dodge hackers, collect pretend coins, upgrade your robot. 100 levels.">
+<meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@JalalOnChain">
+<link rel="icon" type="image/png" href="https://jalalonchain.com/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Blockchain Runner","url":"https://jalalonchain.com/play/","description":"A free browser runner game with 100 levels. Collect pretend BTC, ETH, SOL and TRX to upgrade your robot.","genre":"Runner","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JalalOnChain","url":"https://jalalonchain.com/"}}
+</script>
+<style>
+  :root{ --bg:#0B1220; --surface:#121B2E; --surface2:#16213a; --border:#233047; --text:#E7ECF5; --muted:#93A1B8; --faint:#5C6B84; --mint:#34D399; --ind:#818CF8; --bad:#F87171;
+         --btc:#F5B93A; --eth:#9AA3FF; --sol:#3EE8B5; --trx:#FF5A6A; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; height:100%; background:var(--bg); color:var(--text); font-family:"IBM Plex Sans",system-ui,sans-serif; overflow:hidden; overscroll-behavior:none; }
+  body{ background-image:linear-gradient(rgba(52,211,153,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.05) 1px,transparent 1px); background-size:36px 36px; }
+  .mono{ font-family:"Share Tech Mono","IBM Plex Mono",monospace; }
+  .orb{ font-family:"Orbitron","IBM Plex Sans",sans-serif; }
+  #app{ position:fixed; inset:0; display:flex; flex-direction:column; }
+  #topbar{ display:flex; align-items:center; gap:12px; padding:8px 14px; border-bottom:1px solid rgba(52,211,153,.3); background:rgba(11,18,32,.92); flex:none; z-index:5; }
+  #topbar a.home{ color:var(--text); text-decoration:none; font-family:"Orbitron",sans-serif; font-weight:800; font-size:15px; white-space:nowrap; }
+  #topbar a.home em{ font-style:normal; color:var(--mint); }
+  .wallet{ margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .chip{ display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 6px; background:var(--surface); border:1px solid var(--border); font-family:"Share Tech Mono",monospace; font-size:13px; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); }
+  .chip i{ font-style:normal; display:inline-grid; place-items:center; width:18px; height:18px; font-size:12px; font-weight:700; color:#0B1220; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+  .chip.btc i{ background:var(--btc); } .chip.eth i{ background:var(--eth); } .chip.sol i{ background:var(--sol); } .chip.trx i{ background:var(--trx); }
+  #stage{ position:relative; flex:1; min-height:0; }
+  canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  .screen{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:16px; z-index:4; background:rgba(8,13,24,.72); backdrop-filter:blur(3px); overflow:auto; }
+  .screen.on{ display:flex; }
+  .panel{ position:relative; width:min(560px,100%); background:var(--surface); border:1px solid rgba(52,211,153,.4); padding:22px 22px 20px; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); max-height:100%; overflow:auto; }
+  .panel::before{ content:""; position:absolute; top:0; right:0; width:60px; height:3px; background:var(--mint); box-shadow:0 0 12px var(--mint); }
+  .panel::after{ content:""; position:absolute; bottom:0; left:0; width:60px; height:3px; background:var(--ind); box-shadow:0 0 12px var(--ind); }
+  .panel.wide{ width:min(900px,100%); }
+  h1,h2,h3{ font-family:"Orbitron",sans-serif; margin:0; letter-spacing:.03em; }
+  h1{ font-size:clamp(26px,5vw,40px); line-height:1.1; } h1 em{ font-style:normal; color:var(--mint); } h1 span{ color:var(--ind); }
+  h2{ font-size:20px; margin-bottom:6px; }
+  .lab{ font-family:"Share Tech Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mint); }
+  p{ color:var(--muted); margin:8px 0; font-size:14.5px; line-height:1.55; }
+  .btns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .btn{ font-family:"Share Tech Mono",monospace; text-transform:uppercase; letter-spacing:.08em; font-size:14px; padding:12px 20px; border:1px solid var(--mint); background:transparent; color:var(--text); cursor:pointer; clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px); }
+  .btn.primary{ background:var(--mint); color:#06140E; font-weight:700; }
+  .btn.ghost{ border-color:var(--border); color:var(--muted); }
+  .btn:disabled{ opacity:.4; cursor:default; }
+  .btn:hover:not(:disabled){ filter:brightness(1.12); }
+  .small{ font-size:12px; color:var(--faint); }
+  .coins-row{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  /* level map */
+  .worlds{ display:flex; flex-direction:column; gap:14px; margin-top:10px; }
+  .world{ border:1px solid var(--border); padding:12px; background:var(--surface2); }
+  .world-h{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+  .world-h b{ font-family:"Orbitron",sans-serif; font-size:14px; }
+  .world-h span{ font-family:"Share Tech Mono",monospace; font-size:12px; color:var(--muted); }
+  .grid{ display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
+  @media (max-width:560px){ .grid{ grid-template-columns:repeat(5,1fr); } }
+  .lv{ aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:"Share Tech Mono",monospace; font-size:14px; cursor:pointer; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); padding:0; }
+  .lv small{ font-size:9px; color:var(--btc); letter-spacing:1px; }
+  .lv.done{ border-color:rgba(52,211,153,.6); }
+  .lv.next{ border-color:var(--mint); box-shadow:inset 0 0 0 2px rgba(52,211,153,.5); color:var(--mint); }
+  .lv.locked{ opacity:.35; cursor:not-allowed; }
+  .lv.boss{ background:linear-gradient(180deg,rgba(129,140,248,.18),transparent); }
+  .gate{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px; border:1px dashed var(--btc); color:var(--btc); font-family:"Share Tech Mono",monospace; font-size:13px; }
+  /* shop */
+  .shop{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-top:12px; }
+  .item{ border:1px solid var(--border); background:var(--surface2); padding:12px; display:flex; flex-direction:column; gap:6px; }
+  .item b{ font-family:"Orbitron",sans-serif; font-size:13px; }
+  .item p{ margin:0; font-size:12.5px; }
+  .item .lvl{ font-family:"Share Tech Mono",monospace; font-size:11px; color:var(--faint); }
+  .item .btn{ padding:8px 12px; font-size:12px; margin-top:auto; }
+  .tabs{ display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+  .tab{ font-family:"Share Tech Mono",monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:7px 12px; border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer; }
+  .tab.on{ border-color:var(--mint); color:var(--mint); }
+  .stars{ font-size:28px; letter-spacing:6px; color:var(--btc); margin:6px 0; }
+  .stars .off{ color:var(--border); }
+  .roles{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; }
+  @media (max-width:520px){ .roles{ grid-template-columns:1fr; } }
+  .role{ display:flex; gap:8px; align-items:flex-start; font-size:13px; color:var(--muted); }
+  .role .chip{ flex:none; }
+  .keys{ font-family:"Share Tech Mono",monospace; font-size:13px; color:var(--text); }
+  .toast{ position:absolute; left:50%; top:14px; transform:translateX(-50%); background:var(--surface); border:1px solid var(--mint); padding:8px 14px; font-family:"Share Tech Mono",monospace; font-size:13px; z-index:9; display:none; }
+  /* touch controls */
+  #touch{ position:absolute; left:0; right:0; bottom:14px; display:none; justify-content:space-between; padding:0 16px; z-index:3; pointer-events:none; }
+  #touch button{ pointer-events:auto; width:92px; height:72px; background:rgba(18,27,46,.55); border:1px solid rgba(52,211,153,.55); color:var(--text); font-family:"Share Tech Mono",monospace; font-size:14px; letter-spacing:.1em; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); touch-action:none; user-select:none; -webkit-user-select:none; }
+  #touch button:active{ background:rgba(52,211,153,.3); }
+  body.coarse.playing #touch{ display:flex; }
+  #pauseBtn{ position:absolute; right:12px; top:10px; z-index:3; display:none; }
+  body.playing #pauseBtn{ display:block; }
+  @media (max-width:640px){ #topbar .lab{ display:none; } #topbar{ padding:6px 10px; } .chip{ font-size:12px; padding:2px 7px 2px 5px; } }
+  .note{ font-size:11.5px; color:var(--faint); margin-top:14px; border-top:1px solid var(--border); padding-top:10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <a class="home" href="/" title="Back to JalalOnChain">Jalal<em>OnChain</em></a>
+    <span class="lab" style="color:var(--muted)">// Blockchain Runner <b style="color:var(--mint)">BETA</b></span>
+    <div class="wallet" id="wallet"></div>
+  </div>
+  <div id="stage">
+    <canvas id="cv" aria-label="Blockchain Runner game"></canvas>
+    <button class="btn ghost" id="pauseBtn" type="button">II Pause</button>
+    <div class="toast" id="toast"></div>
+    <div id="touch"><button id="tJump" type="button">JUMP</button><button id="tSlide" type="button">SLIDE</button></div>
+
+    <!-- TITLE -->
+    <section class="screen on" id="scrTitle">
+      <div class="panel">
+        <div class="lab">// Beta · Free · No sign-up</div>
+        <h1><em>Blockchain</em> <span>Runner</span> <sup style="font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:.1em;color:#06140E;background:var(--mint);padding:2px 8px;vertical-align:super">BETA</sup></h1>
+        <p>Your little miner bot is running along the chain. Jump over blocks, slide under firewalls, dodge hacker drones and grab every coin you can. Spend your coins on upgrades to reach block 100.</p>
+        <div class="roles" id="roles"></div>
+        <div class="btns">
+          <button class="btn primary" id="bPlay" type="button">&#9654; Play</button>
+          <button class="btn" id="bMap" type="button">Levels</button>
+          <button class="btn" id="bShop" type="button">Upgrades</button>
+          <button class="btn ghost" id="bHelp" type="button">How to play</button>
+        </div>
+        <div class="note">All coins in this game are pretend. They have no real value and can&rsquo;t be withdrawn, sold or traded. Progress is saved on this device. This is a beta, so things may change as we tune levels and add features.</div>
+      </div>
+    </section>
+
+    <!-- HELP -->
+    <section class="screen" id="scrHelp">
+      <div class="panel">
+        <div class="lab">// How to play</div>
+        <h2>Controls</h2>
+        <p class="keys">Jump: Space / &uarr; / W, or tap the left side<br>Slide: &darr; / S, or the SLIDE button<br>Pause: P / Esc</p>
+        <p>Tap jump again in the air for a double jump once you&rsquo;ve bought Rocket Boots.</p>
+        <h2 style="margin-top:12px">Dangers</h2>
+        <p><b style="color:var(--text)">Blocks</b> &mdash; jump over. <b style="color:var(--text)">Broken links</b> (gaps) &mdash; jump across. <b style="color:var(--text)">Firewalls</b> (red lasers) &mdash; slide under. <b style="color:var(--text)">Hacker drones</b> &mdash; slide under or jump over.</p>
+        <h2 style="margin-top:12px">Stars</h2>
+        <p>&#9733; finish &nbsp; &#9733;&#9733; finish with 1 hit or less &nbsp; &#9733;&#9733;&#9733; no hits and most of the coins.</p>
+        <div class="btns"><button class="btn primary" data-go="title" type="button">Got it</button></div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="screen" id="scrMap">
+      <div class="panel wide">
+        <div class="lab">// Level map</div>
+        <h2>100 blocks to mine</h2>
+        <p class="small">Every 10 levels is a new world. Unlock each world with &#8383; BTC.</p>
+        <div class="worlds" id="worlds"></div>
+        <div class="btns"><button class="btn ghost" data-go="title" type="button">&larr; Back</button><button class="btn" id="mShop" type="button">Upgrades</button></div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="screen" id="scrShop">
+      <div class="panel wide">
+        <div class="lab">// Upgrades &amp; gear</div>
+        <h2>Spend your coins</h2>
+        <div class="tabs" id="shopTabs">
+          <button class="tab on" data-t="upg" type="button">Upgrades</button>
+          <button class="tab" data-t="gear" type="button">Gear for next run</button>
+          <button class="tab" data-t="worlds" type="button">Worlds (&#8383;)</button>
+        </div>
+        <div class="shop" id="shopList"></div>
+        <div class="btns"><button class="btn ghost" id="shopBack" type="button">&larr; Back</button></div>
+      </div>
+    </section>
+
+    <!-- PRE-LEVEL -->
+    <section class="screen" id="scrPre">
+      <div class="panel">
+        <div class="lab" id="preWorld"></div>
+        <h2 id="preTitle"></h2>
+        <p id="preGoal"></p>
+        <div class="coins-row" id="preGear"></div>
+        <div class="btns">
+          <button class="btn primary" id="preGo" type="button">&#9654; Run</button>
+          <button class="btn" id="preShop" type="button">Upgrades</button>
+          <button class="btn ghost" data-go="map" type="button">Levels</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section class="screen" id="scrPause">
+      <div class="panel">
+        <div class="lab">// Paused</div>
+        <h2 id="pauseTitle">Paused</h2>
+        <div class="btns">
+          <button class="btn primary" id="pResume" type="button">Resume</button>
+          <button class="btn" id="pRetry" type="button">Restart level</button>
+          <button class="btn ghost" id="pQuit" type="button">Quit to map</button>
+          <button class="btn ghost" id="pSound" type="button">Sound: on</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIN -->
+    <section class="screen" id="scrWin">
+      <div class="panel">
+        <div class="lab" id="winLab">// Block confirmed</div>
+        <h2 id="winTitle">Level complete</h2>
+        <div class="stars" id="winStars"></div>
+        <p>Coins added to your wallet:</p>
+        <div class="coins-row" id="winCoins"></div>
+        <p class="small" id="winNote"></p>
+        <div class="btns">
+          <button class="btn primary" id="wNext" type="button">Next level &#9654;</button>
+          <button class="btn" id="wShop" type="button">Upgrades</button>
+          <button class="btn ghost" id="wRetry" type="button">Replay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOSE -->
+    <section class="screen" id="scrLose">
+      <div class="panel">
+        <div class="lab" style="color:var(--bad)">// Transaction failed</div>
+        <h2>Out of hearts</h2>
+        <p id="loseText"></p>
+        <div class="coins-row" id="loseCoins"></div>
+        <div class="btns">
+          <button class="btn primary" id="lRevive" type="button">Revive (&#9678; SOL chip)</button>
+          <button class="btn" id="lRetry" type="button">Try again</button>
+          <button class="btn" id="lShop" type="button">Upgrades</button>
+          <button class="btn ghost" data-go="map" type="button">Levels</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+<script src="/play/game.js"></script>
+</body>
+</html>

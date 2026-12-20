@@ -225,7 +225,7 @@
     // 1) the threat plan: which floor each threat lives on
     var R2 = rng(level * 7919 + 3), used = {};
     var tTypes = THREAT_ORDER.filter(function(k){ return level >= THREAT[k].from; });
-    var N = Math.min(30, Math.round(2.6 + level * 0.27)) + (boss ? 3 : 0);
+    var N = Math.min(30, Math.round(2.6 + level * 0.27)) + (boss ? 3 : 0) + (level <= 10 ? 2 : 0);
     for (var ti = 0; ti < N; ti++){
       var newest = tTypes.reduce(function(a2, k){ return THREAT[k].from > THREAT[a2].from ? k : a2; }, tTypes[0]);
       var debut = level === THREAT[newest].from;
@@ -242,13 +242,13 @@
     var gateFloors = {}; threats.forEach(function(t){ if (t.k === "poison") gateFloors[t.floor] = true; });
 
     // 2) the platforms
-    var minW = Math.max(60, 150 - level * 0.85 - (w === 1 ? 18 : 0)), maxW = Math.max(minW + 24, 172 - level * 0.65 - (w === 1 ? 18 : 0));
+    var minW = Math.max(56, 140 - level * 1.0 - (w === 1 ? 18 : 0)), maxW = Math.max(minW + 22, 160 - level * 0.85 - (w === 1 ? 18 : 0));
     var prevC = VW / 2, spareSpots = [];
     var scamsOpen = SCAMS.filter(function(x){ return level >= x.from; });
     var newScam = scamsOpen[scamsOpen.length - 1];
     function makeScam(c, pw, y, force){
       var it = force || (level - newScam.from <= 4 && R() < 0.5 ? newScam : scamsOpen[Math.floor(R() * scamsOpen.length)]);
-      return { t: "block", x: c - 22 + (R() - 0.5) * (pw - 60), y: y, w: 44, h: 26 + Math.floor(R() * 10), lab: it.id, hp: it.hp, maxHp: it.hp };
+      return { t: "block", x: c - 22 + (R() - 0.5) * Math.max(0, pw - 60), y: y, w: 44, h: 26 + Math.floor(R() * 10), lab: it.id, hp: it.hp, maxHp: it.hp };
     }
     plats.push({ x0: 0, x1: VW, y: 0, floor: 0, full: true });
     for (var f = 1; f <= F; f++){
@@ -261,8 +261,8 @@
       var p = { x0: c - pw / 2, x1: c + pw / 2, y: y, floor: f };
       var q = R();
       if (w === 2){ if (q < 0.35) p.move = { amp: 36 + R() * 46, ph: R() * 6.28, sp: 0.8 + R() * 0.6 }; else if (q < 0.6) p.kind = "tx"; }
-      // sliding platforms everywhere from block 3: a few at first, more as levels go up
-      if (!p.move && !p.kind && level >= 3 && w !== 2 && R() < Math.min(0.28, 0.1 + level * 0.0025)) p.move = { amp: 26 + R() * 40, ph: R() * 6.28, sp: 0.7 + R() * 0.5 + level * 0.004 };
+      // sliding platforms everywhere from block 2: 1 in 5 at first, about 2 in 5 by the end
+      if (!p.move && !p.kind && level >= 2 && w !== 2 && R() < Math.min(0.42, 0.2 + level * 0.0022)) p.move = { amp: 26 + R() * 40, ph: R() * 6.28, sp: 0.8 + R() * 0.5 + level * 0.006 };
       if (w === 4 && q < 0.2) p.apy = true;
       if (w === 6 && q < 0.65) p.ice = true;
       if (w === 7 && q < 0.35) p.kind = "rug";
@@ -272,7 +272,7 @@
       plats.push(p); prevC = c;
       if (R() < 0.6){ var n = 2 + (R() < 0.4 ? 1 : 0); for (var i = 0; i < n; i++) coins.push({ x: p.x0 + (i + 1) * (pw / (n + 1)), y: y - 24, k: coinType() }); }
       if (R() < 0.14){ var cx0 = 40 + R() * (VW - 80); for (var j = 0; j < 3; j++) coins.push({ x: cx0, y: y - FG / 2 - 8 - j * 16, k: coinType() }); }
-      if (pw > 104 && !p.move && !p.kind && !p.apy && !used[f] && f > 1 && f < F - 1){
+      if (pw >= 64 && !p.move && !p.kind && !p.apy && !used[f] && f > 1 && f < F - 1){
         if (R() < Math.min(0.26, 0.12 + level * 0.006 + w * 0.008)) obs.push(makeScam(c, pw, y));
         else spareSpots.push([c, pw, y]);
       }
@@ -604,8 +604,8 @@
     var target = run.y - VH * 0.52;
     if (target < run.camY) run.camY += (target - run.camY) * Math.min(1, dt * 6);
     run.elapsed += dt;
-    if (run.elapsed > 2.5){
-      var sp = (12 + lv.level * 0.3 + (run.elapsed - 2.5) * 0.3 * (1 + lv.level / 80)) * (lv.world === 5 ? 1.25 : 1);
+    if (run.elapsed > 1.5){
+      var sp = (12 + lv.level * 0.3 + (run.elapsed - 1.5) * 0.39 * (1 + lv.level / 80)) * (lv.world === 5 ? 1.25 : 1);
       run.scroll = Math.min(120, sp); run.camY -= run.scroll * dt;
       var band = Math.floor(run.scroll / 20);
       if (band > run.lastHurry){ run.lastHurry = band; if (band >= 2){ run.hurry = 1.6; beep(880, .08, "square", .04); setTimeout(function(){ beep(1100, .08, "square", .04); }, 90); } }
@@ -1799,7 +1799,7 @@
     save.gear.revive--;
     COIN_KEYS.forEach(function(k){ save.coins[k] -= run.kept[k]; }); // coins are banked again at the end of the run
     persist();
-    run.revived = true; run.hearts = 1; respawn(); run.elapsed = Math.max(2.5, run.elapsed - 8);
+    run.revived = true; run.hearts = 1; respawn(); run.elapsed = Math.max(1.5, run.elapsed - 8);
     state = "run"; show(null); lastT = performance.now();
   }
 
@@ -1808,7 +1808,7 @@
     save.coins.btc -= cost; run.btcLives++;
     COIN_KEYS.forEach(function(k){ save.coins[k] -= run.kept[k]; });
     persist(); renderWallet();
-    run.hearts = 1; respawn(); run.elapsed = Math.max(2.5, run.elapsed - 8);
+    run.hearts = 1; respawn(); run.elapsed = Math.max(1.5, run.elapsed - 8);
     state = "run"; show(null); lastT = performance.now();
   }
   function pause(){ if (state !== "run") return; state = "pause"; $("pSound").textContent = "Sound: " + (save.sound ? "on" : "off"); $("pauseTitle").textContent = "Block " + lv.level + " \u00B7 paused"; show("scrPause"); }

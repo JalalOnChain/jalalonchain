@@ -11,8 +11,8 @@
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>Blockchain Runner (Beta) — Free Crypto Runner Game | JalalOnChain</title>
-<meta name="description" content="Run along the blockchain, dodge hackers and firewalls, and collect pretend BTC, ETH, SOL and TRX to upgrade your robot. 100 levels, free, no sign-up.">
+<title>Blockchain Runner (Beta) — Free Blockchain Climbing Game | JalalOnChain</title>
+<meta name="description" content="Climb the chain as a JOC investigator: shoot hackers, spot fake airdrops and address poisoning, and collect pretend BTC, ETH, SOL and TRX. 100 blocks, free, no sign-up.">
 <link rel="canonical" href="https://jalalonchain.com/play/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B1220">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="https://jalalonchain.com/play/">
 <meta property="og:title" content="Blockchain Runner — JalalOnChain">
-<meta property="og:description" content="A free runner game: dodge hackers, collect pretend coins, upgrade your robot. 100 levels.">
+<meta property="og:description" content="A free climbing game: shoot hackers, spot scams, collect pretend coins. 100 blocks.">
 <meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Blockchain Runner","url":"https://jalalonchain.com/play/","description":"A free browser runner game with 100 levels. Collect pretend BTC, ETH, SOL and TRX to upgrade your robot.","genre":"Runner","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JalalOnChain","url":"https://jalalonchain.com/"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Blockchain Runner","url":"https://jalalonchain.com/play/","description":"A free browser climbing game with 100 blocks. Collect pretend BTC, ETH, SOL and TRX to upgrade your robot.","genre":"Platformer","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JalalOnChain","url":"https://jalalonchain.com/"}}
 </script>
 <style>
   :root{ --bg:#0B1220; --surface:#121B2E; --surface2:#16213a; --border:#233047; --text:#E7ECF5; --muted:#93A1B8; --faint:#5C6B84; --mint:#34D399; --ind:#818CF8; --bad:#F87171;
@@ -101,6 +101,15 @@
   @media (max-width:520px){ .roles{ grid-template-columns:1fr; } }
   .role{ display:flex; gap:8px; align-items:flex-start; font-size:13px; color:var(--muted); }
   .role .chip{ flex:none; }
+  #roadmap{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 12px; }
+  #roadmap .rm{ display:inline-flex; align-items:center; gap:6px; padding:3px 8px 3px 3px; border:1px solid var(--border); font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.04em; color:#5d6b85; opacity:.55; }
+  #roadmap .rm i{ font-style:normal; min-width:22px; text-align:center; background:#1b2537; color:#8b97ad; padding:1px 3px; }
+  #roadmap .rm.met{ opacity:.9; } #roadmap .rm.met i{ background:#163a2c; color:#34D399; }
+  #roadmap .rm.soon{ opacity:1; border-color:#F5B93A; } #roadmap .rm.soon i{ background:#F5B93A; color:#0B1220; }
+  .newhere{ font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.04em; color:var(--faint); margin:-2px 0 8px; line-height:1.6; }
+  .newhere i{ font-style:normal; color:var(--faint); }
+  .newthreat{ display:block; margin:10px 0 2px; padding:8px 10px; border:1px solid; border-left-width:4px; background:rgba(255,255,255,.03); font-size:13px; line-height:1.45; }
+  .newthreat b{ font-family:"Share Tech Mono",monospace; letter-spacing:.06em; }
   .keys{ font-family:"Share Tech Mono",monospace; font-size:13px; color:var(--text); }
   .toast{ position:absolute; left:50%; top:14px; transform:translateX(-50%); background:var(--surface); border:1px solid var(--mint); padding:8px 14px; font-family:"Share Tech Mono",monospace; font-size:13px; z-index:9; display:none; }
   /* touch controls */
@@ -168,15 +177,19 @@
         <p><b style="color:var(--text)">Run faster, jump higher.</b> A running jump can skip floors, and multi-floor jumps score big. You bounce off the walls without losing speed. Rocket Boots give a double jump.</p>
         <h2 style="margin-top:12px">Fire or fail</h2>
         <p>Stars come from <b style="color:var(--text)">blocking threats</b> with your node gun (it aims itself). &#9733; reach the top. &#9733;&#9733; block 60% of threats. &#9733;&#9733;&#9733; block 85% and grab 60% of the coins. You need <b style="color:var(--text)">&#9733;&#9733; to unlock the next block</b>, and <b style="color:var(--text)">&#9733;&#9733;&#9733; from block 71</b>.</p>
-        <p><b style="color:#FF5A6A">HACKERS</b> patrol the platforms and jump when you jump, so shoot them. Each type wears its own outfit: <b>Script Kiddie</b> (hoodie and backwards cap), <b>Phisher</b> (bucket hat and fishing rod), <b>Fake Support</b> (suit and headset) and <b>Rug Puller</b> (cowboy hat and a rug). If one reaches you, you lose a heart and 20% of your run coins.</p>
+        <p><b style="color:#FF5A6A">HACKERS</b> patrol the platforms and jump when you jump, so shoot them. Each type wears its own outfit: <b>Script Kiddie</b> (hoodie and backwards cap), <b>Phisher</b> (burglar mask, beanie, swag sack and a fishing rod with a key), <b>Fake Support</b> (suit and headset) and <b>Rug Puller</b> (cowboy hat and a rug). If one reaches you, you lose a heart and 20% of your run coins.</p>
         <h2 style="margin-top:12px">Other threats</h2>
-        <p><b style="color:#F5B93A">SPAM</b> flies across the shaft. <b style="color:#3EE8B5">SCAM</b> coins roll along platforms. <b style="color:#C084FC">PONZI</b> pyramids bounce. <b style="color:#FF4F7B">DRAINERS</b> crawl towards you. <b style="color:#FB923C">SANDWICH BOTS</b> hover over your swap platform: shoot the bot before you land, or you get sandwiched (bot buys first, sells after). <b style="color:#FF8A3D">MEV beams</b> sweep across the tower: wait for them to switch off. Junk on platforms (spam, scam, ponzi, hacker) hurts if you run into it.</p>
+        <p><b style="color:#F5B93A">SPAM</b> flies across the shaft. <b style="color:#3EE8B5">SCAM</b> coins roll along platforms. <b style="color:#C084FC">PONZI</b> pyramids bounce. <b style="color:#FF4F7B">DRAINERS</b> crawl towards you. <b style="color:#FB923C">SANDWICH BOTS</b> hover over your swap platform: shoot the bot before you land, or you get sandwiched (bot buys first, sells after). <b style="color:#FF8A3D">MEV beams</b> sweep across the tower: wait for them to switch off.</p>
+        <h2 style="margin-top:12px">Scam blocks</h2>
+        <p>Scam blocks sit on the platforms. Running into one costs a heart, but you can stand on top or <b style="color:var(--text)">shoot them for coins</b>. The bars above a block show how many hits it needs. World 1 teaches <b style="color:#F5B93A">Spam</b>, <b style="color:#3EE8B5">Free Gift</b>, <b style="color:#C084FC">Ponzi</b> and <b style="color:#FF5A6A">Exploit</b>. Every world after that adds two more: Honeypot and Fake Presale (World 2), Fake Bridge and Pump &amp; Dump (3), Fake Wallet and Clipboard Hijack (4), Fake Yield Farm and Malicious Approval (5), Fake Exchange and Giveaway Scam (6), Fake Staking and SIM Swap (7), Pig Butchering and Recovery Scam (8), Fake NFT Mint and Permit Phishing (9), and Impersonation (social engineering) and Fake Job (10). A brand-new scam blinks <b style="color:#FDE047">NEW</b> above it. The Levels screen shows the block where each one first appears, and a NEW card explains it before you climb.</p>
         <p><b style="color:#FDE68A">AIRDROPS</b> parachute down. Real ones are calm with a &check;: grab them. Fake ones shout, have typos or ask you to connect your wallet: shoot them.</p>
-        <p><b style="color:#4FD1FF">ADDRESS POISONING</b>: two platforms show addresses that start and end the same. The game pauses for a second with an Address Check card. Land on the one whose <b style="color:#FFE27A">middle</b> matches YOUR WALLET.</p>
+        <p><b style="color:#4FD1FF">ADDRESS POISONING</b> (a phishing trick): two platforms show addresses that start and end the same. The game pauses for a second with an Address Check card. Land on the one whose <b style="color:#FFE27A">middle</b> matches YOUR WALLET.</p>
         <h2 style="margin-top:12px">Worlds</h2>
         <p>Mempool: narrow platforms. Bridge: moving relayer platforms and PENDING planks that fail. Mixer Maze: trace YOUR TX in the mixers. DeFi: APY pads launch you up. Layer 2: faster scroll. Validator Valley: icy platforms. Rug Pull Ridge: rugs get pulled, in the dark. Exploit Zone: glitching platforms. Final Block: everything.</p>
         <h2 style="margin-top:12px">Hearts, powers and score</h2>
-        <p>Every hit costs 1 heart. Out of hearts? Use a <b style="color:#F5B93A">&#8383; extra life</b> (1 &#8383;, then 2 &#8383;, 1 heart each) or a SOL Revive Chip. You start with 3 hearts; Armour adds up to 2 more and a Spare Heart 1 more, so 6 is the most you can ever have. Powers: Armour, Rocket Boots, Turbo Legs (faster and higher), Triple Node, magnets, Lucky Miner, Firewall Shield and the Rescue Jetpack (saves you once from a fall). Kills in a row build a combo up to x5. Your best runs go on the Leaderboard.</p>
+        <p>Every hit costs 1 heart. Out of hearts? Use a <b style="color:#F5B93A">&#8383; extra life</b> (1 &#8383;, then 2 &#8383;, 1 heart each). You start with 3 hearts; Armour adds up to 2 more and a Spare Heart 1 more, so 6 is the most you can ever have.</p>
+        <h2 style="margin-top:12px">What each coin buys</h2>
+        <p><b style="color:#F5B93A">&#8383; BTC</b> (rare): hearts and lives only: Armour plating, Spare hearts and extra lives. <b style="color:#FF5A6A">TRX</b>: small things: hats, accessories and the Coin Magnet. <b style="color:#3EE8B5">SOL</b>: gear and packs: Rescue Jetpack, Firewall Shield, Mega Magnet, Survival pack and Magnet pack. <b style="color:#9AA3FF">ETH</b> (scarce): permanent powers (Rocket Boots, Turbo Legs, Triple Node, Lucky Miner), outfits and pets. Kills in a row build a combo up to x5. Your best runs go on the Leaderboard.</p>
         <h2 style="margin-top:12px">Wardrobe</h2>
         <p>Upgrades &rarr; Wardrobe: outfits, hats, accessories and pets. Looks only.</p>
         <div class="btns"><button class="btn primary" data-go="title" type="button">Got it</button></div>
@@ -189,6 +202,8 @@
         <div class="lab">// Level map</div>
         <h2>100 blocks to mine</h2>
         <p class="small">Every 10 blocks is a new world. Clear a block with &#9733;&#9733; to open the next one (&#9733;&#9733;&#9733; from block 71).</p>
+        <div class="lab" style="margin-top:6px">// Threats ahead <span style="color:var(--muted)">(block number they first appear)</span></div>
+        <div id="roadmap"></div>
         <div class="worlds" id="worlds"></div>
         <div class="btns"><button class="btn ghost" data-go="title" type="button">&larr; Back</button><button class="btn" id="mShop" type="button">Upgrades</button></div>
       </div>
@@ -217,7 +232,7 @@
         <p id="preGoal"></p>
         <div class="coins-row" id="preGear"></div>
         <div class="btns">
-          <button class="btn primary" id="preGo" type="button">&#9654; Run</button>
+          <button class="btn primary" id="preGo" type="button">&#9654; Climb</button>
           <button class="btn" id="preShop" type="button">Upgrades</button>
           <button class="btn ghost" data-go="map" type="button">Levels</button>
         </div>
@@ -265,7 +280,7 @@
         <div class="coins-row" id="loseCoins"></div>
         <div class="btns">
           <button class="btn primary" id="lBtc" type="button">Extra life: 1 &#8383;</button>
-          <button class="btn" id="lRevive" type="button">Revive (SOL chip)</button>
+          <button class="btn" id="lRevive" type="button" style="display:none">Revive</button>
           <button class="btn" id="lRetry" type="button">Try again</button>
           <button class="btn" id="lShop" type="button">Upgrades</button>
           <button class="btn ghost" data-go="map" type="button">Levels</button>
@@ -275,6 +290,6 @@
 
   </div>
 </div>
-<script src="/play/game.js?v=20261221"></script>
+<script src="/play/game.js?v=20261224"></script>
 </body>
 </html>

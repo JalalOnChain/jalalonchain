@@ -8,7 +8,7 @@
   var TOTAL_LEVELS = 100;
 
   var COIN = {
-    btc: { sym: "\u20BF", name: "BTC", color: "#F5B93A", job: "Unlocks new worlds (rare)" },
+    btc: { sym: "\u20BF", name: "BTC", color: "#F5B93A", job: "Extra lives (rare)" },
     eth: { sym: "ETH", name: "ETH", color: "#9AA3FF", job: "Power-ups: boots, magnet, shield" },
     sol: { sym: "SOL", name: "SOL", color: "#3EE8B5", job: "Luck: revive chips, lucky miner" },
     trx: { sym: "TRX", name: "TRX", color: "#FF5A6A", job: "Hearts: armour and extra lives" }
@@ -30,15 +30,18 @@
   var WORLD_COST_BTC = [0, 5, 8, 11, 14, 17, 20, 24, 28, 32]; // index = world (0-based)
 
   var UPGRADES = [
-    { id: "armor",  name: "Armour plating", coin: "trx", desc: "+1 heart every run.", costs: [30, 70, 130, 210] },
+    { id: "armor",  name: "Armour plating", coin: "trx", desc: "+1 heart every run (2 levels max).", costs: [80, 200] },
     { id: "boots",  name: "Rocket boots",   coin: "eth", desc: "Double jump: tap jump again in the air.", costs: [30] },
     { id: "magnet", name: "Coin magnet",    coin: "eth", desc: "Pulls nearby coins in. Each level reaches further.", costs: [10, 20, 35, 55, 80] },
+    { id: "turbo",  name: "Turbo legs",     coin: "sol", desc: "Run faster and jump higher. Each level adds a boost.", costs: [40, 90, 150] },
+    { id: "triple", name: "Triple node",    coin: "eth", desc: "Fire 3 nodes at once in a spread.", costs: [45] },
     { id: "lucky",  name: "Lucky miner",    coin: "sol", desc: "Chance to get double coins on every pickup.", costs: [25, 55, 95, 145, 210] }
   ];
   var GEAR = [
     { id: "heart",  name: "Spare heart",  coin: "trx", price: 8,  desc: "+1 heart for one run." },
     { id: "shield", name: "Firewall shield", coin: "eth", price: 8, desc: "Blocks the first hit in a run." },
     { id: "mega",   name: "Mega magnet",  coin: "eth", price: 12, desc: "Huge coin pull for the first 15 seconds." },
+    { id: "jet",    name: "Rescue jetpack", coin: "sol", price: 15, desc: "Saves you once if you fall off the bottom." },
     { id: "revive", name: "Revive chip",  coin: "sol", price: 20, desc: "Keep running after you lose your last heart." }
   ];
   var GEAR_MAX = 9;
@@ -51,20 +54,45 @@
     { id: "ninja",     name: "Whitehat Ninja",     body: "ninja",  hat: "band",    main: "#151a24", dark: "#0b0f17", trim: "#F5F5F5", coin: "btc", price: 4 },
     { id: "gold",      name: "Final Block Gold",   body: "armor",  hat: "miner",   main: "#E0A82E", dark: "#a8791a", trim: "#FDE68A", need: 50, how: "Clear level 50" }
   ];
+  var HATS = [
+    { id: "auto", name: "Outfit's own", how: "Free" }, { id: "fedora", name: "Detective fedora", how: "Free" },
+    { id: "cap", name: "Cap", coin: "trx", price: 25 }, { id: "beanie", name: "Beanie", coin: "trx", price: 35 },
+    { id: "headphones", name: "Headphones", coin: "sol", price: 45 }, { id: "tophat", name: "Top hat", coin: "eth", price: 20 },
+    { id: "crown", name: "Chain crown", need: 100, how: "Clear block 100" } ];
+  var ACCS = [
+    { id: "none", name: "Nothing", how: "Free" }, { id: "magnifier", name: "Detective glass", coin: "trx", price: 20 },
+    { id: "sunglasses", name: "Sunglasses", coin: "sol", price: 40 }, { id: "scarf", name: "Scarf", coin: "trx", price: 30 },
+    { id: "bowtie", name: "Bow tie", coin: "eth", price: 12 } ];
+  var PETS = [
+    { id: "none", name: "No pet", how: "Free" }, { id: "cat", name: "Byte the cat", coin: "trx", price: 70 },
+    { id: "dog", name: "Hash the dog", coin: "sol", price: 70 }, { id: "owl", name: "Oracle the owl", coin: "eth", price: 25 },
+    { id: "drone", name: "Node drone", coin: "btc", price: 3 }, { id: "phoenix", name: "Phoenix", need: 80, how: "Clear block 80" } ];
+  var WARD = { hat: HATS, acc: ACCS, pet: PETS };
+  function owns(kind, id){ var it = WARD[kind].filter(function(x){ return x.id === id; })[0]; return !it.price && !it.need || save.owned.indexOf(kind + ":" + id) >= 0; }
   function costume(){ var id = (typeof save !== "undefined" && save && save.costume) || "detective"; return COSTUMES.filter(function(c){ return c.id === id; })[0] || COSTUMES[0]; }
   var BAD = ["SPAM", "SCAM", "PONZI", "EXPLOIT"];
   // moving threats. Every one that touches you costs a heart AND does its own damage.
   var THREAT = {
+    hacker:  { name: "HACKER",  from: 1, color: "#FF5A6A", hit: "HACKED",    reward: { trx: 1, sol: 1 } },
     spam:    { name: "SPAM",    from: 2, color: "#F5B93A", hit: "SPAMMED",   reward: { trx: 1 } },
     scam:    { name: "SCAM",    from: 4, color: "#3EE8B5", hit: "FAKE AIRDROP", reward: { sol: 1 } },
     poison:  { name: "POISON",  from: 5, color: "#4FD1FF", hit: "POISONED",  reward: { sol: 3 } },
     ponzi:   { name: "PONZI",   from: 6, color: "#C084FC", hit: "COLLAPSED", reward: { eth: 1, trx: 1 } },
     airdrop: { name: "AIRDROP", from: 3, color: "#FDE68A", hit: "FAKE AIRDROP", reward: { sol: 1 } },
+    sandwich:{ name: "SANDWICH BOT", from: 12, color: "#FB923C", hit: "SANDWICHED", reward: { eth: 1 } },
     drainer: { name: "DRAINER", from: 8, color: "#FF4F7B", hit: "DRAINED",   reward: { eth: 1, sol: 1 } }
   };
   var DROP_REAL = ["\u2713 SOL AIRDROP", "\u2713 ETH AIRDROP", "\u2713 TRX AIRDROP", "\u2713 VERIFIED DROP"];
   var DROP_FAKE = ["FREE 1000 ETH!!", "CLAIM NOW \u23F0", "S0L AIRDR0P", "ETHH GIVEAWAY", "100x BONUS!!!", "CONNECT WALLET"];
-  var THREAT_ORDER = ["spam", "airdrop", "scam", "poison", "ponzi", "drainer"];
+  // hackers are clever: they talk, and they jump when you jump
+  var HACK_LINES = ["gm ser \uD83D\uDE0F", "sign here pls \u2192", "nice seed phrase", "I read your docs", "0-day loading\u2026", "trust me bro", "your keys, my coins", "approve() me \uD83D\uDE09", "wen rug?", "DYOR... I did"];
+  var HACKERS = {
+    kiddie:  { tag: "SCRIPT KIDDIE", from: 1,  hp: 2, body: "#20242e", lines: ["gm ser \uD83D\uDE0F", "trust me bro", "I copy-pasted this", "wen rug?"] },
+    phisher: { tag: "PHISHER",       from: 4,  hp: 2, body: "#0B0D12", lines: ["verify your wallet \uD83C\uDFA3", "click this link", "your account is locked", "free mint here"] },
+    support: { tag: "FAKE SUPPORT",  from: 15, hp: 3, body: "#1e2a4a", lines: ["hi, I'm from support", "share your screen pls", "just need your seed", "ticket #4421 \u2705"] },
+    rugger:  { tag: "RUG PULLER",    from: 25, hp: 3, body: "#3a2016", lines: ["LP locked (not)", "devs doxxed (not)", "100x soon \uD83D\uDE80", "it's a long game"] }
+  };
+  var THREAT_ORDER = ["hacker", "spam", "airdrop", "scam", "poison", "ponzi", "drainer", "sandwich"];
 
   /* ================= SAVE (swap for a server store later) ================= */
   // To add player accounts later, implement a RemoteStore with the same
@@ -78,11 +106,13 @@
 
   function freshSave(){
     return { v: 1, coins: { btc: 0, eth: 0, sol: 0, trx: 0 }, maxLevel: 1, worlds: 1, stars: {},
-             upg: { armor: 0, boots: 0, magnet: 0, lucky: 0 }, gear: { heart: 0, shield: 0, mega: 0, revive: 0 },
-             sound: true, costume: "detective", owned: ["detective"] };
+             upg: { armor: 0, boots: 0, magnet: 0, lucky: 0, turbo: 0, triple: 0 }, gear: { heart: 0, shield: 0, mega: 0, revive: 0, jet: 0 },
+             sound: true, costume: "detective", owned: ["detective"], hat: "auto", acc: "none", pet: "none", name: "", board: [], best: {} };
   }
   var save = Object.assign(freshSave(), Store.load() || {});
+  if (save.upg && save.upg.armor > 2){ var refund = [0, 0, 0, 130, 210]; for (var al = 3; al <= save.upg.armor; al++) save.coins.trx += refund[al] || 0; save.upg.armor = 2; }
   if (!save.owned) save.owned = ["detective"]; if (!save.costume) save.costume = "detective";
+  ["hat", "acc", "pet"].forEach(function(k){ if (!save[k]) save[k] = k === "hat" ? "auto" : "none"; }); if (!save.board) save.board = []; if (!save.best) save.best = {};
   ["coins", "upg", "gear"].forEach(function(k){ save[k] = Object.assign(freshSave()[k], save[k] || {}); });
   function persist(){ Store.save(save); renderWallet(); }
 
@@ -93,7 +123,7 @@
   function renderWallet(){ $("wallet").innerHTML = COIN_KEYS.map(function(k){ return chip(k, Math.floor(save.coins[k])); }).join(""); }
   var toastT = 0;
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function(){ t.style.display = "none"; }, 1800); }
-  var screens = ["scrTitle", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose"];
+  var screens = ["scrTitle", "scrBoard", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose"];
   function show(id){ screens.forEach(function(s){ $(s).classList.toggle("on", s === id); }); document.body.classList.toggle("playing", !id); }
 
   /* ================= SOUND ================= */
@@ -117,7 +147,7 @@
     lose: function(){ [400, 300, 200].forEach(function(f, i){ setTimeout(function(){ beep(f, .2, "sawtooth", .05); }, i * 140); }); }
   };
 
-  /* ================= LEVEL GENERATION ================= */
+  /* ================= LEVEL GENERATION (the tower) ================= */
   function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function worldOf(level){ return Math.floor((level - 1) / 10); }
   var HEX = "0123456789abcdef";
@@ -125,386 +155,492 @@
   function makeAddr(R){ return { a: hx(R, 4), m: hx(R, 4), z: hx(R, 4) }; }
   function fakeAddr(a, R){ var m; do { m = hx(R, 4); } while (m === a.m); return { a: a.a, m: m, z: a.z }; } // same start and end, different middle
   function addrStr(o){ return "0x" + o.a + "\u00B7" + o.m + "\u2026" + o.z; }
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+
+  var FG = 80;          // height of one floor
+  var VW = 360;         // width of the tower shaft
+  function floorsFor(level){ var f = 18 + Math.round(level * 0.8); return level % 10 === 0 ? Math.round(f * 1.25) : f; }
 
   function buildLevel(level){
-    var R = rng(level * 9973 + 17), w = worldOf(level), boss = level % 10 === 0;
-    var speed = 280 + level * 4;
-    var length = Math.round(speed * (22 + level * 0.28) * (boss ? 1.25 : 1));
-    var obs = [], coins = [];
-    var types = ["block"];
-    if (level >= 3) types.push("pit");
-    if (w >= 1 || level >= 7) types.push("drone");
-    if (w >= 2 || level >= 9) types.push("laser");
+    var R = rng(level * 9973 + 17), w = worldOf(level), boss = level % 10 === 0, F = floorsFor(level);
+    var plats = [], coins = [], obs = [], beams = [], mixers = [], threats = [];
     var btcW = 0.03 + w * 0.002;
     function coinType(){ var r = R(); if (r < btcW) return "btc"; if (r < btcW + 0.15) return "eth"; if (r < btcW + 0.45) return "sol"; return "trx"; }
-    function coinLine(x0, n, y){ for (var i = 0; i < n; i++) coins.push({ x: x0 + i * 34, y: y, k: coinType() }); }
-    function coinArc(xc, span, peak){ for (var i = 0; i < 5; i++){ var t = i / 4; coins.push({ x: xc - span / 2 + span * t, y: GY - 34 - peak * Math.sin(Math.PI * t), k: coinType() }); } }
 
-    var x = speed * 2.2;
-    var minGapT = Math.max(0.78, 1.05 - level * 0.0035), maxGapT = Math.max(1.05, 1.75 - level * 0.007);
-    while (x < length - speed * 1.6){
-      var t = types[Math.floor(R() * types.length)];
-      var o;
-      if (t === "block"){
-        var tall = w >= 3 && R() < 0.25;
-        o = { t: "block", x: x, w: 46 + Math.floor(R() * 14), h: tall ? 72 + Math.floor(R() * 12) : 34 + Math.floor(R() * 30), lab: BAD[Math.floor(R() * BAD.length)] };
-        coinArc(x + o.w / 2, speed * 0.55, o.h + 40);
-      } else if (t === "pit" && w === 2 && R() < 0.6){
-        // BRIDGE: a long gap between two chains with a moving relayer platform in it
-        var gw = Math.round(speed * 1.15);
-        o = { t: "pit", x: x, w: gw, lab: "BRIDGE", plat: { off: Math.round(speed * 0.33), w: Math.round(speed * 0.42), amp: 14 + level * 0.3, ph: R() * 6.28 } };
-        coinLine(x + o.plat.off + 10, 3, GY - 70);
-      } else if (t === "pit" && (w === 2 || w === 7) && R() < 0.5){
-        // TX FAILED planks (bridge) / RUG PULL carpet (rug pull ridge): looks solid, then drops away
-        o = { t: "drop", x: x, w: Math.round(Math.min(speed * 0.45, 200)), kind: w === 2 ? "tx" : "rug", gone: false, tm: 0 };
-        coinArc(x + o.w / 2, o.w + 60, 90);
-      } else if (t === "pit"){
-        var pw = Math.min(70 + level * 1.3, speed * 0.42, 190);
-        o = { t: "pit", x: x, w: Math.round(pw * (0.8 + R() * 0.2)), lab: w === 4 ? "LP POOL" : BAD[Math.floor(R() * BAD.length)], pool: w === 4 };
-        coinArc(x + o.w / 2, o.w + 60, 90);
-      } else if (t === "drone"){
-        var low = R() < 0.4;
-        o = { t: "drone", x: x, w: 34, cy: low ? GY - 22 : GY - 60, ph: R() * 6.28, low: low };
-        if (low) coinArc(x + 17, speed * 0.5, 110); else coinLine(x - 40, 4, GY - 14);
-      } else {
-        o = { t: "laser", x: x, w: 22, ph: R() * 6.28 };
-        coinLine(x - 50, 5, GY - 14);
-      }
-      if (w === 8 && (o.t === "block" || o.t === "laser")){ o.glitch = true; o.ph = R() * 6.28; } // EXPLOIT ZONE: things flicker in and out
-      if (w === 4 && o.t === "block" && R() < 0.45){ // DEFI CANYON: a yield-boost pad before some blocks
-        obs.push({ t: "boost", x: x - Math.round(speed * 0.28), w: 34 });
-        coinArc(x + o.w / 2, speed * 0.7, 190);
-      }
-      obs.push(o);
-      var gap = speed * (minGapT + R() * (maxGapT - minGapT));
-      if (R() < 0.35) coinLine(x + o.w + gap * 0.35, 3, GY - 30 - Math.floor(R() * 3) * 26);
-      x += o.w + gap;
+    // 1) the threat plan: which floor each threat lives on
+    var R2 = rng(level * 7919 + 3), used = {};
+    var tTypes = THREAT_ORDER.filter(function(k){ return level >= THREAT[k].from; });
+    var N = Math.min(30, Math.round(2.6 + level * 0.27)) + (boss ? 3 : 0);
+    for (var ti = 0; ti < N; ti++){
+      var newest = tTypes.reduce(function(a2, k){ return THREAT[k].from > THREAT[a2].from ? k : a2; }, tTypes[0]);
+      if (level - THREAT[newest].from > 8) newest = tTypes[Math.floor(R2() * tTypes.length)]; // a new threat gets a few levels in the spotlight
+      var rr = R2(), tk = rr < 0.4 ? "hacker" : rr < 0.6 ? newest : tTypes[Math.floor(R2() * tTypes.length)];
+      var fl = 3 + Math.floor((F - 6) * (ti + 0.2 + R2() * 0.6) / N);
+      var guard = 0;
+      while ((used[fl] || fl % 10 === 0 || fl % 10 === 9 && tk === "poison") && guard++ < 20) fl++;
+      if (fl >= F - 1) continue;
+      used[fl] = tk;
+      threats.push({ k: tk, floor: fl, n: tk === "spam" ? Math.min(4, 2 + Math.floor(level / 25)) : 1 });
     }
-    obs.sort(function(a, b){ return a.x - b.x; });
-    var mixers = [];
+    threats.sort(function(a, b){ return a.floor - b.floor; });
+    var gateFloors = {}; threats.forEach(function(t){ if (t.k === "poison") gateFloors[t.floor] = true; });
+
+    // 2) the platforms
+    var minW = Math.max(60, 150 - level * 0.85 - (w === 1 ? 18 : 0)), maxW = Math.max(minW + 24, 172 - level * 0.65 - (w === 1 ? 18 : 0));
+    var prevC = VW / 2;
+    plats.push({ x0: 0, x1: VW, y: 0, floor: 0, full: true });
+    for (var f = 1; f <= F; f++){
+      var y = -f * FG;
+      if (f === F){ plats.push({ x0: 0, x1: VW, y: y, floor: f, full: true, top: true }); break; }
+      if (f % 10 === 0){ plats.push({ x0: 0, x1: VW, y: y, floor: f, full: true }); prevC = VW / 2; continue; }
+      if (gateFloors[f]){ plats.push({ x0: 12, x1: 152, y: y, floor: f, gate: "L" }); plats.push({ x0: VW - 152, x1: VW - 12, y: y, floor: f, gate: "R" }); prevC = VW / 2; continue; }
+      var pw = minW + R() * (maxW - minW);
+      var c = clamp(prevC + (R() * 2 - 1) * Math.min(190, 110 + level), pw / 2 + 8, VW - pw / 2 - 8);
+      var p = { x0: c - pw / 2, x1: c + pw / 2, y: y, floor: f };
+      var q = R();
+      if (w === 2){ if (q < 0.35) p.move = { amp: 36 + R() * 46, ph: R() * 6.28, sp: 0.8 + R() * 0.6 }; else if (q < 0.6) p.kind = "tx"; }
+      // sliding platforms everywhere from block 3: a few at first, more as levels go up
+      if (!p.move && !p.kind && level >= 3 && w !== 2 && R() < Math.min(0.28, 0.1 + level * 0.0025)) p.move = { amp: 26 + R() * 40, ph: R() * 6.28, sp: 0.7 + R() * 0.5 + level * 0.004 };
+      if (w === 4 && q < 0.2) p.apy = true;
+      if (w === 6 && q < 0.65) p.ice = true;
+      if (w === 7 && q < 0.35) p.kind = "rug";
+      if (w === 8 && q < 0.4) p.glitch = R() * 6.28;
+      if (w === 9){ if (q < 0.12) p.move = { amp: 30 + R() * 40, ph: R() * 6.28, sp: 1 }; else if (q < 0.22) p.kind = "tx"; else if (q < 0.3) p.ice = true; else if (q < 0.38) p.glitch = R() * 6.28; else if (q < 0.43) p.apy = true; else if (q < 0.48) p.kind = "rug"; }
+      if (!p.kind && !p.apy && level >= 2 && R() < 0.06) p.bonus = true; // a gently glowing surprise tile
+      plats.push(p); prevC = c;
+      if (R() < 0.6){ var n = 2 + (R() < 0.4 ? 1 : 0); for (var i = 0; i < n; i++) coins.push({ x: p.x0 + (i + 1) * (pw / (n + 1)), y: y - 24, k: coinType() }); }
+      if (R() < 0.14){ var cx0 = 40 + R() * (VW - 80); for (var j = 0; j < 3; j++) coins.push({ x: cx0, y: y - FG / 2 - 8 - j * 16, k: coinType() }); }
+      if (level >= 3 && pw > 104 && !p.move && !p.kind && !p.apy && !used[f] && R() < 0.2 + w * 0.012)
+        obs.push({ t: "block", x: c - 22 + (R() - 0.5) * (pw - 60), y: y, w: 44, h: 24 + Math.floor(R() * 12), lab: BAD[Math.floor(R() * BAD.length)] });
+      if (level >= 9 && f % 10 < 8 && R() < 0.05 + w * 0.006)
+        beams.push({ y: y - FG / 2 + 4, side: R() < 0.5 ? 0 : 1, len: VW * (0.5 + R() * 0.3), ph: R() * 6.28, per: 2.6 - Math.min(0.8, level * 0.008) });
+    }
     if (w === 3 || (boss && w > 3)){
       var nm = w === 3 ? 3 : 1;
       for (var mi = 0; mi < nm; mi++){
-        var mx = Math.round(length * (mi + 1) / (nm + 1)), R3 = rng(level * 31 + mi);
-        obs = obs.filter(function(o){ return o.x + o.w < mx - speed * 0.9 || o.x > mx + speed * 0.9; });
-        coins = coins.filter(function(c){ return c.x < mx - speed * 0.9 || c.x > mx + speed * 0.9; });
-        var n = 8 + Math.floor(R3() * 3);
-        mixers.push({ x: mx, n: n, traced: Math.floor(R3() * n), spin: 1.6 + level * 0.01, taken: [] });
+        var mf = Math.round(F * (mi + 1) / (nm + 1)); if (mf % 10 === 0) mf++;
+        var R3 = rng(level * 31 + mi), mn = 8 + Math.floor(R3() * 3);
+        mixers.push({ x: VW / 2, y: -mf * FG - FG / 2, n: mn, traced: Math.floor(R3() * mn), spin: 1.5 + level * 0.01, taken: [] });
       }
     }
-    var threats = [], R2 = rng(level * 7919 + 3);
-    var tTypes = THREAT_ORDER.filter(function(k){ return level >= THREAT[k].from; });
-    if (level >= 2){
-      // how many threat waves: grows steadily with level (2 at level 2, ~24 at level 100)
-      var N = Math.min(26, Math.round(1.6 + level * 0.23)) + (boss ? 3 : 0);
-      var span = length - speed * 7;
-      for (var ti = 0; ti < N; ti++){
-        // the newest threat type for this level shows up more often, so each level has a "theme"
-        var newest = tTypes[tTypes.length - 1], tk = R2() < 0.35 ? newest : tTypes[Math.floor(R2() * tTypes.length)];
-        var tx = speed * 4 + span * (ti + 0.2 + R2() * 0.6) / N;
-        if (tk === "poison"){ // keep the two gates clear of obstacles
-          for (var g = 0; g < 80; g++){ var clash = obs.some(function(o){ return o.x < tx + speed * 0.8 && o.x + o.w > tx - speed * 0.8; }); if (!clash) break; tx += 37; }
-        }
-        if (mixers.some(function(m){ return Math.abs(m.x - tx) < speed * 1.4; })) continue;
-        threats.push({ k: tk, x: tx, n: tk === "spam" ? Math.min(5, 2 + Math.floor(level / 20)) : 1 });
-      }
-      threats.sort(function(a, b){ return a.x - b.x; });
-    }
-    var addr = makeAddr(R2), fake = fakeAddr(addr, R2);
-    return { level: level, world: w, boss: boss, speed: speed, length: length, obs: obs, coins: coins, totalCoins: coins.length, threats: threats, addr: addr, mixers: mixers };
+    var addr = makeAddr(R2);
+    return { level: level, world: w, boss: boss, floors: F, length: F * FG, plats: plats, coins: coins, totalCoins: coins.length, obs: obs, beams: beams, mixers: mixers, threats: threats, addr: addr };
   }
 
   /* ================= CANVAS ================= */
   var cv = $("cv"), ctx = cv.getContext("2d");
-  var H = 360, GY = 300, W = 640, scale = 1, PX = 120, offY = 0, MINW = 560;
+  var H = 360, GY = 300, W = 640, scale = 1, PX = 120, offY = 0, offX = 0, VH = 640, SW = 640, SH = 640;
   function resize(){
     var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
-    scale = Math.min(cv.height / H, cv.width / MINW); W = cv.width / scale; PX = Math.min(150, Math.max(90, W * 0.2));
-    offY = Math.max(0, (cv.height - H * scale) * 0.42);
+    scale = Math.min(cv.height / 600, cv.width / VW);
+    SW = cv.width / scale; SH = cv.height / scale; VH = SH; W = SW;
+    offX = (cv.width - VW * scale) / 2;
     if (state === "menu") drawIdle(0);
   }
   window.addEventListener("resize", resize);
 
   /* ================= GAME STATE ================= */
   var state = "menu", lv = null, run = null, lastT = 0, idleT = 0;
-  var GRAV = 2600, JUMP_V = 860;
+  var GRAV = 1900, keyL = false, keyR = false;
 
   function newRun(level, gearUse){
     lv = buildLevel(level);
     var hearts = 3 + save.upg.armor + (gearUse.heart ? 1 : 0);
-    run = { d: 0, y: GY, vy: 0, ground: true, jumps: 0, slide: 0, hearts: hearts, maxHearts: hearts, hits: 0, inv: 0,
-            shield: !!gearUse.shield, mega: gearUse.mega ? 15 : 0, got: { btc: 0, eth: 0, sol: 0, trx: 0 }, taken: 0,
-            t: 0, fx: [], over: false, revived: false,
-            foes: [], shots: [], cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [] };
+    run = { x: VW / 2, y: 0, vx: 0, vy: 0, ground: true, jumps: 0, face: 1, onPlat: lv.plats[0],
+            hearts: hearts, maxHearts: hearts, hits: 0, inv: 0, shield: !!gearUse.shield, mega: gearUse.mega ? 15 : 0, jet: !!gearUse.jet,
+            got: { btc: 0, eth: 0, sol: 0, trx: 0 }, taken: 0, t: 0, fx: [], over: false, revived: false,
+            foes: [], shots: [], cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [],
+            total: 0, kills: 0, score: 0, combo: 0, shake: 0, btcLives: 0, ts: 1,
+            camY: -VH + 70, scroll: 0, elapsed: 0, bestFloor: 0, hurry: 0, lastHurry: 0 };
     lv.coins.forEach(function(c){ c.taken = false; c.px = c.x; c.py = c.y; });
-    lv.obs.forEach(function(o){ o.gone = false; o.tm = 0; o.used = false; o.hitDone = false; });
+    lv.plats.forEach(function(p){ p.gone = false; p.tm = 0; p.dx = 0; p.pdx = 0; p.bonusTaken = false; p.alertT = 0; });
     lv.mixers.forEach(function(m){ m.taken = []; });
   }
 
-  function playerBox(){
-    var sl = run.slide > 0;
-    var h = sl ? 26 : 54, w = sl ? 38 : 28;
-    return { x0: run.d - w / 2 + 3, x1: run.d + w / 2 - 3, y0: run.y - h + 3, y1: run.y - 1 };
-  }
-  function overGround(x){
-    for (var i = 0; i < lv.obs.length; i++){ var o = lv.obs[i]; if ((o.t === "pit" || (o.t === "drop" && o.gone)) && x > o.x + 6 && x < o.x + o.w - 6) return false; if (o.x > x + 400) break; }
-    return true;
-  }
-  function platTop(o, t){ return GY - 26 - o.plat.amp * (0.5 + 0.5 * Math.sin(t * 1.6 + o.plat.ph)); }
+  function solid(p){ return !p.gone && (p.glitch == null || Math.sin(run.t * 2.6 + p.glitch) > -0.35); }
   function glitchOn(o){ return !o.glitch || Math.sin(run.t * 3.2 + o.ph) > -0.3; }
+  function playerBox(){ return { x0: run.x - 10, x1: run.x + 10, y0: run.y - 52, y1: run.y - 1 }; }
+  function jumpPower(){ return 600 * (1 + 0.05 * (save.upg.turbo || 0)); }
   function jump(){
     if (state !== "run") return;
     var maxJ = save.upg.boots ? 2 : 1;
-    if (run.ground || run.jumps < maxJ){
-      if (!run.ground && run.jumps === 0) run.jumps = 1;
-      run.vy = -JUMP_V * (run.jumps >= 1 && !run.ground ? 0.9 : 1); run.ground = false; run.jumps++; run.slide = 0; sfx.jump();
-    }
+    if (run.ground){ run.vy = -(jumpPower() + Math.abs(run.vx) * 0.9); run.ground = false; run.jumps = 1; run.jumpFloor = run.bestFloor; sfx.jump(); }
+    else if (run.jumps < maxJ){ run.vy = -jumpPower() * 0.92; run.jumps++; sfx.jump(); }
   }
-  function slide(){
-    if (state !== "run") return;
-    if (!run.ground){ run.vy = Math.max(run.vy, 900); }
-    run.slide = 0.6;
+  function slide(){ // on a platform: drop down through it; in the air: drop faster
+    if (state !== "run" || run.fallAnim || run.winAnim) return;
+    if (run.ground && run.onPlat && run.onPlat.floor > 0){ run.dropPlat = run.onPlat; run.dropT = 0.3; run.ground = false; run.vy = 140; run.y += 2; return; }
+    if (!run.ground) run.vy = Math.max(run.vy, 720);
+  }
+  function move(d){ keyL = d < 0; keyR = d > 0; }
+
+  function nearestFoe(maxD){
+    var best = null, bd = maxD * maxD;
+    run.foes.forEach(function(f){ if (!f.alive || f.gate || f.botDead) return; var dx = f.x - run.x, dy = f.y - (run.y - 30), d = dx * dx + dy * dy; if (d < bd){ bd = d; best = f; } });
+    return best;
   }
   function shoot(){
     if (state !== "run" || run.cool > 0) return;
-    run.cool = 0.28; run.flash = 0.08;
-    var low = run.slide > 0 && run.ground;
-    run.shots.push({ rx: 18, y: run.y - (low ? 14 : 32), life: 0.9 });
+    run.cool = 0.26; run.flash = 0.08;
+    var tgt = nearestFoe(340), ox = run.x + run.face * 14, oy = run.y - 32, a;
+    if (tgt){ a = Math.atan2(tgt.y - oy, tgt.x - ox); run.face = tgt.x >= run.x ? 1 : -1; } else a = run.face > 0 ? 0 : Math.PI;
+    var spread = save.upg.triple ? [-0.22, 0, 0.22] : [0];
+    spread.forEach(function(s2){ run.shots.push({ x: ox, y: oy, vx: Math.cos(a + s2) * 560, vy: Math.sin(a + s2) * 560, life: 1.0, tgt: s2 === 0 ? tgt : null }); });
     beep(1500, .05, "square", .03);
   }
   function takeCoins(k, n){ // from this run first, then from the wallet
     var fromRun = Math.min(run.got[k], n); run.got[k] -= fromRun;
     var rest = n - fromRun; if (rest > 0){ save.coins[k] = Math.max(0, save.coins[k] - rest); persist(); }
   }
+  function loseHeart(){ run.hearts--; run.hits++; run.inv = 1.0; sfx.hit(); run.combo = 0; run.shake = 0.3; if (run.hearts <= 0) lose(); }
+  function shieldBlocks(msg){
+    if (!run.shield) return false;
+    run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.x, y: run.y - 70, s: msg || "SHIELD", c: "#9AA3FF", life: 1.2 }); beep(300, .15, "triangle", .05); return true;
+  }
+  function hurt(){
+    if (run.inv > 0) return;
+    if (shieldBlocks()) return;
+    run.fx.push({ t: "txt", x: run.x, y: run.y - 70, s: "-1 \u2665", life: 1 }); (run.hitLog = run.hitLog || []).push("obst");
+    loseHeart();
+  }
   function foeHit(f){
     var T = THREAT[f.k], y = run.y - 80;
     if (run.inv > 0) return;
-    if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: y, s: "SHIELD BLOCKED " + T.name, c: "#9AA3FF", life: 1.2 }); beep(300, .15, "triangle", .05); return; }
+    if (shieldBlocks("SHIELD BLOCKED " + T.name)) return;
     (run.hitLog = run.hitLog || []).push(f.k);
     var msg = T.hit + "  -1 \u2665";
-    if (f.k === "spam"){ run.spam = 3; takeCoins("trx", 1); msg += " -1 TRX"; run.popups = []; for (var i = 0; i < 5; i++) run.popups.push({ x: Math.random(), y: Math.random(), s: ["FREE AIRDROP!!", "CLAIM 1000 ETH", "YOU WON!!!", "CONNECT WALLET", "100x GEM \uD83D\uDE80"][i] }); }
+    if (f.k === "hacker"){ COIN_KEYS.forEach(function(k){ var n = Math.ceil(run.got[k] * 0.2); if (n){ run.got[k] -= n; msg += " -" + n + " " + COIN[k].name; } }); }
+    else if (f.k === "spam"){ run.spam = 3; takeCoins("trx", 1); msg += " -1 TRX"; run.popups = []; for (var i = 0; i < 4; i++) run.popups.push({ x: Math.random(), y: Math.random(), s: ["FREE AIRDROP!!", "CLAIM 1000 ETH", "YOU WON!!!", "CONNECT WALLET"][i] }); }
     else if (f.k === "scam"){ takeCoins("sol", 2); msg += " -2 SOL"; }
     else if (f.k === "ponzi"){ COIN_KEYS.forEach(function(k){ var n = Math.ceil(run.got[k] * 0.3); if (n){ run.got[k] -= n; msg += " -" + n + " " + COIN[k].name; } }); }
     else if (f.k === "drainer"){ takeCoins("eth", 1); takeCoins("sol", 1); takeCoins("trx", 1); msg += " -1 ETH -1 SOL -1 TRX"; }
-    run.fx.push({ t: "txt", x: run.d + 40, y: y, s: msg, c: T.color, life: 1.6 });
-    run.hearts--; run.hits++; run.inv = 1.4; sfx.hit();
-    if (run.hearts <= 0) lose();
+    run.fx.push({ t: "txt", x: clamp(run.x, 90, VW - 90), y: y, s: msg, c: T.color, life: 1.6 });
+    loseHeart();
   }
-  function gatePass(f){ // address poisoning gates: pick the one that matches YOUR wallet
-    var up = run.y < GY - 80, correct = up === f.upOK;
-    var shown = up ? f.top : f.bot;
-    if (correct){
-      run.got.sol += 3; sfx.coin("sol");
-      run.fx.push({ t: "txt", x: run.d + 30, y: run.y - 90, s: "\u2713 RIGHT ADDRESS  +3 SOL", c: "#4FD1FF", life: 1.4 });
-    } else {
-      if (run.inv > 0) return;
-      if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: run.y - 90, s: "SHIELD BLOCKED POISON", c: "#9AA3FF", life: 1.2 }); return; }
-      run.poison = 6; run.poisonTo = addrStr(shown);
-      run.fx.push({ t: "txt", x: run.d + 40, y: run.y - 90, s: "POISONED  -1 \u2665  wrong address!", c: "#4FD1FF", life: 1.6 });
-      (run.hitLog = run.hitLog || []).push("poison");
-      run.hearts--; run.hits++; run.inv = 1.4; sfx.hit();
-      if (run.hearts <= 0) lose();
-    }
-  }
+  function burst(x, y, c, n){ for (var i = 0; i < n; i++){ var a = Math.random() * 6.28, v = 80 + Math.random() * 200; run.fx.push({ t: "p", x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, c: c, life: 0.5 + Math.random() * 0.3 }); } }
   function catchDrop(f){
     if (f.real){
-      run.got.sol += 3; run.got.eth += 1; sfx.coin("sol");
-      run.fx.push({ t: "txt", x: run.d + 20, y: run.y - 90, s: "REAL AIRDROP \u2713  +3 SOL +1 ETH", c: "#34D399", life: 1.4 });
+      run.got.sol += 3; run.got.eth += 1; sfx.coin("sol"); run.score += 100;
+      run.fx.push({ t: "txt", x: clamp(run.x, 100, VW - 100), y: run.y - 90, s: "REAL AIRDROP \u2713 +3 SOL +1 ETH", c: "#34D399", life: 1.4 });
     } else {
       if (run.inv > 0) return;
-      if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: run.y - 90, s: "SHIELD BLOCKED FAKE AIRDROP", c: "#9AA3FF", life: 1.2 }); return; }
+      if (shieldBlocks("SHIELD BLOCKED FAKE AIRDROP")) return;
       takeCoins("sol", 2); takeCoins("trx", 2);
-      run.fx.push({ t: "txt", x: run.d + 30, y: run.y - 90, s: "FAKE AIRDROP! you signed a drainer  -1 \u2665 -2 SOL -2 TRX", c: "#FF5A6A", life: 1.8 });
+      run.fx.push({ t: "txt", x: clamp(run.x, 120, VW - 120), y: run.y - 90, s: "FAKE AIRDROP! -1 \u2665 -2 SOL -2 TRX", c: "#FF5A6A", life: 1.8 });
       (run.hitLog = run.hitLog || []).push("airdrop");
-      run.hearts--; run.hits++; run.inv = 1.4; sfx.hit();
-      if (run.hearts <= 0) lose();
+      loseHeart();
     }
   }
   function foeKilled(f){
     if (f.k === "airdrop" && f.real){
-      run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 22, s: "OOPS, THAT ONE WAS REAL", c: "#FDE68A", life: 1.1 });
-      run.fx.push({ t: "boom", x: run.d + f.rx, y: f.y, c: "#FDE68A", life: 0.35 }); return;
+      run.fx.push({ t: "txt", x: f.x, y: f.y - 22, s: "OOPS, THAT ONE WAS REAL", c: "#FDE68A", life: 1.1 });
+      run.fx.push({ t: "boom", x: f.x, y: f.y, c: "#FDE68A", life: 0.35 }); return;
+    }
+    run.kills++;
+    run.combo = (run.t - (run.lastKill || -9) < 2.5) ? Math.min(5, run.combo + 1) : 1; run.lastKill = run.t;
+    var pts = (f.k === "hacker" ? 150 : 100) * run.combo; run.score += pts;
+    if (run.combo > 1) run.fx.push({ t: "txt", x: f.x, y: f.y - 40, s: "x" + run.combo + " COMBO +" + pts, c: "#F5B93A", life: 1 });
+    var big = f.k === "ponzi" || f.k === "drainer" || f.k === "sandwich" || (f.k === "hacker" && f.maxHp >= 3);
+    burst(f.x, f.y, THREAT[f.k].color, big ? 34 : 14);
+    if (f.k === "hacker" || big){
+      var lbl = f.k === "ponzi" ? "PONZI COLLAPSED!" : f.k === "drainer" ? "DRAINER REVOKED!" : f.k === "sandwich" ? "BOT TOASTED! \uD83E\uDD6A" : HACKERS[f.kind].tag + " BUSTED!";
+      run.fx.push({ t: "big", x: clamp(f.x, 100, VW - 100), y: f.y - 46, s: lbl, c: THREAT[f.k].color, life: 1.3, big: big });
+      run.fx.push({ t: "ring", x: f.x, y: f.y, c: THREAT[f.k].color, life: 0.5 });
+      if (big){ run.fx.push({ t: "ring", x: f.x, y: f.y, c: "#ffffff", life: 0.7 }); run.hitstop = 0.12; run.shake = Math.max(run.shake, 0.22); run.flashW = 0.12; beep(140, .25, "sawtooth", .06); }
     }
     var T = THREAT[f.k], parts = [];
     Object.keys(T.reward).forEach(function(k){ run.got[k] += T.reward[k]; parts.push("+" + T.reward[k] + " " + COIN[k].name); });
-    run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 22, s: "BLOCKED " + (f.k === "airdrop" ? "FAKE AIRDROP" : T.name), c: T.color, life: 0.9 });
-    run.fx.push({ t: "txt", x: run.d + f.rx, y: f.y - 6, s: parts.join(" "), c: "#E7ECF5", life: 0.9 });
-    run.fx.push({ t: "boom", x: run.d + f.rx, y: f.y, c: T.color, life: 0.35 });
+    run.fx.push({ t: "txt", x: f.x, y: f.y - 22, s: "BLOCKED " + (f.k === "airdrop" ? "FAKE AIRDROP" : f.k === "hacker" ? HACKERS[f.kind].tag : T.name), c: T.color, life: 0.9 });
+    run.fx.push({ t: "txt", x: f.x, y: f.y - 8, s: parts.join(" "), c: "#E7ECF5", life: 0.9 });
+    run.fx.push({ t: "boom", x: f.x, y: f.y, c: T.color, life: 0.35 });
     beep(220, .12, "sawtooth", .05);
   }
-
-  function hurt(){
+  function gateLand(f, side){ // address poisoning: land on the platform whose address matches YOUR wallet
+    if (f.passed) return; f.passed = true; f.alive = false;
+    var correct = (side === "L") === f.leftOK, shown = side === "L" ? f.left : f.right;
+    if (correct){ run.got.sol += 3; sfx.coin("sol"); run.score += 200; run.fx.push({ t: "txt", x: clamp(run.x, 110, VW - 110), y: run.y - 90, s: "\u2713 RIGHT ADDRESS  +3 SOL", c: "#4FD1FF", life: 1.4 }); return; }
     if (run.inv > 0) return;
-    if (run.shield){ run.shield = false; run.inv = 1.0; run.fx.push({ t: "txt", x: run.d, y: run.y - 70, s: "SHIELD", life: 1 }); beep(300, .15, "triangle", .05); return; }
-    run.hearts--; run.hits++; run.inv = 1.4; sfx.hit();
-    run.fx.push({ t: "txt", x: run.d, y: run.y - 70, s: "-1 \u2665", life: 1 });
-    if (run.hearts <= 0) lose();
+    if (shieldBlocks("SHIELD BLOCKED POISON")) return;
+    run.poison = 6; run.poisonTo = addrStr(shown);
+    run.fx.push({ t: "txt", x: clamp(run.x, 120, VW - 120), y: run.y - 90, s: "POISONED  -1 \u2665  wrong address!", c: "#4FD1FF", life: 1.6 });
+    (run.hitLog = run.hitLog || []).push("poison");
+    loseHeart();
+  }
+  function swapLand(f){
+    if (f.passed) return; f.passed = true;
+    if (f.botDead){ f.alive = false; run.got.eth += 1; run.got.sol += 1; sfx.coin("eth"); run.fx.push({ t: "txt", x: clamp(run.x, 110, VW - 110), y: run.y - 90, s: "TRADE SAFE \u2713 +1 ETH +1 SOL", c: "#34D399", life: 1.4 }); return; }
+    f.alive = false; run.sand = { t: 0, life: 1.1 };
+    if (run.inv > 0) return;
+    if (shieldBlocks("SHIELD BLOCKED THE SANDWICH")) return;
+    takeCoins("sol", 3);
+    run.fx.push({ t: "txt", x: clamp(run.x, 130, VW - 130), y: run.y - 120, s: "SANDWICHED! -1 \u2665 -3 SOL", c: "#FB923C", life: 2 });
+    (run.hitLog = run.hitLog || []).push("sandwich");
+    loseHeart();
+  }
+  function platsOn(floor){ return lv.plats.filter(function(p){ return p.floor === floor; }); }
+  function respawn(){
+    var best = null;
+    lv.plats.forEach(function(p){ if (!solid(p) || p.y < run.camY + VH * 0.3 || p.y > run.camY + VH - 60) return; if (!best || p.y > best.y) best = p; });
+    if (best){ run.x = clamp((best.x0 + best.x1) / 2 + best.dx, 20, VW - 20); run.y = best.y; run.vy = 0; run.ground = true; run.onPlat = best; }
+    else { run.y = run.camY + VH * 0.55; run.vy = -650; run.ground = false; }
+    run.vx = 0; run.inv = Math.max(run.inv, 1.5);
+  }
+  function fall(){
+    if (run.jet){ run.jet = false; run.vy = -1250; run.y = run.camY + VH - 10; run.inv = 1.2; run.fx.push({ t: "txt", x: clamp(run.x, 90, VW - 90), y: run.y - 60, s: "JETPACK RESCUE!", c: "#34D399", life: 1.4 }); burst(run.x, run.y, "#FB923C", 16); return; }
+    run.fallAnim = { t: 0, x: run.x, shield: run.shield }; run.shake = 0.35; run.flashW = 0.25; sfx.lose && beep(220, .4, "sawtooth", .05);
+  }
+  function finishFall(fa){
+    if (fa.shield){ run.shield = false; run.fx.push({ t: "txt", x: VW / 2, y: run.camY + VH * 0.45, s: "SHIELD CAUGHT YOU", c: "#9AA3FF", life: 1.2 }); respawn(); run.beamIn = 0.6; return; }
+    run.hearts--; run.hits++; sfx.hit(); run.combo = 0; (run.hitLog = run.hitLog || []).push("fall");
+    if (run.hearts <= 0){ lose(); return; }
+    respawn(); run.beamIn = 0.6; beep(900, .2, "sine", .04);
+  }
+  function confetti(x, y, n){ var cols = ["#34D399", "#9AA3FF", "#F5B93A", "#FF5A6A", "#4FD1FF", "#FDE68A"]; for (var i = 0; i < n; i++) run.fx.push({ t: "cf", x: x, y: y, vx: (Math.random() - 0.5) * 220, vy: -60 - Math.random() * 160, c: cols[Math.floor(Math.random() * cols.length)], life: 1.6 + Math.random(), rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14 }); }
+
+  function spawnThreat(th){
+    var ps = platsOn(th.floor), p = ps[Math.floor(Math.random() * ps.length)] || lv.plats[0], mid = (p.x0 + p.x1) / 2, edge = VW;
+    if (th.k === "poison"){
+      var L = ps.filter(function(x){ return x.gate === "L"; })[0], Rr = ps.filter(function(x){ return x.gate === "R"; })[0];
+      var leftOK = Math.random() < 0.5, fk = fakeAddr(lv.addr, Math.random);
+      var g = { k: "poison", t: 0, alive: true, gate: true, x: VW / 2, y: L ? L.y : p.y, pL: L, pR: Rr, leftOK: leftOK, left: leftOK ? lv.addr : fk, right: leftOK ? fk : lv.addr };
+      if (L) L.gateFoe = g; if (Rr) Rr.gateFoe = g;
+      run.foes.push(g); return;
+    }
+    for (var q = 0; q < th.n; q++){
+      var f = { k: th.k, t: 0, alive: true, hp: 1, plat: p };
+      if (th.k === "hacker"){
+        var kinds = Object.keys(HACKERS).filter(function(k){ return lv.level >= HACKERS[k].from; }), hk = kinds[Math.floor(Math.random() * kinds.length)], Hh = HACKERS[hk];
+        f.kind = hk; f.x = clamp(mid + (Math.random() - 0.5) * (p.x1 - p.x0 - 30), p.x0 + 14, p.x1 - 14); f.y = p.y - 30; f.vy = 0; f.cd = 0;
+        f.hp = Hh.hp + (lv.world >= 5 ? 1 : 0); f.maxHp = f.hp; f.line = Hh.lines[Math.floor(Math.random() * Hh.lines.length)]; f.glasses = Math.random() < 0.5;
+      } else if (th.k === "spam"){ f.dir = Math.random() < 0.5 ? 1 : -1; f.x = f.dir > 0 ? -20 - q * 44 : edge + 20 + q * 44; f.base = p.y - 44 - (q % 2) * 12; f.y = f.base; f.ph = q * 1.3; f.plat = null; }
+      else if (th.k === "scam"){ f.x = mid; f.y = p.y - 12; f.vx = (Math.random() < 0.5 ? 1 : -1) * (90 + lv.level); }
+      else if (th.k === "ponzi"){ f.x = mid; f.y = p.y - 18; f.vy = -380; f.hp = 2; }
+      else if (th.k === "drainer"){ f.x = mid; f.y = p.y - 16; f.hp = 2; }
+      else if (th.k === "airdrop"){ f.x = 40 + Math.random() * (VW - 80); f.y = run.camY - 40; f.real = Math.random() < 0.5; f.plat = null;
+        f.txt = f.real ? DROP_REAL[Math.floor(Math.random() * DROP_REAL.length)] : DROP_FAKE[Math.floor(Math.random() * DROP_FAKE.length)]; }
+      else if (th.k === "sandwich"){ f.x = mid; f.y = p.y - 78; f.hp = 2 + (lv.world >= 5 ? 1 : 0); f.maxHp = f.hp; f.pad = true; f.amt = 5 + Math.floor(Math.random() * 20); p.swapFoe = f; }
+      if (!(th.k === "airdrop" && f.real)) run.total++;
+      if (f.plat && th.k !== "airdrop" && th.k !== "spam") f.plat.alertT = 2.2;
+      run.foes.push(f);
+    }
   }
 
+  function animTick(dt){ run.fx = run.fx.filter(function(f){ f.life -= dt; if (f.t === "p" || f.t === "cf"){ f.x += f.vx * dt; f.y += f.vy * dt; f.vy += (f.t === "cf" ? 160 : 500) * dt; if (f.rot != null) f.rot += f.vr * dt; } else if (f.t !== "boom" && f.t !== "ring" && f.t !== "big") f.y -= 40 * dt; return f.life > 0; }); }
   function update(dt){
-    // VERIFY MODE: the game slows down while a poison gate or an airdrop needs checking
-    // first a ~2 second near-pause with a scan animation, then slow motion until you've decided
+    if (run.fallAnim){ // tumbling off the chain
+      run.fallAnim.t += dt; animTick(dt);
+      if (run.fallAnim.t > 1.15){ var fa = run.fallAnim; run.fallAnim = null; finishFall(fa); }
+      return;
+    }
+    if (run.winAnim){ // block confirmed celebration
+      run.winAnim.t += dt; animTick(dt);
+      if (Math.random() < 0.5) confetti(Math.random() * VW, run.camY - 10, 2);
+      if (run.winAnim.t > 2.1){ run.winAnim = null; win(); }
+      return;
+    }
+    if (run.hitstop > 0){ run.hitstop -= dt; dt *= 0.15; }
+    // VERIFY MODE: short pauses so you can read an airdrop tag or compare addresses
     var need = 1, realDt = dt;
+    if (run.sand){ run.sand.t += realDt; if (run.sand.t > run.sand.life) run.sand = null; else need = 0.3; }
     run.foes.forEach(function(f){
-      if (f.gate && !f.passed){
-        if (!f.scanned && f.rx < Math.min(W * 0.55, W - PX - 150)){ f.scanned = true; f.scan = 1.0; run.scanGate = f; beep(520, .12, "sine", .04); }
-        if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
-      }
-      if (f.k === "airdrop" && f.rx > -20 && f.rx < W - PX - 20){
-        if (!f.scanned && f.y > 70){ f.scanned = true; f.scan = 0.5; beep(520, .12, "sine", .04); }
-        if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
-      }
+      var vis = f.y > run.camY + 50 && f.y < run.camY + VH - 40;
+      if (f.gate && !f.passed){ if (!f.scanned && vis){ f.scanned = true; f.scan = 1.0; run.scanGate = f; beep(520, .12, "sine", .04); } }
+      if (f.k === "airdrop" && !f.scanned && f.y > run.camY + 70){ f.scanned = true; f.scan = 0.5; beep(520, .12, "sine", .04); }
+      if (f.scan > 0){ f.scan -= realDt; need = Math.min(need, 0.04); }
     });
-    run.ts = run.ts || 1; run.ts += (need - run.ts) * Math.min(1, dt * (need < run.ts ? 14 : 8));
+    run.ts += (need - run.ts) * Math.min(1, dt * (need < run.ts ? 14 : 8));
     run.verify = need < 1;
     dt *= run.ts;
     run.t += dt;
-    var sp = lv.speed;
-    run.d += sp * dt;
     if (run.inv > 0) run.inv -= dt;
-    if (run.slide > 0) run.slide -= dt;
     if (run.mega > 0) run.mega -= dt;
-
-    // vertical
-    var prevY = run.y;
-    run.vy += GRAV * dt; run.y += run.vy * dt;
-    var solid = overGround(run.d), landed = false;
-    // moving bridge platforms
-    for (var pi = 0; pi < lv.obs.length; pi++){ var po = lv.obs[pi]; if (po.x > run.d + 50) break; if (!po.plat) continue;
-      var px0 = po.x + po.plat.off, top = platTop(po, run.t);
-      if (run.d > px0 - 6 && run.d < px0 + po.plat.w + 6 && run.vy >= 0 && prevY <= top + 10 && run.y >= top){ run.y = top; run.vy = 0; run.ground = true; run.jumps = 0; landed = true; } }
-    // drop-away planks: start falling once you're close (rug) or once you step on them (tx)
-    for (var di = 0; di < lv.obs.length; di++){ var dob = lv.obs[di]; if (dob.x > run.d + lv.speed) break; if (dob.t !== "drop" || dob.gone) continue;
-      var trig = dob.kind === "rug" ? run.d > dob.x - lv.speed * 0.35 : (run.d > dob.x + 4 && run.d < dob.x + dob.w && run.ground);
-      if (trig || dob.tm > 0){ dob.tm += dt; if (dob.tm > (dob.kind === "rug" ? 0.25 : 0.3)){ dob.gone = true; run.fx.push({ t: "txt", x: dob.x + dob.w / 2, y: GY - 20, s: dob.kind === "rug" ? "RUG PULLED!" : "TX FAILED", c: "#FF5A6A", life: 1 }); } } }
-    // yield boost pads
-    for (var bi = 0; bi < lv.obs.length; bi++){ var bo = lv.obs[bi]; if (bo.x > run.d + 40) break; if (bo.t !== "boost" || bo.used) continue;
-      if (run.ground && run.d > bo.x && run.d < bo.x + bo.w){ bo.used = true; run.vy = -1180; run.ground = false; run.jumps = 1; run.y -= 1; run.fx.push({ t: "txt", x: run.d, y: run.y - 70, s: "YIELD BOOST!", c: "#FBBF24", life: 0.8 }); beep(660, .15, "triangle", .05); } }
-    if (!landed){
-      if (solid && run.y >= GY && run.vy >= 0 && prevY <= GY + 4){ run.y = GY; run.vy = 0; run.ground = true; run.jumps = 0; } // once you drop into a gap you can't pop back out
-      else if (!solid && run.y >= GY) { run.ground = false; }
-      else if (run.y < GY && run.vy !== 0) run.ground = false;
-    }
-    if (run.y > GY + 90){ // fell through a broken link
-      var p = null; for (var i = 0; i < lv.obs.length; i++){ var o = lv.obs[i]; if ((o.t === "pit" || o.t === "drop") && run.d > o.x - 10 && run.d < o.x + o.w + 10){ p = o; break; } }
-      if (p) run.d = p.x + p.w + 16;
-      run.y = GY; run.vy = 0; run.ground = true; run.jumps = 0;
-      run.inv = 0; hurt();
-      if (state !== "run") return;
-    }
-
-    // obstacles
-    var b = playerBox();
-    for (var j = 0; j < lv.obs.length; j++){
-      var ob = lv.obs[j];
-      if (ob.x > run.d + 60) break;
-      if (ob.x + ob.w < run.d - 60) continue;
-      var hit = false;
-      if (!glitchOn(ob)) continue;
-      if (ob.t === "block") hit = b.x1 > ob.x && b.x0 < ob.x + ob.w && b.y1 > GY - ob.h;
-      else if (ob.t === "drone"){ var cy = ob.cy + Math.sin(run.t * 4 + ob.ph) * 5; hit = b.x1 > ob.x + 4 && b.x0 < ob.x + ob.w - 4 && b.y1 > cy - 13 && b.y0 < cy + 13; }
-      else if (ob.t === "laser") hit = b.x1 > ob.x + 4 && b.x0 < ob.x + ob.w - 4 && b.y0 < GY - 40;
-      if (hit && !ob.hitDone){ ob.hitDone = true; hurt(); if (state !== "run") return; }
-    }
-
-    // threats: positions are kept relative to the robot (rx = 0 is the robot)
     if (run.cool > 0) run.cool -= dt;
     if (run.flash > 0) run.flash -= dt;
     if (run.poison > 0) run.poison -= dt;
     if (run.spam > 0) run.spam -= dt;
-    var edge = W - PX + 30;
-    // warning banner ~1.6 s before each threat arrives
-    while (run.wi < lv.threats.length && run.d >= lv.threats[run.wi].x - sp * 1.6){
-      var wt = lv.threats[run.wi++]; run.banner = { k: wt.k, life: 1.6 };
-    }
-    if (run.banner){ run.banner.life -= dt; if (run.banner.life <= 0) run.banner = null; }
-    while (run.ti < lv.threats.length && run.d >= lv.threats[run.ti].x){
-      var th = lv.threats[run.ti++];
-      for (var q = 0; q < th.n; q++){
-        var f = { k: th.k, t: 0, alive: true, hp: th.k === "ponzi" || th.k === "drainer" ? 2 : 1 };
-        if (th.k === "spam"){ f.rx = edge + q * 46; f.base = GY - 52 - (q % 2) * 12; f.ph = q * 1.3; f.y = f.base; }
-        else if (th.k === "scam"){ f.rx = edge; f.y = GY - 12; }
-        else if (th.k === "ponzi"){ f.rx = edge; f.y = GY - 18; f.vy = -420; }
-        else if (th.k === "drainer"){ f.rx = edge; f.y = GY - 16; }
-        else if (th.k === "airdrop"){ f.rx = edge * 0.8; f.y = -30; f.real = Math.random() < 0.5; f.hp = 1;
-          f.txt = f.real ? DROP_REAL[Math.floor(Math.random() * DROP_REAL.length)] : DROP_FAKE[Math.floor(Math.random() * DROP_FAKE.length)]; }
-        else if (th.k === "poison"){ f.rx = edge + 40; f.y = GY - 60; f.gate = true; f.upOK = Math.random() < 0.5;
-          var fk = fakeAddr(lv.addr, Math.random); f.top = f.upOK ? lv.addr : fk; f.bot = f.upOK ? fk : lv.addr; }
-        run.foes.push(f);
+    if (run.shake > 0) run.shake -= dt;
+    if (run.dropT > 0) run.dropT -= dt;
+    for (var ai = 0; ai < lv.plats.length; ai++){ if (lv.plats[ai].alertT > 0) lv.plats[ai].alertT -= dt; }
+    if (run.beamIn > 0) run.beamIn -= dt;
+    if (run.flashW > 0) run.flashW -= dt;
+
+    // moving platforms + falling planks
+    lv.plats.forEach(function(p){
+      if (p.move){ p.pdx = p.dx; p.dx = Math.sin(run.t * p.move.sp + p.move.ph) * p.move.amp; p.dx = clamp(p.dx, -p.x0 + 4, VW - 4 - p.x1); }
+      if (p.kind && !p.gone && p.tm > 0){ p.tm += dt; if (p.tm > (p.kind === "rug" ? 0.35 : 0.45)){ p.gone = true; run.fx.push({ t: "txt", x: (p.x0 + p.x1) / 2, y: p.y - 14, s: p.kind === "rug" ? "RUG PULLED!" : "TX FAILED", c: "#FF5A6A", life: 1 }); if (run.onPlat === p) run.ground = false; } }
+    });
+
+    // horizontal movement: faster running = higher jumps
+    var dir = (keyR ? 1 : 0) - (keyL ? 1 : 0), maxV = 270 * (1 + 0.08 * (save.upg.turbo || 0)), icy = run.ground && run.onPlat && run.onPlat.ice;
+    if (dir){ run.vx += dir * (run.ground ? (icy ? 520 : 1500) : 950) * dt; run.face = dir; }
+    else if (run.ground){ run.vx -= run.vx * Math.min(1, (icy ? 0.7 : 9) * dt); }
+    run.vx = clamp(run.vx, -maxV, maxV);
+    if (run.ground && run.onPlat && run.onPlat.move) run.x += run.onPlat.dx - run.onPlat.pdx;
+    run.x += run.vx * dt;
+    if (run.x < 12){ run.x = 12; if (run.vx < 0) run.vx = -run.vx * 0.85; }
+    if (run.x > VW - 12){ run.x = VW - 12; if (run.vx > 0) run.vx = -run.vx * 0.85; }
+
+    // vertical movement with one-way platforms
+    var prevY = run.y, wasGround = run.ground;
+    run.vy += GRAV * dt; run.y += run.vy * dt; run.ground = false;
+    if (run.vy >= 0){
+      for (var i = 0; i < lv.plats.length; i++){
+        var p = lv.plats[i]; if (p.y < run.camY - 200 || p.y > run.camY + VH + 100) continue; if (!solid(p)) continue;
+        if (run.dropT > 0 && p === run.dropPlat) continue;
+        var x0 = p.x0 + p.dx, x1 = p.x1 + p.dx;
+        if (run.x > x0 - 8 && run.x < x1 + 8 && prevY <= p.y + 3 && run.y >= p.y){
+          run.y = p.y; run.vy = 0; run.ground = true; run.jumps = 0;
+          if (!wasGround || run.onPlat !== p) landOn(p);
+          run.onPlat = p; break;
+        }
       }
     }
+    // you can stand on top of junk; only running into its side hurts
+    if (!run.ground && run.vy >= 0){
+      for (var oi = 0; oi < lv.obs.length; oi++){ var ob = lv.obs[oi], otop = ob.y - ob.h;
+        if (ob.y < run.camY - 50 || ob.y > run.camY + VH + 50) continue;
+        if (run.x > ob.x - 6 && run.x < ob.x + ob.w + 6 && prevY <= otop + 3 && run.y >= otop){ run.y = otop; run.vy = 0; run.ground = true; run.jumps = 0; break; } }
+    }
+    if (state !== "run") return;
+
+    // camera follows you up, and the tower keeps scrolling faster
+    var target = run.y - VH * 0.52;
+    if (target < run.camY) run.camY += (target - run.camY) * Math.min(1, dt * 6);
+    run.elapsed += dt;
+    if (run.elapsed > 2.5){
+      var sp = (12 + lv.level * 0.3 + (run.elapsed - 2.5) * 0.3 * (1 + lv.level / 80)) * (lv.world === 5 ? 1.25 : 1);
+      run.scroll = Math.min(120, sp); run.camY -= run.scroll * dt;
+      var band = Math.floor(run.scroll / 20);
+      if (band > run.lastHurry){ run.lastHurry = band; if (band >= 2){ run.hurry = 1.6; beep(880, .08, "square", .04); setTimeout(function(){ beep(1100, .08, "square", .04); }, 90); } }
+    }
+    if (run.hurry > 0) run.hurry -= dt;
+    if (run.y > run.camY + VH + 30){ fall(); if (state !== "run") return; }
+
+    // threats: warn, then spawn as their floor comes into view
+    while (run.wi < lv.threats.length && -lv.threats[run.wi].floor * FG > run.camY - 420){ run.banner = { k: lv.threats[run.wi].k, life: 1.6 }; run.wi++; }
+    if (run.banner){ run.banner.life -= dt; if (run.banner.life <= 0) run.banner = null; }
+    while (run.ti < lv.threats.length && -lv.threats[run.ti].floor * FG > run.camY - 160){ spawnThreat(lv.threats[run.ti++]); }
     var lvl = lv.level;
     run.foes.forEach(function(f){
       if (!f.alive) return;
       f.t += dt;
-      if (f.k === "spam"){ f.rx -= (sp * 0.5 + 60 + lvl) * dt; f.y = f.base + Math.sin(f.t * 5 + f.ph) * 26; }
-      else if (f.k === "scam"){ f.rx -= (sp * 0.85 + lvl) * dt; }
-      else if (f.k === "ponzi"){ f.rx -= (sp * 0.7 + lvl) * dt; f.vy += 1500 * dt; f.y += f.vy * dt; if (f.y >= GY - 18){ f.y = GY - 18; f.vy = -380 - (f.t % 2 < 1 ? 60 : 0); } }
-      else if (f.k === "drainer"){ f.rx -= (sp * 0.6 + lvl) * dt; }
-      else if (f.k === "airdrop"){ // floats down on a parachute, then sits on the road
-        if (f.y < GY - 16){ f.y = Math.min(GY - 16, f.y + 70 * dt); f.rx -= (sp * 0.45) * dt; } else f.rx -= sp * dt; } // crawls along the road towards you, slowly
-      else if (f.k === "poison"){ f.rx -= sp * dt; if (!f.passed && f.rx <= 0){ f.passed = true; gatePass(f); } }
-      if (f.rx < -PX - 60) f.alive = false;
+      var p = f.plat, px0 = p ? p.x0 + p.dx : 0, px1 = p ? p.x1 + p.dx : VW;
+      if (p && p.gone && !f.falling && f.k !== "sandwich"){ f.falling = true; f.vy = f.vy || 0; }
+      if (f.falling){ f.vy = (f.vy || 0) + GRAV * dt; f.y += f.vy * dt; }
+      else if (f.k === "hacker"){
+        if (p && p.move) f.x += p.dx - p.pdx;
+        var near = Math.abs(run.y - p.y) < FG * 1.6, tx2 = near ? run.x : (px0 + px1) / 2 + Math.sin(f.t) * 30;
+        f.x += clamp(tx2 - f.x, -1, 1) * (34 + lvl * 0.5) * dt; f.x = clamp(f.x, px0 + 12, px1 - 12);
+        f.cd -= dt;
+        var gy0 = p.y - 30;
+        if (f.y >= gy0 - 0.5 && run.vy < -100 && Math.abs(run.x - f.x) < 140 && Math.abs(run.y - p.y) < 170 && f.cd <= 0){ f.vy = -560; f.cd = 1.6; f.say = "nope \uD83D\uDE0F"; } // you jump, they jump
+        if (f.y < gy0 || f.vy < 0){ f.vy += GRAV * dt; f.y += f.vy * dt; if (f.y >= gy0){ f.y = gy0; f.vy = 0; } }
+      }
+      else if (f.k === "spam"){ f.x += f.dir * (70 + lvl * 0.9) * dt; f.y = f.base + Math.sin(f.t * 5 + f.ph) * 18; if (f.x < -80 || f.x > VW + 80) f.alive = false; }
+      else if (f.k === "scam"){ if (p && p.move) f.x += p.dx - p.pdx; f.x += f.vx * dt; if (f.x < px0 + 10){ f.x = px0 + 10; f.vx = Math.abs(f.vx); } if (f.x > px1 - 10){ f.x = px1 - 10; f.vx = -Math.abs(f.vx); } }
+      else if (f.k === "ponzi"){ f.x += clamp(run.x - f.x, -1, 1) * (30 + lvl * 0.4) * dt; f.x = clamp(f.x, px0 + 14, px1 - 14); f.vy += 1500 * dt; f.y += f.vy * dt; if (f.y >= p.y - 18){ f.y = p.y - 18; f.vy = -360 - (f.t % 2 < 1 ? 60 : 0); } }
+      else if (f.k === "drainer"){ f.x += clamp(run.x - f.x, -1, 1) * (26 + lvl * 0.4) * dt; f.x = clamp(f.x, px0 + 16, px1 - 16); }
+      else if (f.k === "airdrop"){
+        if (!f.landed){ var ny = f.y + 58 * dt;
+          for (var k = 0; k < lv.plats.length; k++){ var q2 = lv.plats[k]; if (!solid(q2)) continue; if (f.x > q2.x0 + q2.dx && f.x < q2.x1 + q2.dx && f.y + 11 <= q2.y && ny + 11 >= q2.y){ ny = q2.y - 11; f.landed = true; f.plat = q2; break; } }
+          f.y = ny; }
+      }
+      else if (f.k === "sandwich"){ if (p && p.move) f.x += p.dx - p.pdx; f.y = p.y - 78 + Math.sin(f.t * 3) * 6; }
+      if (f.y > run.camY + VH + 120) f.alive = false;
+      if (f.gate && run.bestFloor > (f.pL ? f.pL.floor : 0)) { f.passed = true; f.alive = false; }
     });
-    // shots
+
+    // nodes: fly at their target and curve towards it
     run.shots.forEach(function(s){
-      s.rx += 760 * dt; s.life -= dt;
-      // nodes lock on to the nearest threat ahead, so diving and flying ones can be hit
-      var tgt = null, best = 1e9;
-      run.foes.forEach(function(f){ if (!f.alive || f.gate) return; var dd = f.rx - s.rx; if (dd > -10 && dd < 340 && dd < best){ best = dd; tgt = f; } });
-      if (tgt){ var vy = Math.max(-520, Math.min(520, (tgt.y - s.y) * 9)); s.y += vy * dt; }
+      s.life -= dt;
+      var tg = s.tgt && s.tgt.alive && !s.tgt.botDead ? s.tgt : null;
+      if (tg){ var a = Math.atan2(tg.y - s.y, tg.x - s.x), sp2 = 560; s.vx += (Math.cos(a) * sp2 - s.vx) * Math.min(1, dt * 8); s.vy += (Math.sin(a) * sp2 - s.vy) * Math.min(1, dt * 8); }
+      s.x += s.vx * dt; s.y += s.vy * dt;
       run.foes.forEach(function(f){
-        if (!f.alive || s.life <= 0 || f.gate) return;
-        var r = f.k === "ponzi" || f.k === "drainer" ? 20 : 15;
-        if (Math.abs(s.rx - f.rx) < r + 8 && Math.abs(s.y - f.y) < r + 9){ s.life = 0; f.hp--; if (f.hp <= 0){ f.alive = false; foeKilled(f); } else { f.hurtT = 0.15; beep(500, .05, "square", .03); } }
+        if (!f.alive || s.life <= 0 || f.gate || f.botDead) return;
+        var rx = f.k === "hacker" ? 16 : f.k === "ponzi" || f.k === "drainer" || f.k === "sandwich" ? 22 : 17, ry = f.k === "hacker" ? 32 : rx;
+        if (Math.abs(s.x - f.x) < rx && Math.abs(s.y - f.y) < ry){
+          s.life = 0; f.hp--;
+          if (f.hp <= 0){ if (f.pad) f.botDead = true; else f.alive = false; foeKilled(f); } else { f.hurtT = 0.15; beep(500, .05, "square", .03); }
+        }
       });
     });
-    run.shots = run.shots.filter(function(s){ return s.life > 0 && s.rx < W; });
-    var bb = playerBox(), x0 = bb.x0 - run.d, x1 = bb.x1 - run.d;
-    run.foes.forEach(function(f){
-      if (!f.alive || f.gate) return;
-      var r = f.k === "ponzi" || f.k === "drainer" ? 16 : 12;
-      if (f.rx + r > x0 && f.rx - r < x1 && f.y + r > bb.y0 && f.y - r < bb.y1){ f.alive = false; if (f.k === "airdrop") catchDrop(f); else foeHit(f); }
-    });
-    run.foes = run.foes.filter(function(f){ return f.alive; });
+    run.shots = run.shots.filter(function(s){ return s.life > 0 && s.x > -40 && s.x < VW + 40; });
 
-    // mixers: coins spin around a ring; grab what you can, and find the one you're tracing
-    var pb2 = playerBox();
+    // touching threats
+    var bb = playerBox();
+    run.foes.forEach(function(f){
+      if (!f.alive || f.gate || f.pad) return;
+      var rx = f.k === "ponzi" || f.k === "drainer" ? 16 : 12, ry = f.k === "hacker" ? 28 : rx;
+      if (f.x + rx > bb.x0 && f.x - rx < bb.x1 && f.y + ry > bb.y0 && f.y - ry < bb.y1){ f.alive = false; if (f.k === "airdrop") catchDrop(f); else foeHit(f); }
+    });
+    if (state !== "run") return;
+    run.foes = run.foes.filter(function(f){ return f.alive || (f.pad && !f.passed); });
+
+    // junk on platforms + MEV beams
+    lv.obs.forEach(function(o){
+      if (o.y < run.camY - 50 || o.y > run.camY + VH + 50) return;
+      if (bb.x1 > o.x + 2 && bb.x0 < o.x + o.w - 2 && bb.y1 > o.y - o.h + 6 && bb.y0 < o.y){ hurt(); }
+    });
+    lv.beams.forEach(function(b){
+      if (!beamOn(b)) return;
+      var bx0 = b.side ? VW - b.len : 0, bx1 = b.side ? VW : b.len;
+      if (bb.x1 > bx0 && bb.x0 < bx1 && bb.y1 > b.y - 4 && bb.y0 < b.y + 4) hurt();
+    });
+    if (state !== "run") return;
+
+    // mixers
     lv.mixers.forEach(function(m){
-      if (Math.abs(m.x - run.d) > 220) return;
+      if (Math.abs(m.y - run.y) > 200) return;
       for (var i = 0; i < m.n; i++){
         if (m.taken[i]) continue;
-        var a = run.t * m.spin + i * Math.PI * 2 / m.n, cx = m.x + Math.cos(a) * 78, cy = GY - 110 + Math.sin(a) * 78;
-        if (cx + 11 > pb2.x0 && cx - 11 < pb2.x1 && cy + 11 > pb2.y0 && cy - 11 < pb2.y1){
+        var a = run.t * m.spin + i * Math.PI * 2 / m.n, cx = m.x + Math.cos(a) * 72, cy = m.y + Math.sin(a) * 30;
+        if (cx + 11 > bb.x0 && cx - 11 < bb.x1 && cy + 11 > bb.y0 && cy - 11 < bb.y1){
           m.taken[i] = true;
-          if (i === m.traced){ run.got.btc += 1; run.got.sol += 2; sfx.win(); run.fx.push({ t: "txt", x: cx, y: cy - 16, s: "TRACED IT! +1 \u20BF +2 SOL", c: "#F5B93A", life: 1.4 }); }
-          else { var kk = ["trx", "sol", "trx", "eth"][i % 4]; run.got[kk] += 1; sfx.coin(kk); run.fx.push({ t: "txt", x: cx, y: cy - 10, s: "+1 " + COIN[kk].name, c: COIN[kk].color, life: 0.7 }); }
+          if (i === m.traced){ run.got.btc += 1; run.got.sol += 2; run.score += 300; sfx.win(); run.fx.push({ t: "txt", x: cx, y: cy - 16, s: "TRACED IT! +1 \u20BF +2 SOL", c: "#F5B93A", life: 1.4 }); }
+          else { var kk = ["trx", "sol", "trx", "eth"][i % 4]; run.got[kk] += 1; sfx.coin(kk); run.score += 10; run.fx.push({ t: "txt", x: cx, y: cy - 10, s: "+1 " + COIN[kk].name, c: COIN[kk].color, life: 0.7 }); }
         }
       }
     });
 
     // coins
-    var pull = Math.max(save.upg.magnet ? 30 + save.upg.magnet * 22 : 0, run.mega > 0 ? 190 : 0);
-    var pcx = run.d, pcy = run.y - 26;
+    var pull = Math.max(save.upg.magnet ? 30 + save.upg.magnet * 22 : 0, run.mega > 0 ? 190 : 0), pcx = run.x, pcy = run.y - 26;
     for (var c = 0; c < lv.coins.length; c++){
-      var k = lv.coins[c];
-      if (k.taken) continue;
-      if (k.x > run.d + 260) break;
-      var dx = pcx - k.px, dy = pcy - k.py, dist = Math.sqrt(dx * dx + dy * dy);
-      if (pull && dist < pull){ var f = Math.min(1, dt * 9); k.px += dx * f; k.py += dy * f; }
-      if (k.px + 11 > b.x0 && k.px - 11 < b.x1 && k.py + 11 > b.y0 && k.py - 11 < b.y1){
-        k.taken = true; run.taken++;
-        if (run.poison > 0){ run.fx.push({ t: "txt", x: k.px, y: k.py - 10, s: "\u2192 " + (run.poisonTo || "0x?"), c: "#3EE8B5", life: 0.7 }); beep(160, .06, "square", .03); continue; }
+      var kc = lv.coins[c];
+      if (kc.taken || Math.abs(kc.py - pcy) > 260) continue;
+      var dx = pcx - kc.px, dy = pcy - kc.py, dist = Math.sqrt(dx * dx + dy * dy);
+      if (pull && dist < pull){ var fr = Math.min(1, dt * 9); kc.px += dx * fr; kc.py += dy * fr; }
+      if (kc.px + 11 > bb.x0 && kc.px - 11 < bb.x1 && kc.py + 11 > bb.y0 && kc.py - 11 < bb.y1){
+        kc.taken = true; run.taken++;
+        if (run.poison > 0){ run.fx.push({ t: "txt", x: kc.px, y: kc.py - 10, s: "\u2192 " + (run.poisonTo || "0x?"), c: "#4FD1FF", life: 0.7 }); beep(160, .06, "square", .03); continue; }
         var n = 1 + (save.upg.lucky && Math.random() < save.upg.lucky * 0.08 ? 1 : 0);
-        run.got[k.k] += n; sfx.coin(k.k);
-        run.fx.push({ t: "txt", x: k.px, y: k.py - 10, s: "+" + n + " " + COIN[k.k].name, c: COIN[k.k].color, life: 0.7 });
+        run.got[kc.k] += n; sfx.coin(kc.k); run.score += 10 * n; if (Math.random() < 0.5) burst(kc.px, kc.py, COIN[kc.k].color, 3);
+        run.fx.push({ t: "txt", x: kc.px, y: kc.py - 10, s: "+" + n + " " + COIN[kc.k].name, c: COIN[kc.k].color, life: 0.7 });
       }
     }
-    // effects
-    run.fx = run.fx.filter(function(f){ f.life -= dt; if (f.t !== "boom") f.y -= 40 * dt; return f.life > 0; });
+    animTick(dt);
+  }
 
-    if (run.d >= lv.length) win();
+  function beamOn(b){ var ph = ((run.t / b.per + b.ph / 6.28) % 1 + 1) % 1; return ph > 0.55; }
+  function beamWarn(b){ var ph = ((run.t / b.per + b.ph / 6.28) % 1 + 1) % 1; return ph > 0.38 && ph <= 0.55; }
+
+  function landOn(p){
+    if (p.floor > run.bestFloor){
+      var gain = p.floor - run.bestFloor, from = run.jumpFloor != null ? run.jumpFloor : run.bestFloor;
+      run.bestFloor = p.floor; run.score += 10 * gain;
+      var jumped = p.floor - from;
+      if (jumped >= 2){ var pts = jumped * jumped * 20; run.score += pts; run.fx.push({ t: "txt", x: clamp(run.x, 70, VW - 70), y: p.y - 60, s: jumped + " FLOORS! +" + pts, c: "#34D399", life: 1.1 }); beep(700 + jumped * 120, .1, "triangle", .05); }
+    }
+    run.jumpFloor = null;
+    if (p.bonus && !p.bonusTaken){ p.bonusTaken = true; var bk = ["sol", "trx", "eth", "sol"][Math.floor(Math.random() * 4)], bn = bk === "eth" ? 1 : 2;
+      run.got[bk] += bn; run.score += 50; sfx.coin(bk); burst(run.x, p.y - 6, "#FDE68A", 10);
+      run.fx.push({ t: "txt", x: clamp(run.x, 70, VW - 70), y: p.y - 50, s: "\u2726 SURPRISE +" + bn + " " + COIN[bk].name, c: "#FDE68A", life: 1.2 }); }
+    if (p.kind && !p.tm) p.tm = 0.001;
+    if (p.apy){ run.vy = -1180; run.ground = false; run.jumps = 1; run.fx.push({ t: "txt", x: clamp(run.x, 70, VW - 70), y: p.y - 60, s: "APY BOOST!", c: "#FBBF24", life: 0.9 }); beep(660, .15, "triangle", .05); }
+    if (p.gate && p.gateFoe) gateLand(p.gateFoe, p.gate);
+    if (p.swapFoe) swapLand(p.swapFoe);
+    if (p.top){ run.winAnim = { t: 0 }; sfx.win(); run.flashW = 0.3; for (var ci = 0; ci < 6; ci++) confetti(VW * (ci + 0.5) / 6, run.y - 40, 14); burst(run.x, run.y - 30, "#34D399", 30); }
   }
 
   /* ================= DRAWING ================= */
@@ -528,7 +664,6 @@
     }
     ctx.restore();
   }
-
   function drawBackground(world, d, t){
     var Wd = WORLDS[world];
     var g = ctx.createLinearGradient(0, 0, 0, H);
@@ -644,102 +779,12 @@
       scrollEach(d, 0.3, 140, function(x, i){ var h = 30 + hash(i) * 70; ctx.fillStyle = "rgba(253,230,138,.06)"; ctx.fillRect(x, GY - h, 80, h); });
     }
   ];
-
-  function drawGround(world, d, obs){
-    var Wd = WORLDS[world];
-    // chain of blocks
-    var start = d - PX - 40, sx0 = Math.floor(start / 40) * 40;
-    for (var x = sx0; x < start + W + 80; x += 40){
-      var mid = x + 20;
-      var hole = false;
-      for (var i = 0; i < obs.length; i++){ var o = obs[i]; if ((o.t === "pit" || (o.t === "drop" && o.gone && o.kind === "tx")) && mid > o.x && mid < o.x + o.w){ hole = true; break; } if (o.x > mid + 200) break; }
-      if (hole) continue;
-      var sx = x - d + PX;
-      ctx.fillStyle = Wd.ground; ctx.fillRect(sx + 1, GY, 38, 22);
-      ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(sx + 1, GY, 38, 3);
-      ctx.fillStyle = Wd.accent; ctx.globalAlpha = 0.5; ctx.fillRect(sx + 1, GY, 38, 1.5); ctx.globalAlpha = 1;
-      // link
-      ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(sx + 34, GY + 11); ctx.lineTo(sx + 46, GY + 11); ctx.stroke();
-    }
-    ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, GY + 22, W, H - GY - 22);
-  }
-
-  function drawObstacle(o, d, t, world){
-    var sx = o.x - d + PX;
-    if (sx > W + 60 || sx + o.w < -60) return;
-    if (o.glitch && !glitchOn(o)){ ctx.globalAlpha = 0.18 + 0.1 * Math.random(); }
-    if (o.t === "boost"){
-      ctx.fillStyle = "#3d2c10"; ctx.fillRect(sx, GY - 6, o.w, 6); ctx.fillStyle = o.used ? "rgba(251,191,36,.3)" : "#FBBF24";
-      for (var ch = 0; ch < 3; ch++){ var cy0 = GY - 10 - ch * 7 - ((t * 20) % 7); ctx.beginPath(); ctx.moveTo(sx + 6, cy0); ctx.lineTo(sx + o.w / 2, cy0 - 6); ctx.lineTo(sx + o.w - 6, cy0); ctx.lineTo(sx + o.w - 6, cy0 + 2); ctx.lineTo(sx + o.w / 2, cy0 - 4); ctx.lineTo(sx + 6, cy0 + 2); ctx.fill(); }
-      ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("APY", sx + o.w / 2, GY - 34);
-    } else if (o.t === "drop"){
-      if (o.kind === "rug"){ // a carpet laid over a gap, yanked away
-        var pull = o.gone ? Math.min(1, (o.tm - 0.25) * 3 + 0.01) : 0; if (o.gone) o.tm += 1 / 60;
-        ctx.fillStyle = "rgba(248,113,113,.15)"; if (o.gone) ctx.fillRect(sx, GY, o.w, 22);
-        var rx = sx + pull * (o.w + 60), rw = o.w * (1 - pull * 0.6);
-        ctx.fillStyle = "#7a2335"; ctx.fillRect(rx, GY - 3, rw, 8);
-        ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.strokeRect(rx + 2, GY - 1, rw - 4, 4); ctx.setLineDash([]);
-        ctx.fillStyle = "#F5B93A"; for (var tz = 0; tz < 4; tz++) ctx.fillRect(rx + rw, GY - 2 + tz * 2, 4, 1);
-        ctx.fillStyle = "#FF8FA3"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("RUG", sx + o.w / 2, GY - 8);
-      } else { // bridge planks that say PENDING, then fail
-        if (!o.gone){ var shake = o.tm > 0 ? (Math.random() - 0.5) * 3 : 0;
-          for (var pk = 0; pk < o.w; pk += 18){ ctx.fillStyle = "#5b4a2e"; ctx.fillRect(sx + pk + shake, GY - 2, 16, 8); }
-          ctx.fillStyle = o.tm > 0 ? "#FF5A6A" : "#FBBF24"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(o.tm > 0 ? "FAILING..." : "PENDING", sx + o.w / 2, GY - 8);
-        } else { ctx.fillStyle = "rgba(248,113,113,.18)"; ctx.fillRect(sx, GY, o.w, 22); ctx.fillStyle = "#FF5A6A"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("TX FAILED", sx + o.w / 2, GY + 14); }
-      }
-    } else if (o.t === "block"){ drawJunk(o, sx, world, t);
-    } else if (o.t === "pit" && o.plat){
-      ctx.fillStyle = "rgba(45,212,191,.12)"; ctx.fillRect(sx, GY + 4, o.w, 18);
-      ctx.strokeStyle = "rgba(45,212,191,.35)"; ctx.lineWidth = 1; for (var wv = 0; wv < 3; wv++){ ctx.beginPath(); for (var xx = 0; xx <= o.w; xx += 8) ctx.lineTo(sx + xx, GY + 8 + wv * 5 + Math.sin(t * 3 + xx * 0.1 + wv) * 1.5); ctx.stroke(); }
-      var ptop = platTop(o, run ? run.t : t), ppx = sx + o.plat.off;
-      ctx.strokeStyle = "rgba(45,212,191,.5)"; ctx.beginPath(); ctx.moveTo(ppx + 6, ptop); ctx.lineTo(ppx + 6, 0); ctx.moveTo(ppx + o.plat.w - 6, ptop); ctx.lineTo(ppx + o.plat.w - 6, 0); ctx.stroke();
-      ctx.fillStyle = "#12404a"; ctx.fillRect(ppx, ptop, o.plat.w, 10); ctx.fillStyle = "#2DD4BF"; ctx.fillRect(ppx, ptop, o.plat.w, 2);
-      ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("RELAYER", ppx + o.plat.w / 2, ptop + 8.5);
-      ctx.fillStyle = "#2DD4BF"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.fillText("\u2190 CHAIN A", sx - 30, GY + 16); ctx.fillText("CHAIN B \u2192", sx + o.w + 30, GY + 16);
-    } else if (o.t === "pit" && o.pool){
-      var lg = ctx.createLinearGradient(0, GY, 0, GY + 22); lg.addColorStop(0, "rgba(251,191,36,.55)"); lg.addColorStop(1, "rgba(251,191,36,.1)");
-      ctx.fillStyle = lg; ctx.fillRect(sx, GY + 2, o.w, 20);
-      ctx.fillStyle = "rgba(255,240,200,.5)"; for (var bb2 = 0; bb2 < 4; bb2++){ var bx2 = sx + ((bb2 * 37 + t * 20) % o.w); ctx.beginPath(); ctx.arc(bx2, GY + 8 + (bb2 % 2) * 5, 2, 0, 7); ctx.fill(); }
-      ctx.fillStyle = "#FBBF24"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("LIQUIDITY POOL", sx + o.w / 2, GY + 16);
-    } else if (o.t === "pit"){
-      ctx.fillStyle = "rgba(248,113,113,.18)"; ctx.fillRect(sx, GY, o.w, 22);
-      ctx.strokeStyle = "#F87171"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(sx, GY + 2); ctx.lineTo(sx + o.w, GY + 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#FF7A86"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(o.lab || "SCAM", sx + o.w / 2, GY + 13);
-    } else if (o.t === "drone"){
-      var cy = o.cy + Math.sin(t * 4 + o.ph) * 5, cx = sx + o.w / 2;
-      ctx.save(); ctx.shadowColor = "#F87171"; ctx.shadowBlur = 12;
-      hexPath(cx, cy, 15, 1); ctx.fillStyle = "#2a1520"; ctx.fill(); ctx.strokeStyle = "#F87171"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.restore();
-      ctx.fillStyle = "#F87171"; ctx.beginPath(); ctx.arc(cx, cy, 4 + Math.sin(t * 10) * 1, 0, 7); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 2;
-      var r = (t * 30) % 6.28;
-      ctx.beginPath(); ctx.moveTo(cx - 16 + Math.cos(r) * 8, cy - 18); ctx.lineTo(cx - 16 - Math.cos(r) * 8, cy - 18);
-      ctx.moveTo(cx + 16 + Math.cos(r) * 8, cy - 18); ctx.lineTo(cx + 16 - Math.cos(r) * 8, cy - 18); ctx.stroke();
-    } else if (o.t === "laser"){
-      // MEV BOT: a front-running bot hovering overhead, scanning the road with a beam. Slide under it.
-      var bot = GY - 40, hy = 70 + Math.sin(t * 2 + (o.ph || 0)) * 4, cx = sx + o.w / 2, a = 0.6 + 0.4 * Math.sin(t * 16);
-      ctx.save(); ctx.shadowColor = "#FF8A3D"; ctx.shadowBlur = 16;
-      var bg2 = ctx.createLinearGradient(0, hy, 0, bot); bg2.addColorStop(0, "rgba(255,138,61," + (0.5 * a) + ")"); bg2.addColorStop(1, "rgba(255,138,61," + (0.2 * a) + ")");
-      ctx.fillStyle = bg2; ctx.beginPath(); ctx.moveTo(cx - 5, hy + 10); ctx.lineTo(cx + 5, hy + 10); ctx.lineTo(cx + 14, bot); ctx.lineTo(cx - 14, bot); ctx.fill();
-      ctx.fillStyle = "rgba(255,220,190," + (0.9 * a) + ")"; ctx.fillRect(cx - 1.5, hy + 10, 3, bot - hy - 10);
-      var scan = hy + 12 + ((t * 160) % (bot - hy - 12)); ctx.fillStyle = "#FFD2B0"; ctx.fillRect(cx - 12, scan, 24, 2);
-      ctx.restore();
-      ctx.fillStyle = "#2a1608"; roundRect(cx - 18, hy - 12, 36, 22, 6); ctx.fill(); ctx.strokeStyle = "#FF8A3D"; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.strokeStyle = "#8fa0bd"; ctx.lineWidth = 2; var rr2 = Math.cos(t * 30) * 9; ctx.beginPath(); ctx.moveTo(cx - 14 - rr2, hy - 15); ctx.lineTo(cx - 14 + rr2, hy - 15); ctx.moveTo(cx + 14 - rr2, hy - 15); ctx.lineTo(cx + 14 + rr2, hy - 15); ctx.stroke();
-      ctx.fillStyle = "#FF8A3D"; ctx.beginPath(); ctx.arc(cx, hy + 2, 4, 0, 7); ctx.fill();
-      ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText("MEV BOT", cx, hy - 19);
-      ctx.fillStyle = "rgba(255,138,61,.9)"; ctx.font = "9px 'Share Tech Mono', monospace"; ctx.fillText("SLIDE \u2193", cx, bot + 12);
-    }
-    ctx.globalAlpha = 1;
-  }
-
   function drawFoe(f, t){
-    var x = PX + f.rx, y = f.y, T = THREAT[f.k];
-    if (f.gate){ drawGates(f, x, t); return; }
+    var x = f.x, y = f.y, T = THREAT[f.k];
+    if (f.gate) return;
     if (f.k === "airdrop"){ drawDrop(f, x, y, t); return; }
+    if (f.k === "hacker"){ drawHacker(f, x, y, t); return; }
+    if (f.k === "sandwich"){ drawSandwich(f, t); return; }
     ctx.save();
     ctx.shadowColor = T.color; ctx.shadowBlur = 14;
     var flash = f.hurtT > 0; if (flash) f.hurtT -= 1 / 60;
@@ -774,10 +819,72 @@
     ctx.fillStyle = T.color; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillText(T.name, x, y - (f.k === "ponzi" ? 26 : 20));
   }
-
+  function drawHacker(f, x, y, t){
+    var flash = f.hurtT > 0, step = Math.sin(t * 14 + f.x * 0.05), gy = y + 30; if (flash) f.hurtT -= 1 / 60;
+    ctx.save(); ctx.translate(x, gy); ctx.scale(-1, 1); // faces left, towards you
+    ctx.strokeStyle = "#3b3f4a"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-5, -12); ctx.lineTo(-5 + step * 6, -2); ctx.moveTo(5, -12); ctx.lineTo(5 - step * 6, -2); ctx.stroke();
+    var Hk = HACKERS[f.kind || "kiddie"], kind = f.kind || "kiddie";
+    // loot bag on the back (the phisher carries a big swag sack)
+    if (kind === "phisher"){
+      ctx.fillStyle = "#e8e2d0"; ctx.beginPath(); ctx.ellipse(-19, -36, 13, 15, -0.35, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#b9b09a"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-10, -50); ctx.lineTo(-6, -44); ctx.stroke();
+      ctx.fillStyle = "#1f2937"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("$", -19, -35);
+    } else {
+      ctx.fillStyle = "#6b5a3a"; ctx.beginPath(); ctx.ellipse(-16, -32, 9, 11, -0.3, 0, 7); ctx.fill();
+      ctx.fillStyle = "#F5B93A"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("$", -16, -31);
+    }
+    // body
+    ctx.fillStyle = flash ? "#ffffff" : Hk.body; roundRect(-14, -44, 28, 33, 6); ctx.fill();
+    if (kind === "phisher" && !flash){ ctx.fillStyle = "#f1f5f9"; for (var sy = -41; sy < -13; sy += 6) ctx.fillRect(-14, sy, 28, 3); ctx.fillStyle = "#0B0D12"; ctx.fillRect(-14, -16, 28, 3); }
+    if (kind === "support"){ ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(-5, -44); ctx.lineTo(0, -32); ctx.lineTo(5, -44); ctx.fill(); ctx.fillStyle = "#FF5A6A"; ctx.fillRect(-1.5, -42, 3, 10); ctx.fillStyle = "#9AA3FF"; ctx.fillRect(4, -38, 9, 6); ctx.fillStyle = "#0B1220"; ctx.font = "bold 3.5px sans-serif"; ctx.textAlign = "center"; ctx.fillText("SUPPORT", 8.5, -34.5); }
+    if (kind === "rugger"){ ctx.fillStyle = "#9b1c31"; ctx.save(); ctx.rotate(-0.5); roundRect(-26, -26, 30, 8, 4); ctx.fill(); ctx.fillStyle = "#F5B93A"; for (var rq = 0; rq < 4; rq++) ctx.fillRect(-24 + rq * 7, -24, 3, 4); ctx.restore(); }
+    ctx.fillStyle = "#151820"; roundRect(-8, -24, 16, 8, 3); ctx.fill();
+    ctx.strokeStyle = "#FF5A6A"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-3, -43); ctx.lineTo(-3, -37); ctx.moveTo(3, -43); ctx.lineTo(3, -37); ctx.stroke();
+    // head
+    ctx.fillStyle = "#c9ced8"; roundRect(-11, -58, 22, 15, 5); ctx.fill();
+    if (kind === "kiddie"){ // hood up + backwards red cap
+      ctx.fillStyle = Hk.body; ctx.beginPath(); ctx.moveTo(-15, -40); ctx.lineTo(-15, -56); ctx.quadraticCurveTo(0, -72, 15, -56); ctx.lineTo(15, -40); ctx.lineTo(12, -40); ctx.lineTo(12, -54); ctx.quadraticCurveTo(0, -66, -12, -54); ctx.lineTo(-12, -40); ctx.fill();
+      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(0, -60, 9, Math.PI, 0); ctx.fill(); ctx.fillRect(-18, -61, 10, 3);
+    } else if (kind === "phisher"){ // burglar: black beanie, striped shirt, swag sack, and a fishing rod hooking your key
+      ctx.fillStyle = "#0B0D12"; ctx.beginPath(); ctx.arc(0, -57, 12.5, Math.PI, 0); ctx.fill(); ctx.fillRect(-13, -59, 26, 4);
+      ctx.fillStyle = "#1f2937"; ctx.fillRect(-13, -59, 26, 1.5);
+      ctx.strokeStyle = "#8b6d4a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, -34); ctx.lineTo(30, -70); ctx.stroke();
+      ctx.strokeStyle = "rgba(231,236,245,.7)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(30, -70); ctx.lineTo(36, -30 + Math.sin(t * 4) * 4); ctx.stroke();
+      ctx.fillStyle = "#F5B93A"; ctx.beginPath(); ctx.arc(36, -27 + Math.sin(t * 4) * 4, 3, 0, 7); ctx.fill(); ctx.fillRect(36, -28 + Math.sin(t * 4) * 4, 6, 2);
+    } else if (kind === "support"){ // headset + neat hair
+      ctx.fillStyle = "#111827"; roundRect(-11, -62, 22, 6, 3); ctx.fill();
+      ctx.strokeStyle = "#111827"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -55, 13, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, -52); ctx.quadraticCurveTo(12, -44, 4, -45); ctx.stroke(); ctx.fillStyle = "#111827"; ctx.fillRect(10, -56, 4, 7);
+    } else if (kind === "rugger"){ // cowboy hat
+      ctx.fillStyle = "#7c4a1e"; ctx.beginPath(); ctx.ellipse(0, -58, 19, 4, 0, 0, 7); ctx.fill(); roundRect(-9, -70, 18, 12, 4); ctx.fill(); ctx.fillStyle = "#F5B93A"; ctx.fillRect(-9, -61, 18, 2);
+    }
+    // bandit mask with glowing eyes
+    ctx.fillStyle = "#0B0D12"; ctx.fillRect(-12, -55, 24, 6);
+    var blink = Math.floor(t * 2 + f.x) % 9 === 0 ? 0.2 : 1;
+    ctx.fillStyle = "rgba(255,90,106," + blink + ")"; ctx.fillRect(-7, -53, 4, 2.5); ctx.fillRect(3, -53, 4, 2.5);
+    if (f.glasses){ ctx.strokeStyle = "#9AA3FF"; ctx.lineWidth = 1; ctx.strokeRect(-8.5, -54.5, 6, 4.5); ctx.strokeRect(2.5, -54.5, 6, 4.5); ctx.beginPath(); ctx.moveTo(-2.5, -52); ctx.lineTo(2.5, -52); ctx.stroke(); }
+    // smirk
+    ctx.strokeStyle = "#20242e"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-4, -46); ctx.quadraticCurveTo(1, -44, 5, -47.5); ctx.stroke();
+    // arm holding a phone/laptop
+    ctx.strokeStyle = "#3b3f4a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(10, -36); ctx.lineTo(17, -28); ctx.stroke();
+    ctx.fillStyle = "#11151d"; ctx.fillRect(15, -34, 9, 12); ctx.fillStyle = "#34D399"; ctx.fillRect(16.5, -32, 6, 1.5); ctx.fillRect(16.5, -29, 4, 1.5); ctx.fillRect(16.5, -26, 5, 1.5);
+    ctx.restore();
+    // health pips + name tag
+    for (var i = 0; i < f.maxHp; i++){ ctx.fillStyle = i < f.hp ? "#FF5A6A" : "rgba(255,255,255,.2)"; ctx.fillRect(x - f.maxHp * 4 + i * 8, gy - 82, 6, 3); }
+    ctx.fillStyle = "#FF5A6A"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(HACKERS[f.kind || "kiddie"].tag, x, gy - 86);
+    // speech bubble (smart talk)
+    var line = f.say || f.line;
+    if (line && f.y > run.camY + 70){
+      ctx.font = "bold 9px 'Share Tech Mono', monospace"; var tw = ctx.measureText(line).width + 12, bx = x - tw / 2, by = gy - 112;
+      ctx.fillStyle = "rgba(231,236,245,.94)"; roundRect(bx, by, tw, 16, 5); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - 4, by + 16); ctx.lineTo(x, by + 22); ctx.lineTo(x + 4, by + 16); ctx.fill();
+      ctx.fillStyle = "#0B1220"; ctx.textBaseline = "middle"; ctx.fillText(line, x, by + 8.5); ctx.textBaseline = "alphabetic";
+    }
+  }
   function drawDrop(f, x, y, t){
     // same parachute and crate for both; only the tag tells you which is real
-    var landed = y >= GY - 16;
+    var landed = !!f.landed;
     if (!landed){
       ctx.strokeStyle = "rgba(231,236,245,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 12, y - 10); ctx.lineTo(x - 22, y - 40); ctx.moveTo(x + 12, y - 10); ctx.lineTo(x + 22, y - 40); ctx.moveTo(x, y - 10); ctx.lineTo(x, y - 46); ctx.stroke();
       ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.arc(x, y - 40, 24, Math.PI, 0); ctx.fill();
@@ -792,30 +899,6 @@
     ctx.fillStyle = "#FDE68A"; ctx.fillText(f.txt, x, ty + 0.5);
     if (f.scan > 0) drawScan(f, x - tw / 2, x + tw / 2, ty - 7, ty + 7, "REAL OR FAKE?", 0.5);
   }
-  function drawMixer(m, t){
-    var cx = m.x - run.d + PX, cy = GY - 110;
-    if (cx < -160 || cx > W + 160) return;
-    ctx.save();
-    ctx.strokeStyle = "rgba(192,132,252,.5)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 50;
-    ctx.beginPath(); ctx.arc(cx, cy, 78, 0, 7); ctx.stroke(); ctx.lineDashOffset = t * 30; ctx.beginPath(); ctx.arc(cx, cy, 52, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    for (var k = 0; k < 14; k++){ var a2 = -t * 3 + k * 0.45, r2 = 10 + k * 3; ctx.fillStyle = "rgba(192,132,252," + (0.5 - k * 0.03) + ")"; ctx.beginPath(); ctx.arc(cx + Math.cos(a2) * r2, cy + Math.sin(a2) * r2, 2, 0, 7); ctx.fill(); }
-    ctx.fillStyle = "#C084FC"; ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("MIXER", cx, cy);
-    ctx.font = "8px 'Share Tech Mono', monospace"; ctx.fillText("find your coin", cx, cy + 12);
-    ctx.restore();
-    for (var i = 0; i < m.n; i++){
-      if (m.taken[i]) continue;
-      var a = run.t * m.spin + i * Math.PI * 2 / m.n, px = cx + Math.cos(a) * 78, py = cy + Math.sin(a) * 78;
-      if (i === m.traced){
-        ctx.save(); ctx.shadowColor = "#F5B93A"; ctx.shadowBlur = 16; ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(px, py, 15 + Math.sin(t * 8) * 2, 0, 7); ctx.stroke(); ctx.restore();
-        drawCoin(px, py, "btc", t, 11, true);
-        ctx.fillStyle = "#F5B93A"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("YOUR TX", px, py - 21);
-      } else {
-        ctx.save(); hexPath(px, py, 10, 1); ctx.fillStyle = "#4b4560"; ctx.fill(); ctx.strokeStyle = "rgba(231,236,245,.5)"; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.fillStyle = "#E7ECF5"; ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", px, py + 1); ctx.restore();
-      }
-    }
-  }
-
   function drawScan(f, x0, x1, y0, y1, label, total){
     if (!(f.scan > 0)) return;
     var p = 1 - f.scan / total, sx = x0 + (x1 - x0) * ((Math.sin(p * Math.PI * 3 - Math.PI / 2) + 1) / 2);
@@ -832,49 +915,6 @@
     ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.fillText(label, cx, cy + 22);
     ctx.restore();
   }
-
-  function drawGates(f, x, t){
-    var col = THREAT.poison.color;
-    function gate(y0, y1, a, lab){
-      ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 12;
-      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 4, y1); ctx.lineTo(x - 4, y0); ctx.lineTo(x + 26, y0); ctx.lineTo(x + 26, y1); ctx.stroke();
-      ctx.fillStyle = "rgba(79,209,255," + (0.08 + 0.05 * Math.sin(t * 6)) + ")"; ctx.fillRect(x - 4, y0, 30, y1 - y0);
-      ctx.restore();
-      // address plate
-      ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      var s1 = "0x" + a.a, s2 = a.m, s3 = "\u2026" + a.z, w1 = ctx.measureText(s1).width, w2 = ctx.measureText(s2).width, w3 = ctx.measureText(s3).width, tw = w1 + w2 + w3 + 6;
-      var px = x + 11 - tw / 2 - 6, py = y0 - 18;
-      ctx.fillStyle = "#08202b"; ctx.fillRect(px, py - 8, tw + 12, 16); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(px + .5, py - 7.5, tw + 11, 15);
-      ctx.textAlign = "left"; ctx.fillStyle = "#cfe9f5"; ctx.fillText(s1, px + 6, py);
-      ctx.fillStyle = "#FFE27A"; ctx.fillText(s2, px + 6 + w1 + 3, py); // the middle is where fakes differ
-      if (f.scan > 0){ ctx.strokeStyle = "rgba(255,226,122," + (0.55 + 0.45 * Math.sin(t * 40)) + ")"; ctx.lineWidth = 2; ctx.strokeRect(px + 6 + w1, py - 10, w2 + 6, 20); }
-      ctx.fillStyle = "#cfe9f5"; ctx.fillText(s3, px + 6 + w1 + w2 + 6, py);
-      ctx.fillStyle = col; ctx.font = "8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(lab, x + 11, y1 - 6);
-    }
-    gate(GY - 196, GY - 104, f.top, "JUMP");
-    gate(GY - 62, GY, f.bot, "RUN");
-    if (f.scan > 0){ // point at the middle chunk of both addresses
-    }
-  }
-
-  function drawAuras(t){
-    var cy = run.y - 28;
-    if (run.mega > 0){ // MEGA MAGNET: big gold dashed ring that spins, with a countdown arc
-      ctx.save(); ctx.strokeStyle = "rgba(245,185,58,.55)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 40;
-      ctx.beginPath(); ctx.arc(PX, cy, 190, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(PX, cy, 48, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (run.mega / 15)); ctx.stroke();
-      ctx.restore();
-    } else if (save.upg.magnet){ // COIN MAGNET upgrade: small faint dotted mint ring
-      ctx.save(); ctx.strokeStyle = "rgba(62,232,181,.18)"; ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
-      ctx.beginPath(); ctx.arc(PX, cy, 30 + save.upg.magnet * 22, 0, 7); ctx.stroke(); ctx.restore();
-    }
-    if (run.shield){ // FIREWALL SHIELD: solid indigo hexagon bubble
-      ctx.save(); ctx.shadowColor = "#818CF8"; ctx.shadowBlur = 14; ctx.strokeStyle = "rgba(154,163,255,.95)"; ctx.lineWidth = 2.5;
-      hexPath(PX, cy, 38, 1); ctx.stroke(); ctx.fillStyle = "rgba(129,140,248,.12)"; ctx.fill(); ctx.restore();
-    }
-  }
-
-  // each junk obstacle gets its own shape (the hit box is still the same rectangle)
   function drawJunk(o, sx, world, t){
     var y = GY - o.h, w = o.w, h = o.h, lab = o.lab || "SPAM", acc = WORLDS[world].accent;
     ctx.save();
@@ -906,21 +946,10 @@
     ctx.fillStyle = { SPAM: "#F5B93A", SCAM: "#3EE8B5", PONZI: "#C084FC", EXPLOIT: "#FF5A6A" }[lab]; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillText(lab, sx + w / 2, y - (lab === "SCAM" ? 12 : lab === "PONZI" ? 10 : 5));
   }
-
-  function drawFinish(d, t){
-    var sx = lv.length - d + PX;
-    if (sx > W + 40) return;
-    ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 20;
-    ctx.fillStyle = "rgba(52,211,153,.18)"; ctx.fillRect(sx, 40, 12, GY - 40);
-    ctx.fillStyle = "#34D399"; ctx.fillRect(sx + 4, 40, 4, GY - 40);
-    ctx.restore();
-    ctx.fillStyle = "#34D399"; ctx.font = "bold 13px 'Orbitron', sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("BLOCK CONFIRMED", sx + 6, 32);
-  }
-
-  function drawRobot(x, y, t, slideP, blink, cosOverride){
+  function drawRobot(x, y, t, slideP, blink, cosOverride, hatO, accO){
     if (blink && Math.floor(t * 12) % 2) return;
-    var C = cosOverride || costume();
+    var C0 = cosOverride || costume(), hatId = hatO || save.hat || "auto", accId = accO || save.acc || "none";
+    var C = Object.assign({}, C0, { hat: hatId === "auto" ? C0.hat : hatId });
     ctx.save(); ctx.translate(x, y);
     if (slideP){
       ctx.fillStyle = C.main; roundRect(-22, -24, 44, 22, 6); ctx.fill();
@@ -977,13 +1006,58 @@
     ctx.fillStyle = C.body === "ninja" ? "#FF5A6A" : C.body === "armor" ? "#FDE68A" : "#34D399"; ctx.fillRect(1, -52, 6, 4);
     if (C.body === "suit"){ ctx.strokeStyle = "#9AA3FF"; ctx.lineWidth = 1; ctx.strokeRect(-7.5, -53.5, 16, 7); } // glasses
     drawHat(C, 0, -58, 1, t);
+    drawAcc(accId, t, C);
     // arm
     ctx.strokeStyle = C.body === "ninja" ? "#2a3140" : "#8fa0bd"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-10, -36); ctx.lineTo(-16 - (air ? 4 : run2 * 4), -26); ctx.stroke();
     ctx.restore();
   }
+  function drawAcc(id, t, C){
+    if (id === "sunglasses"){ ctx.fillStyle = "#05070c"; roundRect(-9, -55, 20, 8, 3); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.5)"; ctx.fillRect(-6, -54, 4, 1.5); ctx.fillRect(4, -54, 4, 1.5); }
+    else if (id === "scarf"){ ctx.fillStyle = "#E0405A"; roundRect(-13, -45, 26, 5, 2); ctx.fill(); var fl = Math.sin(t * 12) * 3; ctx.beginPath(); ctx.moveTo(-10, -42); ctx.lineTo(-26, -40 + fl); ctx.lineTo(-25, -35 + fl); ctx.lineTo(-9, -38); ctx.fill(); }
+    else if (id === "bowtie"){ ctx.fillStyle = "#F5B93A"; ctx.beginPath(); ctx.moveTo(0, -42); ctx.lineTo(-6, -45); ctx.lineTo(-6, -39); ctx.closePath(); ctx.moveTo(0, -42); ctx.lineTo(6, -45); ctx.lineTo(6, -39); ctx.closePath(); ctx.fill(); }
+    else if (id === "magnifier"){ // held in the back hand
+      ctx.strokeStyle = "#a0763a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-17, -25); ctx.lineTo(-21, -19); ctx.stroke();
+      ctx.strokeStyle = "#cfd8e8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-15, -30, 6, 0, 7); ctx.stroke();
+      ctx.fillStyle = "rgba(154,220,255,.35)"; ctx.fill(); }
+  }
+  function drawPet(id, x, y, t, k){
+    if (!id || id === "none") return;
+    k = k || 1; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+    var hop = Math.abs(Math.sin(t * 9)) * 4;
+    if (id === "cat" || id === "dog"){
+      var body = id === "cat" ? "#F59E0B" : "#9a6a3a", dark = id === "cat" ? "#c2780a" : "#6e4a28";
+      ctx.translate(0, -hop);
+      ctx.strokeStyle = body; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); if (id === "cat"){ ctx.moveTo(-9, -10); ctx.quadraticCurveTo(-18, -14, -15, -24); } else { var wag = Math.sin(t * 20) * 4; ctx.moveTo(-9, -10); ctx.lineTo(-16, -16 + wag); } ctx.stroke();
+      ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(0, -8, 10, 6, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(9, -15, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = dark; if (id === "cat"){ ctx.beginPath(); ctx.moveTo(5, -19); ctx.lineTo(6, -25); ctx.lineTo(9, -20); ctx.moveTo(10, -20); ctx.lineTo(13, -25); ctx.lineTo(14, -18); ctx.fill(); } else { ctx.beginPath(); ctx.ellipse(6, -14, 2.5, 5, 0.3, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "#0B1220"; ctx.fillRect(10, -17, 2, 2); ctx.fillRect(14, -14, 2, 1.5);
+      ctx.strokeStyle = dark; ctx.lineWidth = 2.5; var lg = Math.sin(t * 18) * 3; ctx.beginPath(); ctx.moveTo(-6, -4); ctx.lineTo(-6 + lg, 0); ctx.moveTo(6, -4); ctx.lineTo(6 - lg, 0); ctx.stroke();
+    } else if (id === "owl" || id === "phoenix"){
+      var fy = -48 + Math.sin(t * 4) * 5, flap = Math.sin(t * 16) * 6; ctx.translate(0, fy);
+      if (id === "phoenix"){ for (var f2 = 0; f2 < 4; f2++){ ctx.fillStyle = ["#FDE68A", "#FB923C", "#F43F5E", "#FB923C"][f2]; ctx.beginPath(); ctx.moveTo(-6, 2); ctx.quadraticCurveTo(-18 - f2 * 4, 6 + Math.sin(t * 10 + f2) * 4, -24 - f2 * 3, 10 + f2 * 2); ctx.lineTo(-6, 6); ctx.fill(); } }
+      ctx.fillStyle = id === "owl" ? "#8b6d4a" : "#F97316"; ctx.beginPath(); ctx.ellipse(0, 0, 9, 11, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-8, -2); ctx.lineTo(-18, -2 - flap); ctx.lineTo(-7, 6); ctx.moveTo(8, -2); ctx.lineTo(18, -2 - flap); ctx.lineTo(7, 6); ctx.fill();
+      if (id === "owl"){ ctx.fillStyle = "#f5f0e6"; ctx.beginPath(); ctx.arc(-3.5, -4, 3.5, 0, 7); ctx.arc(3.5, -4, 3.5, 0, 7); ctx.fill(); ctx.fillStyle = "#0B1220"; ctx.beginPath(); ctx.arc(-3, -4, 1.6, 0, 7); ctx.arc(4, -4, 1.6, 0, 7); ctx.fill(); ctx.fillStyle = "#F5B93A"; ctx.beginPath(); ctx.moveTo(0, -1); ctx.lineTo(-1.5, 2); ctx.lineTo(1.5, 2); ctx.fill(); }
+      else { ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(3, -5, 2, 0, 7); ctx.fill(); ctx.fillStyle = "#0B1220"; ctx.fillRect(3, -6, 1.5, 1.5); }
+    } else if (id === "drone"){
+      ctx.translate(0, -52 + Math.sin(t * 5) * 4);
+      ctx.fillStyle = "#2a3550"; roundRect(-9, -4, 18, 8, 3); ctx.fill(); ctx.strokeStyle = "#8fa0bd"; ctx.lineWidth = 2;
+      var pr = Math.cos(t * 40) * 6; ctx.beginPath(); ctx.moveTo(-11 - pr, -7); ctx.lineTo(-11 + pr, -7); ctx.moveTo(11 - pr, -7); ctx.lineTo(11 + pr, -7); ctx.stroke();
+      ctx.fillStyle = Math.floor(t * 3) % 2 ? "#34D399" : "#9AA3FF"; ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, 7); ctx.fill();
+      ctx.fillStyle = "#34D399"; ctx.font = "bold 5px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("JOC", 0, 7.5);
+    }
+    ctx.restore();
+  }
   function drawHat(C, hx, hy, k, t){
     ctx.save(); ctx.translate(hx, hy); ctx.scale(k, k);
-    if (C.hat === "fedora"){
+    if (C.hat === "cap"){ ctx.fillStyle = "#2563EB"; ctx.beginPath(); ctx.arc(0, 1, 11.5, Math.PI, 0); ctx.fill(); ctx.fillRect(4, -1, 15, 3); ctx.fillStyle = "#fff"; ctx.font = "bold 6px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("JOC", -2, -3); }
+    else if (C.hat === "beanie"){ ctx.fillStyle = "#16a34a"; ctx.beginPath(); ctx.arc(0, 2, 12, Math.PI, 0); ctx.fill(); ctx.fillStyle = "#15803d"; ctx.fillRect(-12, -1, 24, 4); ctx.fillStyle = "#bbf7d0"; ctx.beginPath(); ctx.arc(0, -11, 3, 0, 7); ctx.fill(); }
+    else if (C.hat === "headphones"){ ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 4, 13, Math.PI, 0); ctx.stroke(); ctx.fillStyle = "#9AA3FF"; roundRect(-16, 1, 6, 11, 2); ctx.fill(); roundRect(10, 1, 6, 11, 2); ctx.fill(); }
+    else if (C.hat === "tophat"){ ctx.fillStyle = "#111827"; ctx.beginPath(); ctx.ellipse(0, 0, 16, 3, 0, 0, 7); ctx.fill(); ctx.fillRect(-9, -18, 18, 18); ctx.fillStyle = "#C084FC"; ctx.fillRect(-9, -5, 18, 3); }
+    else if (C.hat === "crown"){ ctx.fillStyle = "#F5B93A"; ctx.beginPath(); ctx.moveTo(-11, 0); ctx.lineTo(-11, -10); ctx.lineTo(-5, -4); ctx.lineTo(0, -12); ctx.lineTo(5, -4); ctx.lineTo(11, -10); ctx.lineTo(11, 0); ctx.fill(); ctx.fillStyle = "#34D399"; ctx.beginPath(); ctx.arc(0, -4, 2, 0, 7); ctx.fill(); }
+    else if (C.hat === "fedora"){
       ctx.fillStyle = C.dark; ctx.beginPath(); ctx.ellipse(0, 0, 17, 3.5, 0, 0, 7); ctx.fill(); roundRect(-10, -10, 20, 11, 4); ctx.fill();
       ctx.fillStyle = C.trim; ctx.fillRect(-10, -3, 20, 2.5);
     } else if (C.hat === "hood"){
@@ -1002,135 +1076,346 @@
     ctx.restore();
   }
   function roundRect(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function heart(x, y, r, full){
+    ctx.beginPath(); ctx.moveTo(x, y + r * 0.9);
+    ctx.bezierCurveTo(x - r * 1.4, y - r * 0.1, x - r * 0.7, y - r * 1.2, x, y - r * 0.4);
+    ctx.bezierCurveTo(x + r * 0.7, y - r * 1.2, x + r * 1.4, y - r * 0.1, x, y + r * 0.9);
+    if (full){ ctx.fillStyle = "#FF5A6A"; ctx.fill(); } else { ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.2; ctx.stroke(); }
+  }
+
+
+  function drawTowerBG(world, t){
+    var Wd = WORLDS[world], g = ctx.createLinearGradient(0, 0, 0, SH);
+    g.addColorStop(0, Wd.bg[0]); g.addColorStop(1, Wd.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);
+    var s = -run.camY * 0.3;
+    ctx.strokeStyle = "rgba(255,255,255,.03)"; ctx.lineWidth = 1; ctx.beginPath();
+    for (var gx = 0; gx < SW; gx += 36){ ctx.moveTo(gx, 0); ctx.lineTo(gx, SH); }
+    for (var gy = (s % 36); gy < SH; gy += 36){ ctx.moveTo(0, gy); ctx.lineTo(SW, gy); } ctx.stroke();
+    // the world's scenery, stacked like floors of a tower, sliding down slowly as you climb
+    var t0 = Math.floor((s - 360) / 360), t1 = Math.floor((s + SH) / 360) + 1;
+    for (var ti = t0; ti <= t1; ti++){
+      var top = SH - 360 * (ti + 1) + s;
+      if (top > SH || top < -360) continue;
+      ctx.save(); ctx.translate(0, top); ctx.globalAlpha = 0.85; (BG[world] || BG[0])(Wd, ti * 913 + 400, t); ctx.globalAlpha = 1; ctx.restore();
+    }
+  }
+  // platform colours: light tiles so they stand out on every world background
+  var TILE_STYLES = {
+    ice:   { body: "#9fd3f5", top: "#e8f6ff", under: "#6fa9d6", seam: "rgba(255,255,255,.55)", plank: "#a9c8e0" },
+    white: { body: "#e3e9f2", top: "#ffffff", under: "#aab6c8", seam: "rgba(120,135,160,.45)", plank: "#cfd8e4" },
+    mint:  { body: "#bff3e0", top: "#effffa", under: "#7fd3b6", seam: "rgba(255,255,255,.6)", plank: "#b5e6d4" },
+    lavender: { body: "#d4ccff", top: "#f3f0ff", under: "#a99ce8", seam: "rgba(255,255,255,.6)", plank: "#cbc3f5" },
+    sky:   { body: "#a5f0ff", top: "#ecfdff", under: "#5fcde6", seam: "rgba(255,255,255,.6)", plank: "#b0e8f5" },
+    pearl: { body: "#eef3fb", top: "#ffffff", under: "#c3d3ea", seam: "rgba(150,175,210,.5)", plank: "#dfe7f2" },
+    lemon: { body: "#fff1a8", top: "#fffbe0", under: "#e6cf5c", seam: "rgba(255,255,255,.6)", plank: "#f5e9a8" }
+  };
+  function hueTile(h){ return { body: "hsl(" + h + ",80%,80%)", top: "hsl(" + h + ",90%,94%)", under: "hsl(" + h + ",55%,62%)", seam: "rgba(255,255,255,.55)", plank: "hsl(" + h + ",60%,78%)" }; }
+  // mixed palette: every tile gets one of these solid colours
+  var TILE_MIX = ["#eef2f7", "#9fd8ff", "#2fae6a", "#9a6a3c", "#9b6bf2", "#c2185b", "#2dd4bf", "#f59e0b", "#5b8def"];
+  function shade(hex, f){ var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+    function c(v){ return Math.round(f >= 0 ? v + (255 - v) * f : v * (1 + f)); } return "rgb(" + c(r) + "," + c(g) + "," + c(b) + ")"; }
+  var mixCache = {};
+  function mixTile(i){ if (!mixCache[i]){ var h = TILE_MIX[i]; mixCache[i] = { body: h, top: shade(h, 0.55), under: shade(h, -0.35), seam: "rgba(255,255,255,.35)", plank: shade(h, 0.2) }; } return mixCache[i]; }
+  // one calm tile colour per world
+  var WORLD_TILE = ["#eef2f7", "#9fd8ff", "#9a6a3c", "#9b6bf2", "#f59e0b", "#5b8def", "#2fae6a", "#c2185b", "#2dd4bf", "#f3e3b0"];
+  var worldTileCache = {};
+  function tileStyle(p){
+    var k = window.__tile || "world1";
+    if (k === "world1"){ var wi = lv ? lv.world : 0; if (!worldTileCache[wi]){ var h = WORLD_TILE[wi]; worldTileCache[wi] = { body: h, top: shade(h, 0.55), under: shade(h, -0.35), seam: "rgba(255,255,255,.3)", plank: shade(h, 0.15) }; } return worldTileCache[wi]; }
+    if (k === "mix" || k === "mixflow"){ var idx = p ? (p.floor * 5 + Math.round(p.x0 / 40)) : 0; if (k === "mixflow" && run) idx += Math.floor(run.t / 2); return mixTile(((idx % TILE_MIX.length) + TILE_MIX.length) % TILE_MIX.length); }
+    if (k === "rainbow") return hueTile(((p ? p.floor : 0) * 37) % 360);                    // every floor a different colour
+    if (k === "world") return hueTile([200, 235, 175, 270, 45, 195, 140, 330, 0, 50][lv ? lv.world : 0]); // a light colour per world
+    if (k === "cycle") return hueTile(((p ? p.floor : 0) * 20 + (run ? run.t : 0) * 40) % 360); // colours keep flowing
+    return TILE_STYLES[k];
+  }
+  function drawPlat(p, t){
+    var x0 = p.x0 + p.dx, x1 = p.x1 + p.dx, y = p.y, Wd = WORLDS[lv.world], on = solid(p);
+    if (p.gone){
+      if (p.kind === "rug"){ var pull = Math.min(1, p.tm * 2); ctx.fillStyle = "#7a2335"; ctx.globalAlpha = 1 - pull; ctx.fillRect(x0 + pull * 120, y - 2, (x1 - x0) * (1 - pull * 0.5), 7); ctx.globalAlpha = 1; p.tm += 1 / 60; }
+      return;
+    }
+    if (p.bonus && !p.bonusTaken){ var ga = 0.25 + 0.2 * Math.sin(t * 2.5 + p.floor); ctx.save(); ctx.shadowColor = "#FDE68A"; ctx.shadowBlur = 16; ctx.fillStyle = "rgba(253,230,138," + ga + ")"; ctx.fillRect(x0 - 2, y - 2, x1 - x0 + 4, 10); ctx.restore();
+      ctx.fillStyle = "rgba(253,230,138," + (0.55 + 0.3 * Math.sin(t * 2.5 + p.floor)) + ")"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("\u2726", (x0 + x1) / 2, y - 8 + Math.sin(t * 2) * 2); }
+    if (p.alertT > 0){ var aa = Math.min(1, p.alertT / 0.6) * (0.22 + 0.12 * Math.sin(t * 6)); ctx.save(); ctx.shadowColor = "#FF5A6A"; ctx.shadowBlur = 14; ctx.fillStyle = "rgba(255,90,106," + aa + ")"; ctx.fillRect(x0 - 2, y - 2, x1 - x0 + 4, 10); ctx.restore(); }
+    ctx.globalAlpha = on ? 1 : 0.18 + 0.1 * Math.random();
+    var shake = p.tm > 0 ? (Math.random() - 0.5) * 3 : 0;
+    if (p.kind === "rug"){
+      ctx.fillStyle = "#9b2c45"; ctx.fillRect(x0 + shake, y, x1 - x0, 6); ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.strokeRect(x0 + 3, y + 1.5, x1 - x0 - 6, 3); ctx.setLineDash([]);
+      ctx.fillStyle = "#FF8FA3"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("RUG", (x0 + x1) / 2, y + 16);
+    } else if (p.kind === "tx"){
+      for (var pk = x0; pk < x1 - 2; pk += 18){ ctx.fillStyle = tileStyle(p).plank; ctx.fillRect(pk + shake, y, Math.min(16, x1 - pk), 6); }
+      ctx.fillStyle = p.tm > 0 ? "#FF5A6A" : "#FBBF24"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(p.tm > 0 ? "FAILING..." : "PENDING", (x0 + x1) / 2, y + 16);
+    } else {
+      var TS = tileStyle(p);
+      // slim tile: 6px body, light top edge, darker underside
+      ctx.fillStyle = p.ice ? "#bfe3f5" : TS.body; roundRect(x0, y, x1 - x0, 6, 2); ctx.fill();
+      ctx.fillStyle = TS.under; ctx.fillRect(x0 + 1, y + 4.5, x1 - x0 - 2, 1.5);
+      ctx.fillStyle = p.ice ? "#ffffff" : TS.top; ctx.fillRect(x0 + 1, y, x1 - x0 - 2, 1.5);
+      ctx.fillStyle = TS.seam; for (var lx = x0 + 20; lx < x1 - 6; lx += 24) ctx.fillRect(lx, y + 1.5, 1, 3);
+      if (p.ice){ ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(x0 + 6, y + 2, 10, 1); ctx.fillRect(x1 - 26, y + 2, 14, 1); }
+    }
+    if (p.move){ if (lv.world === 2){ ctx.strokeStyle = "rgba(45,212,191,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + 8, y); ctx.lineTo(x0 + 8, y - 30); ctx.moveTo(x1 - 8, y); ctx.lineTo(x1 - 8, y - 30); ctx.stroke(); } ctx.fillStyle = lv.world === 2 ? "#2DD4BF" : "rgba(231,236,245,.55)"; ctx.font = "bold 7px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(lv.world === 2 ? "RELAYER" : "\u25C0 \u25B6", (x0 + x1) / 2, y + 15); }
+    if (p.apy){ ctx.fillStyle = "#FBBF24"; var cx = (x0 + x1) / 2;
+      for (var ch = 0; ch < 3; ch++){ var cy0 = y - 6 - ch * 7 - ((t * 20) % 7); ctx.beginPath(); ctx.moveTo(cx - 14, cy0); ctx.lineTo(cx, cy0 - 6); ctx.lineTo(cx + 14, cy0); ctx.lineTo(cx + 14, cy0 + 2); ctx.lineTo(cx, cy0 - 4); ctx.lineTo(cx - 14, cy0 + 2); ctx.fill(); }
+      ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("APY", cx, y + 15); }
+    if (p.full){
+      ctx.fillStyle = p.top ? "#34D399" : "rgba(231,236,245,.55)"; ctx.font = "bold " + (p.top ? 12 : 9) + "px 'Share Tech Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText(p.top ? "\u25B2 BLOCK " + lv.level + " \u00B7 CONFIRM HERE" : p.floor === 0 ? "GENESIS" : "FLOOR " + p.floor, VW / 2, y + 18);
+      if (p.top){ ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 20; ctx.fillStyle = "rgba(52,211,153,.35)"; ctx.fillRect(0, y - 3, VW, 3); ctx.restore(); }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawBeam(b, t){
+    var on = beamOn(b), warn = beamWarn(b), bx0 = b.side ? VW - b.len : 0, bx1 = b.side ? VW : b.len, bot = b.side ? VW - 12 : 12;
+    ctx.fillStyle = "#2a1608"; roundRect(bot - 12, b.y - 9, 24, 18, 5); ctx.fill(); ctx.strokeStyle = "#FF8A3D"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "#FF8A3D"; ctx.beginPath(); ctx.arc(bot, b.y, 3.5, 0, 7); ctx.fill();
+    ctx.font = "bold 7px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("MEV", bot, b.y - 12);
+    if (on){ ctx.save(); ctx.shadowColor = "#FF8A3D"; ctx.shadowBlur = 14; ctx.fillStyle = "rgba(255,138,61,.45)"; ctx.fillRect(bx0, b.y - 4, bx1 - bx0, 8); ctx.fillStyle = "#FFD2B0"; ctx.fillRect(bx0, b.y - 1, bx1 - bx0, 2); ctx.restore(); }
+    else if (warn){ ctx.strokeStyle = "rgba(255,138,61," + (0.4 + 0.4 * Math.sin(t * 30)) + ")"; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(bx0, b.y); ctx.lineTo(bx1, b.y); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  function drawGatePlates(f, t){
+    [[f.pL, f.left], [f.pR, f.right]].forEach(function(pr){
+      var p = pr[0], a = pr[1]; if (!p) return;
+      var cx = (p.x0 + p.x1) / 2, py = p.y - 26;
+      ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+      var s1 = "0x" + a.a + " ", s3 = " \u2026" + a.z, w1 = ctx.measureText(s1).width, w2 = ctx.measureText(a.m).width, w3 = ctx.measureText(s3).width, tw = w1 + w2 + w3;
+      var px = cx - tw / 2;
+      ctx.fillStyle = "#08202b"; ctx.fillRect(px - 6, py - 9, tw + 12, 18); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 1; ctx.strokeRect(px - 5.5, py - 8.5, tw + 11, 17);
+      ctx.fillStyle = "#cfe9f5"; ctx.fillText(s1, px, py); ctx.fillStyle = "#FFE27A"; ctx.fillText(a.m, px + w1, py); ctx.fillStyle = "#cfe9f5"; ctx.fillText(s3, px + w1 + w2, py);
+      if (f.scan > 0){ ctx.strokeStyle = "rgba(255,226,122," + (0.55 + 0.45 * Math.sin(t * 40)) + ")"; ctx.lineWidth = 2; ctx.strokeRect(px + w1 - 3, py - 10, w2 + 6, 20); }
+      ctx.save(); ctx.shadowColor = "#4FD1FF"; ctx.shadowBlur = 10; ctx.strokeStyle = "rgba(79,209,255,.6)"; ctx.lineWidth = 2; ctx.strokeRect(p.x0 + 2, p.y - 46, p.x1 - p.x0 - 4, 46); ctx.restore();
+      ctx.textBaseline = "alphabetic";
+    });
+  }
+  function drawSandwich(f, t){
+    var p = f.plat, x0 = p.x0 + p.dx, x1 = p.x1 + p.dx, cx = (x0 + x1) / 2;
+    ctx.save(); ctx.shadowColor = f.botDead ? "#34D399" : "#FB923C"; ctx.shadowBlur = 10; ctx.fillStyle = f.botDead ? "rgba(52,211,153,.35)" : "rgba(251,146,60,.3)"; ctx.fillRect(x0, p.y - 4, x1 - x0, 4); ctx.restore();
+    ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var lab = f.botDead ? "SWAP PROTECTED \u2713" : "YOUR SWAP: " + f.amt + " SOL \u2192 ETH", tw = ctx.measureText(lab).width + 12;
+    ctx.fillStyle = "rgba(11,18,32,.92)"; ctx.fillRect(cx - tw / 2, p.y - 24, tw, 15); ctx.strokeStyle = f.botDead ? "#34D399" : "#FB923C"; ctx.lineWidth = 1; ctx.strokeRect(cx - tw / 2 + .5, p.y - 23.5, tw - 1, 14);
+    ctx.fillStyle = f.botDead ? "#34D399" : "#FDBA74"; ctx.fillText(lab, cx, p.y - 16); ctx.textBaseline = "alphabetic";
+    if (f.botDead) return;
+    var bx = f.x, by = f.y; ctx.save(); ctx.translate(bx, by);
+    ctx.strokeStyle = "rgba(251,146,60,.5)"; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(0, 52); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = f.hurtT > 0 ? "#fff" : "#2a1608"; roundRect(-13, -10, 26, 24, 6); ctx.fill(); ctx.strokeStyle = "#FB923C"; ctx.lineWidth = 1.5; ctx.stroke();
+    if (f.hurtT > 0) f.hurtT -= 1 / 60;
+    ctx.fillStyle = "#0B0D12"; ctx.fillRect(-10, -5, 20, 6); ctx.fillStyle = "#FB923C"; ctx.fillRect(-7, -3.5, 4, 2.5); ctx.fillRect(3, -3.5, 4, 2.5);
+    ctx.fillStyle = "#f5f5f5"; ctx.beginPath(); ctx.arc(-6, -15, 6, 0, 7); ctx.arc(0, -18, 7, 0, 7); ctx.arc(6, -15, 6, 0, 7); ctx.fill(); ctx.fillRect(-9, -13, 18, 4);
+    var bob = Math.sin(t * 6) * 3;
+    [[-24, -2 + bob], [24, -2 - bob]].forEach(function(p2){ ctx.fillStyle = "#E8B76A"; roundRect(p2[0] - 9, p2[1] - 5, 18, 10, 4); ctx.fill(); ctx.fillStyle = "#c8913e"; ctx.fillRect(p2[0] - 7, p2[1] + 2, 14, 2); });
+    var pr = Math.cos(t * 40) * 8; ctx.strokeStyle = "#8fa0bd"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-pr, -26); ctx.lineTo(pr, -26); ctx.stroke();
+    ctx.restore();
+    for (var i = 0; i < f.maxHp; i++){ ctx.fillStyle = i < f.hp ? "#FB923C" : "rgba(255,255,255,.2)"; ctx.fillRect(bx - f.maxHp * 4 + i * 8, by - 40, 6, 3); }
+    ctx.fillStyle = "#FB923C"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("SANDWICH BOT", bx, by - 44);
+    var ln = "front-running you \uD83E\uDD6A"; var tw2 = ctx.measureText(ln).width + 12;
+    ctx.fillStyle = "rgba(231,236,245,.94)"; roundRect(bx - tw2 / 2, by - 70, tw2, 16, 5); ctx.fill(); ctx.fillStyle = "#0B1220"; ctx.textBaseline = "middle"; ctx.fillText(ln, bx, by - 61.5); ctx.textBaseline = "alphabetic";
+  }
+  function drawSandwichHit(){
+    if (!run.sand) return;
+    var p = Math.min(1, run.sand.t / 0.35), out = run.sand.t > 0.8 ? (run.sand.t - 0.8) / 0.3 : 0, a = 1 - out, px = clamp(run.x, 50, VW - 50);
+    var cy = run.y - 28, topY = cy - 160 + (114) * p, botY = cy + 120 - 98 * p;
+    ctx.save(); ctx.globalAlpha = Math.max(0, a);
+    function slice(y0, lab){ ctx.fillStyle = "#E8B76A"; roundRect(px - 44, y0, 88, 22, 10); ctx.fill(); ctx.fillStyle = "#c8913e"; ctx.fillRect(px - 38, y0 + 15, 76, 3);
+      ctx.fillStyle = "#3a2410"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(lab, px, y0 + 8); }
+    slice(topY, "BOT BUYS FIRST \u2191"); slice(botY, "BOT SELLS AFTER \u2193");
+    if (p >= 1){ ctx.fillStyle = "#FB923C"; ctx.font = "bold 16px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("\uD83E\uDD6A SANDWICHED!", VW / 2, cy - 90); ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.fillStyle = "#FDBA74"; ctx.fillText("you got the worse price", VW / 2, cy - 74); }
+    ctx.restore(); ctx.textBaseline = "alphabetic";
+  }
+  function drawMixer(m, t){
+    ctx.save();
+    ctx.strokeStyle = "rgba(192,132,252,.5)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 50;
+    ctx.beginPath(); ctx.ellipse(m.x, m.y, 72, 30, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#C084FC"; ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("MIXER", m.x, m.y - 4);
+    ctx.font = "8px 'Share Tech Mono', monospace"; ctx.fillText("find YOUR TX", m.x, m.y + 8);
+    ctx.restore();
+    for (var i = 0; i < m.n; i++){
+      if (m.taken[i]) continue;
+      var a = run.t * m.spin + i * Math.PI * 2 / m.n, px = m.x + Math.cos(a) * 72, py = m.y + Math.sin(a) * 30;
+      if (i === m.traced){
+        ctx.save(); ctx.shadowColor = "#F5B93A"; ctx.shadowBlur = 16; ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(px, py, 14 + Math.sin(t * 8) * 2, 0, 7); ctx.stroke(); ctx.restore();
+        drawCoin(px, py, "btc", t, 10, true);
+        ctx.fillStyle = "#F5B93A"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("YOUR TX", px, py - 19);
+      } else {
+        ctx.save(); hexPath(px, py, 9, 1); ctx.fillStyle = "#4b4560"; ctx.fill(); ctx.strokeStyle = "rgba(231,236,245,.5)"; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = "#E7ECF5"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", px, py + 1); ctx.restore();
+      }
+    }
+  }
+  function drawAuras(t){
+    var cy = run.y - 28, cx = run.x;
+    if (run.mega > 0){
+      ctx.save(); ctx.strokeStyle = "rgba(245,185,58,.55)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.lineDashOffset = -t * 40;
+      ctx.beginPath(); ctx.arc(cx, cy, 190, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, 46, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (run.mega / 15)); ctx.stroke(); ctx.restore();
+    } else if (save.upg.magnet){
+      ctx.save(); ctx.strokeStyle = "rgba(62,232,181,.18)"; ctx.lineWidth = 1; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.arc(cx, cy, 30 + save.upg.magnet * 22, 0, 7); ctx.stroke(); ctx.restore();
+    }
+    if (run.shield){ ctx.save(); ctx.shadowColor = "#818CF8"; ctx.shadowBlur = 14; ctx.strokeStyle = "rgba(154,163,255,.95)"; ctx.lineWidth = 2.5; hexPath(cx, cy, 38, 1); ctx.stroke(); ctx.fillStyle = "rgba(129,140,248,.12)"; ctx.fill(); ctx.restore(); }
+    if (run.jet){ ctx.fillStyle = "#64748b"; roundRect(cx - (run.face > 0 ? 22 : -14), run.y - 46, 8, 18, 3); ctx.fill(); ctx.fillStyle = "#FB923C"; ctx.fillRect(cx - (run.face > 0 ? 21 : -15), run.y - 28, 6, 3); }
+  }
+
+  function drawFrame(){
+    var t = run.t, sh = run.shake > 0 ? run.shake * 16 : 0;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    drawTowerBG(lv.world, t);
+    // the shaft
+    var ox = offX / scale + (Math.random() - 0.5) * sh, oy = (Math.random() - 0.5) * sh;
+    ctx.setTransform(scale, 0, 0, scale, ox * scale, oy * scale);
+    ctx.fillStyle = "rgba(4,7,14,.45)"; ctx.fillRect(0, 0, VW, VH);
+    var acc = WORLDS[lv.world].accent;
+    ctx.fillStyle = acc; ctx.globalAlpha = 0.5; ctx.fillRect(-2, 0, 2, VH); ctx.fillRect(VW, 0, 2, VH); ctx.globalAlpha = 1;
+    ctx.save(); ctx.translate(0, -run.camY);
+    var top = run.camY - 60, bot = run.camY + VH + 60;
+    lv.beams.forEach(function(b){ if (b.y > top && b.y < bot) drawBeam(b, t); });
+    lv.plats.forEach(function(p){ if (p.y > top && p.y < bot + 30) drawPlat(p, t); });
+    lv.obs.forEach(function(o){ if (o.y > top && o.y < bot + 40){ ctx.save(); ctx.translate(0, o.y - GY); drawJunk(o, o.x, lv.world, t); ctx.restore(); } });
+    lv.mixers.forEach(function(m){ if (m.y > top - 60 && m.y < bot + 60) drawMixer(m, t); });
+    for (var c = 0; c < lv.coins.length; c++){ var k = lv.coins[c]; if (k.taken || k.py < top || k.py > bot) continue; drawCoin(k.px, k.py, k.k, t); }
+    run.foes.forEach(function(f){ if (f.gate) drawGatePlates(f, t); });
+    drawAuras(t);
+    drawPet(save.pet, run.x - run.face * 30, run.y, t);
+    if (run.fallAnim){ // tumble down off the bottom of the screen
+      var ft = run.fallAnim.t, fy = run.camY + VH - 60 - 300 * ft + 480 * ft * ft, fxx = run.fallAnim.x + Math.sin(ft * 9) * 6;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - ft / 1.15); ctx.translate(fxx, fy - 28); ctx.rotate(ft * 9); ctx.translate(-fxx, -(fy - 28));
+      drawRobot(fxx, fy, t, false, false); ctx.restore();
+      for (var st = 0; st < 3; st++){ var sa = t * 6 + st * 2.1; ctx.fillStyle = "#FDE68A"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText("\u2605", fxx + Math.cos(sa) * 22, fy - 70 + Math.sin(sa) * 8); }
+    } else {
+    if (run.beamIn > 0){ var ba = run.beamIn / 0.6; ctx.save(); ctx.globalAlpha = ba; var bgr = ctx.createLinearGradient(0, run.camY, 0, run.y); bgr.addColorStop(0, "rgba(52,211,153,0)"); bgr.addColorStop(1, "rgba(52,211,153,.55)");
+      ctx.fillStyle = bgr; ctx.fillRect(run.x - 16 * ba - 4, run.camY, 32 * ba + 8, run.y - run.camY); ctx.restore(); }
+    drawRobot(run.x, run.y, t, false, run.inv > 0 && !(run.beamIn > 0));
+    var fc = run.face;
+    if (!(run.inv > 0 && Math.floor(t * 12) % 2)){ ctx.fillStyle = "#8fa0bd"; ctx.fillRect(run.x + (fc > 0 ? 8 : -20), run.y - 35, 12, 6); ctx.fillStyle = "#34D399"; ctx.fillRect(run.x + (fc > 0 ? 18 : -21), run.y - 34, 3, 4); }
+    if (run.flash > 0){ ctx.fillStyle = "rgba(52,211,153,.9)"; ctx.beginPath(); ctx.arc(run.x + fc * 23, run.y - 32, 6, 0, 7); ctx.fill(); }
+    }
+    run.foes.forEach(function(f){ if (!f.gate && (f.alive || f.pad)) drawFoe(f, t); });
+    ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 10;
+    run.shots.forEach(function(s){
+      var a = Math.atan2(s.vy, s.vx);
+      ctx.strokeStyle = "rgba(124,245,200,.45)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(s.x - Math.cos(a) * 22, s.y - Math.sin(a) * 22); ctx.lineTo(s.x - Math.cos(a) * 5, s.y - Math.sin(a) * 5); ctx.stroke();
+      ctx.fillStyle = "#7CF5C8"; ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#E7FFF6"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(s.x, s.y, 8, 0, 7); ctx.stroke();
+    });
+    ctx.restore();
+    run.fx.forEach(function(f){ if (f.t !== "boom") return; var r = (0.35 - f.life) * 120; ctx.strokeStyle = f.c; ctx.globalAlpha = f.life * 2.5; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; });
+    drawSandwichHit();
+    run.fx.forEach(function(f){ if (f.t !== "p") return; ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c; ctx.fillRect(f.x - 2, f.y - 2, 4, 4); ctx.globalAlpha = 1; });
+    run.fx.forEach(function(f){
+      if (f.t === "ring"){ var rr = (0.7 - f.life) * 220; ctx.strokeStyle = f.c; ctx.globalAlpha = Math.max(0, f.life * 1.6); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(f.x, f.y, rr, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+      else if (f.t === "cf"){ ctx.save(); ctx.globalAlpha = Math.min(1, f.life); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c; ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); }
+      else if (f.t === "big"){ var age = 1.3 - f.life, sc = age < 0.18 ? 0.4 + age / 0.18 * 0.9 : 1.3 - Math.min(0.3, (age - 0.18) * 1.5);
+        ctx.save(); ctx.globalAlpha = Math.min(1, f.life * 2.5); ctx.translate(f.x, f.y - age * 20); ctx.scale(sc, sc); ctx.font = "bold " + (f.big ? 19 : 14) + "px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.lineWidth = 4; ctx.strokeStyle = "rgba(5,8,15,.9)"; ctx.strokeText(f.s, 0, 0); ctx.fillStyle = f.c; ctx.fillText(f.s, 0, 0); ctx.restore(); ctx.textBaseline = "alphabetic"; }
+    });
+    run.fx.forEach(function(f){ if (f.t === "boom" || f.t === "p" || f.t === "ring" || f.t === "cf" || f.t === "big") return; ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c || "#E7ECF5"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(f.s, clamp(f.x, 60, VW - 60), f.y); ctx.globalAlpha = 1; });
+    ctx.restore();
+    // overlays in screen space of the shaft
+    if (run.flashW > 0){ ctx.fillStyle = "rgba(255,255,255," + (run.flashW * 1.2) + ")"; ctx.fillRect(0, 0, VW, VH); }
+    if (run.fallAnim){ var fa2 = run.fallAnim.t, ra = Math.min(0.45, fa2 * 0.8); var vg = ctx.createRadialGradient(VW / 2, VH / 2, VH * 0.2, VW / 2, VH / 2, VH * 0.75); vg.addColorStop(0, "rgba(255,90,106,0)"); vg.addColorStop(1, "rgba(255,90,106," + ra + ")"); ctx.fillStyle = vg; ctx.fillRect(0, 0, VW, VH);
+      ctx.save(); ctx.translate(VW / 2, VH * 0.42); var ps = Math.min(1, fa2 / 0.2); ctx.scale(0.6 + 0.4 * ps, 0.6 + 0.4 * ps); ctx.font = "bold 22px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(5,8,15,.9)";
+      ctx.strokeText("FELL OFF THE CHAIN", 0, 0); ctx.fillStyle = "#FF5A6A"; ctx.fillText("FELL OFF THE CHAIN", 0, 0); ctx.font = "bold 14px 'Share Tech Mono', monospace"; ctx.strokeText(run.fallAnim.shield ? "shield will catch you" : "-1 \u2665  reconnecting\u2026", 0, 26); ctx.fillStyle = "#FFB4BC"; ctx.fillText(run.fallAnim.shield ? "shield will catch you" : "-1 \u2665  reconnecting\u2026", 0, 26); ctx.restore(); }
+    if (run.winAnim){ var wt = run.winAnim.t, wp = Math.min(1, wt / 0.35), bounce = wp < 1 ? 0.3 + wp * 0.9 : 1.2 - Math.min(0.2, (wt - 0.35) * 0.6);
+      ctx.fillStyle = "rgba(5,8,15," + Math.min(0.45, wt * 0.6) + ")"; ctx.fillRect(0, 0, VW, VH);
+      ctx.save(); ctx.translate(VW / 2, VH * 0.36); ctx.rotate(wt * 0.8); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 30; ctx.strokeStyle = "#34D399"; ctx.lineWidth = 5; hexPath(0, 0, 46 * bounce, 1); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.translate(VW / 2, VH * 0.36); ctx.scale(bounce, bounce); ctx.fillStyle = "#34D399"; ctx.font = "bold 40px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("\u2713", 0, 2); ctx.restore();
+      ctx.save(); ctx.translate(VW / 2, VH * 0.36 + 82); ctx.scale(bounce, bounce); ctx.font = "bold 22px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(5,8,15,.9)";
+      var wl = "BLOCK " + lv.level + " CONFIRMED"; ctx.strokeText(wl, 0, 0); ctx.fillStyle = "#E7ECF5"; ctx.fillText(wl, 0, 0);
+      ctx.font = "bold 13px 'Share Tech Mono', monospace"; var wl2 = "blocked " + run.kills + "/" + run.total + " threats \u00B7 score " + run.score.toLocaleString(); ctx.strokeText(wl2, 0, 26); ctx.fillStyle = "#9AA3FF"; ctx.fillText(wl2, 0, 26); ctx.restore(); ctx.textBaseline = "alphabetic"; }
+    if (run.poison > 0){ ctx.fillStyle = "rgba(79,209,255," + (0.07 + 0.04 * Math.sin(t * 8)) + ")"; ctx.fillRect(0, 0, VW, VH); }
+    if (lv.world === 7){ var fx0 = run.x, fy0 = run.y - run.camY - 40, fog = ctx.createRadialGradient(fx0, fy0, 110, fx0, fy0, 360); fog.addColorStop(0, "rgba(3,5,10,0)"); fog.addColorStop(1, "rgba(3,5,10,.85)"); ctx.fillStyle = fog; ctx.fillRect(0, 0, VW, VH); }
+    var dz = clamp((run.y - run.camY) / VH, 0, 1); if (dz > 0.78){ var dg = ctx.createLinearGradient(0, VH - 90, 0, VH); dg.addColorStop(0, "rgba(255,90,106,0)"); dg.addColorStop(1, "rgba(255,90,106," + (0.35 * (dz - 0.78) / 0.22) + ")"); ctx.fillStyle = dg; ctx.fillRect(0, VH - 90, VW, 90); }
+    if (!run.sand && (run.verify || run.ts < 0.95)){ ctx.globalAlpha = Math.min(1, (1 - run.ts) * 1.6); ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("\u25C9 VERIFY MODE", VW / 2, VH - 70 - (document.body.classList.contains("coarse") ? 96 : 0)); ctx.globalAlpha = 1; }
+    drawHUD();
+  }
 
   function drawHUD(){
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    // hearts
-    ctx.font = "18px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
-    for (var i = 0; i < run.maxHearts; i++){ ctx.fillStyle = i < run.hearts ? "#FF5A6A" : "rgba(255,255,255,.15)"; ctx.fillText("\u2665", 12 + i * 20, 10); }
-    if (run.shield){ ctx.fillStyle = "#9AA3FF"; ctx.font = "12px 'Share Tech Mono', monospace"; ctx.fillText("\u2B21 SHIELD ON", 14, 32); }
-    if (run.mega > 0){ ctx.fillStyle = "#F5B93A"; ctx.font = "12px 'Share Tech Mono', monospace"; ctx.fillText("MAGNET " + Math.ceil(run.mega) + "s", 14, run.shield ? 46 : 32); }
-    var st = [];
-    if (run.poison > 0) st.push(["POISONED " + Math.ceil(run.poison) + "s \u00B7 your coins go to " + run.poisonTo, "#4FD1FF"]);
+    var t = run.t, coarse = document.body.classList.contains("coarse"), bottomUI = coarse ? 96 : 0;
+    var hg = ctx.createLinearGradient(0, 0, 0, 120); hg.addColorStop(0, "rgba(5,8,15,.85)"); hg.addColorStop(1, "rgba(5,8,15,0)"); ctx.fillStyle = hg; ctx.fillRect(0, 0, VW, 120);
+    ctx.textBaseline = "top"; ctx.textAlign = "left";
+    for (var i = 0; i < run.maxHearts; i++) heart(16 + i * 18, 17, 7, i < run.hearts);
+    var yl = 32;
+    if (run.shield){ ctx.fillStyle = "#9AA3FF"; ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillText("\u2B21 SHIELD", 10, yl); yl += 13; }
+    if (run.mega > 0){ ctx.fillStyle = "#F5B93A"; ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillText("MAGNET " + Math.ceil(run.mega) + "s", 10, yl); yl += 13; }
+    if (run.jet){ ctx.fillStyle = "#34D399"; ctx.font = "11px 'Share Tech Mono', monospace"; ctx.fillText("JETPACK READY", 10, yl); yl += 13; }
+    ctx.textBaseline = "middle"; var xl = 16, yc = yl + 9;
+    COIN_KEYS.forEach(function(k){ var s = String(run.got[k]); ctx.font = "12px 'Share Tech Mono', monospace"; drawCoin(xl, yc, k, 0, 7, true); ctx.fillStyle = "#E7ECF5"; ctx.fillText(s, xl + 10, yc + 1); xl += 20 + ctx.measureText(s).width + 6; });
+    // right side: floor, score
+    ctx.textAlign = "right"; ctx.textBaseline = "top";
+    ctx.fillStyle = "#E7ECF5"; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.fillText("FLOOR " + run.bestFloor + "/" + lv.floors, VW - 10, 84);
+    ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.fillText("SCORE " + run.score.toLocaleString(), VW - 10, 100);
+    if (run.combo > 1 && run.t - run.lastKill < 2.5){ ctx.fillStyle = "#F5B93A"; ctx.fillText("x" + run.combo + " COMBO", VW - 10, 114); }
+    // progress bar on the right edge
+    var pr = run.bestFloor / lv.floors; ctx.fillStyle = "rgba(255,255,255,.1)"; ctx.fillRect(VW - 5, 100, 3, VH - 200); ctx.fillStyle = WORLDS[lv.world].accent; ctx.fillRect(VW - 5, 100 + (VH - 200) * (1 - pr), 3, (VH - 200) * pr);
+    // blocked counter
+    var need = starsNeeded(lv.level) === 3 ? 0.85 : 0.6, pct = run.total ? run.kills / run.total : 0, ok = run.total && pct >= need;
+    ctx.textAlign = "center"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.fillStyle = ok ? "#34D399" : "#FFB4BC";
+    ctx.textAlign = "left"; ctx.fillText("\u2316 BLOCKED " + run.kills + "/" + run.total + " \u00B7 NEED " + Math.round(need * 100) + "%", 10, yc + 16); ctx.textAlign = "center";
+    if (run.hurry > 0){ ctx.globalAlpha = Math.min(1, run.hurry) * (0.6 + 0.4 * Math.sin(t * 20)); ctx.fillStyle = "#FF5A6A"; ctx.font = "bold 16px 'Share Tech Mono', monospace"; ctx.fillText("\u25B2 HURRY UP! \u25B2", VW / 2, 168); ctx.globalAlpha = 1; }
+    if (run.poison > 0){ ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.fillText("POISONED " + Math.ceil(run.poison) + "s \u00B7 coins go to " + run.poisonTo, VW / 2, 132); }
+    if (run.banner && !run.verify){ var bT = THREAT[run.banner.k], ba = Math.min(1, run.banner.life * 2) * (0.65 + 0.35 * Math.sin(run.t * 18));
+      ctx.globalAlpha = ba; ctx.fillStyle = "rgba(11,18,32,.8)"; ctx.fillRect(VW / 2 - 130, 140, 260, 22); ctx.strokeStyle = bT.color; ctx.lineWidth = 1.5; ctx.strokeRect(VW / 2 - 130, 140, 260, 22);
+      ctx.fillStyle = bT.color; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textBaseline = "middle"; ctx.fillText(run.banner.k === "airdrop" ? "AIRDROP \u00B7 REAL OR FAKE?" : "\u26A0 " + bT.name + " ABOVE", VW / 2, 151.5); ctx.globalAlpha = 1; ctx.textBaseline = "top"; }
+    if (lv.level <= 3 && run.foes.some(function(f){ return f.k === "hacker" && f.alive && f.y > run.camY && f.y < run.camY + VH; })){
+      ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 10); ctx.fillStyle = "#FF5A6A"; ctx.font = "bold 14px 'Share Tech Mono', monospace";
+      ctx.fillText(coarse ? "HACKER! TAP FIRE" : "HACKER! PRESS F TO FIRE", VW / 2, 190); ctx.globalAlpha = 1; }
+    if (lv.level === 1 && run.elapsed < 6){ ctx.fillStyle = "rgba(231,236,245,.85)"; ctx.font = "bold 12px 'Share Tech Mono', monospace";
+      ctx.fillText(coarse ? "\u25C0 \u25B6 to run \u00B7 JUMP to climb" : "\u2190 \u2192 run \u00B7 SPACE jump \u00B7 F fire", VW / 2, 210);
+      ctx.fillText("Run faster = jump higher!", VW / 2, 226); }
+    // address check card
     var sg = run.scanGate;
     if (sg && sg.scan > 0){
-      var cw = 360, ch = 112, cx0 = 14, cy0 = 76;
-      ctx.fillStyle = "rgba(3,8,16,.35)"; ctx.fillRect(0, 0, W, H);
+      var cw = VW - 16, ch = 108, cx0 = 8, cy0 = 150;
+      ctx.fillStyle = "rgba(3,8,16,.35)"; ctx.fillRect(0, 0, VW, VH);
       ctx.fillStyle = "rgba(8,32,43,.96)"; ctx.fillRect(cx0, cy0, cw, ch); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 2; ctx.strokeRect(cx0 + 1, cy0 + 1, cw - 2, ch - 2);
-      ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-      ctx.fillText("\u25C9 ADDRESS CHECK \u00B7 CHECK THE MIDDLE", cx0 + 14, cy0 + 16);
-      ctx.strokeStyle = "rgba(79,209,255,.3)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx0 + cw - 20, cy0 + 16, 9, 0, 7); ctx.stroke();
-      ctx.strokeStyle = "#4FD1FF"; ctx.beginPath(); ctx.arc(cx0 + cw - 20, cy0 + 16, 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sg.scan); ctx.stroke();
-      [["YOUR WALLET", lv.addr], ["TOP GATE (JUMP)", sg.top], ["BOTTOM GATE (RUN)", sg.bot]].forEach(function(row, i){
-        var ry = cy0 + 42 + i * 24, a = row[1];
-        ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.fillStyle = i ? "#9fb3c8" : "#E7ECF5"; ctx.fillText(row[0], cx0 + 14, ry);
-        ctx.font = "bold 14px 'Share Tech Mono', monospace";
-        var x1 = cx0 + 168, p1 = "0x" + a.a + " ", w1 = ctx.measureText(p1).width, w2 = ctx.measureText(a.m).width;
-        ctx.fillStyle = "#cfe9f5"; ctx.fillText(p1, x1, ry);
-        ctx.fillStyle = "rgba(255,226,122,.16)"; ctx.fillRect(x1 + w1 - 2, ry - 9, w2 + 4, 18);
-        ctx.fillStyle = "#FFE27A"; ctx.fillText(a.m, x1 + w1, ry);
-        ctx.fillStyle = "#cfe9f5"; ctx.fillText(" \u2026" + a.z, x1 + w1 + w2, ry);
+      ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("\u25C9 ADDRESS CHECK \u00B7 CHECK THE MIDDLE", cx0 + 12, cy0 + 15);
+      ctx.strokeStyle = "rgba(79,209,255,.3)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx0 + cw - 18, cy0 + 15, 8, 0, 7); ctx.stroke();
+      ctx.strokeStyle = "#4FD1FF"; ctx.beginPath(); ctx.arc(cx0 + cw - 18, cy0 + 15, 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sg.scan); ctx.stroke();
+      [["YOUR WALLET", lv.addr], ["LEFT PLATFORM", sg.left], ["RIGHT PLATFORM", sg.right]].forEach(function(row, i){
+        var ry = cy0 + 40 + i * 23, a = row[1];
+        ctx.font = "bold 10px 'Share Tech Mono', monospace"; ctx.fillStyle = i ? "#9fb3c8" : "#E7ECF5"; ctx.fillText(row[0], cx0 + 12, ry);
+        ctx.font = "bold 13px 'Share Tech Mono', monospace";
+        var x1 = cx0 + 140, p1 = "0x" + a.a + " ", w1 = ctx.measureText(p1).width, w2 = ctx.measureText(a.m).width;
+        ctx.fillStyle = "#cfe9f5"; ctx.fillText(p1, x1, ry); ctx.fillStyle = "rgba(255,226,122,.16)"; ctx.fillRect(x1 + w1 - 2, ry - 9, w2 + 4, 18);
+        ctx.fillStyle = "#FFE27A"; ctx.fillText(a.m, x1 + w1, ry); ctx.fillStyle = "#cfe9f5"; ctx.fillText(" \u2026" + a.z, x1 + w1 + w2, ry);
       });
       ctx.textBaseline = "top";
     }
     if (run.foes.some(function(f){ return f.gate && !f.passed; })){
-      ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-      var parts = [["YOUR WALLET  0x" + lv.addr.a + " ", "#4FD1FF"], [lv.addr.m, "#FFE27A"], [" \u2026" + lv.addr.z + "  \u00B7  jump or run through the matching gate", "#4FD1FF"]];
-      var tw = parts.reduce(function(a2, q){ return a2 + ctx.measureText(q[0]).width; }, 0), bx = W / 2 - tw / 2;
-      ctx.fillStyle = "rgba(8,32,43,.92)"; ctx.fillRect(bx - 12, GY + 4, tw + 24, 26); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 1; ctx.strokeRect(bx - 11.5, GY + 4.5, tw + 23, 25);
-      parts.forEach(function(q){ ctx.fillStyle = q[1]; ctx.fillText(q[0], bx, GY + 17.5); bx += ctx.measureText(q[0]).width; }); ctx.textBaseline = "top"; }
-    if (run.banner && !run.verify){ var bT = THREAT[run.banner.k], ba = Math.min(1, run.banner.life * 2) * (0.65 + 0.35 * Math.sin(run.t * 18));
-      ctx.globalAlpha = ba; ctx.fillStyle = "rgba(11,18,32,.75)"; ctx.fillRect(W / 2 - 150, 40, 300, 24); ctx.strokeStyle = bT.color; ctx.lineWidth = 1.5; ctx.strokeRect(W / 2 - 150, 40, 300, 24);
-      ctx.fillStyle = bT.color; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(run.banner.k === "airdrop" ? "AIRDROP INCOMING \u00B7 REAL OR FAKE?" : "\u26A0 " + bT.name + " INCOMING", W / 2, 52.5); ctx.globalAlpha = 1; ctx.textBaseline = "top"; }
-    st.forEach(function(s2, i){ i += run.banner ? 3 : 0; ctx.fillStyle = s2[1]; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(s2[0], W / 2, 42 + i * 14); ctx.textAlign = "left"; });
+      ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+      var parts = [["YOUR WALLET 0x" + lv.addr.a + " ", "#4FD1FF"], [lv.addr.m, "#FFE27A"], [" \u2026" + lv.addr.z + " \u00B7 land on the match", "#4FD1FF"]];
+      var tw = parts.reduce(function(a2, q){ return a2 + ctx.measureText(q[0]).width; }, 0), bx = VW / 2 - tw / 2;
+      ctx.fillStyle = "rgba(8,32,43,.92)"; ctx.fillRect(bx - 8, VH - 46 - bottomUI, tw + 16, 22); ctx.strokeStyle = "#4FD1FF"; ctx.lineWidth = 1; ctx.strokeRect(bx - 7.5, VH - 45.5 - bottomUI, tw + 15, 21);
+      parts.forEach(function(q){ ctx.fillStyle = q[1]; ctx.fillText(q[0], bx, VH - 35 - bottomUI); bx += ctx.measureText(q[0]).width; }); ctx.textBaseline = "top";
+    }
     if (run.spam > 0){
       ctx.globalAlpha = Math.min(1, run.spam) * 0.9;
-      run.popups.forEach(function(pp, i){
-        var bx = 40 + pp.x * (W - 220), by = 70 + pp.y * (H - 170);
-        ctx.fillStyle = "#1b1a10"; ctx.fillRect(bx, by, 170, 46); ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 170, 46);
-        ctx.fillStyle = "#F5B93A"; ctx.fillRect(bx, by, 170, 12);
+      run.popups.forEach(function(pp){
+        var bx = 10 + pp.x * (VW - 180), by = 160 + pp.y * (VH - 300);
+        ctx.fillStyle = "#1b1a10"; ctx.fillRect(bx, by, 160, 44); ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 160, 44);
+        ctx.fillStyle = "#F5B93A"; ctx.fillRect(bx, by, 160, 12);
         ctx.fillStyle = "#0B1220"; ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("\u2715  SPAM", bx + 6, by + 6);
-        ctx.fillStyle = "#F5B93A"; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(pp.s, bx + 85, by + 30);
+        ctx.fillStyle = "#F5B93A"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(pp.s, bx + 80, by + 29);
       });
-      ctx.globalAlpha = 1; ctx.textBaseline = "top";
+      ctx.globalAlpha = 1;
     }
-    // progress
-    var pw = Math.min(280, W * 0.4), px = (W - pw) / 2, p = Math.min(1, run.d / lv.length);
-    ctx.fillStyle = "rgba(255,255,255,.1)"; ctx.fillRect(px, 14, pw, 6);
-    ctx.fillStyle = WORLDS[lv.world].accent; ctx.fillRect(px, 14, pw * p, 6);
-    ctx.fillStyle = "rgba(231,236,245,.85)"; ctx.font = "11px 'Share Tech Mono', monospace"; ctx.textAlign = "center";
-    ctx.fillText("BLOCK " + lv.level + " \u00B7 " + Math.floor(p * 100) + "%", W / 2, 24);
-    // coins this run (left, under the hearts)
-    ctx.textAlign = "left"; ctx.textBaseline = "middle"; var xl = 22, yc = (run.shield || run.mega > 0) ? 66 : 46;
-    COIN_KEYS.forEach(function(k){
-      var s = String(run.got[k]); ctx.font = "13px 'Share Tech Mono', monospace";
-      drawCoin(xl, yc, k, 0, 8, true);
-      ctx.fillStyle = "#E7ECF5"; ctx.fillText(s, xl + 12, yc + 1);
-      xl += 24 + ctx.measureText(s).width + 10;
-    });
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
   }
 
-  function drawFrame(){
-    var t = run.t;
-    drawBackground(lv.world, run.d, t);
-    drawGround(lv.world, run.d, lv.obs);
-    drawFinish(run.d, t);
-    for (var i = 0; i < lv.obs.length; i++){ var o = lv.obs[i]; if (o.x - run.d > W) break; drawObstacle(o, run.d, t, lv.world); }
-    for (var c = 0; c < lv.coins.length; c++){ var k = lv.coins[c]; if (k.taken) continue; var sx = k.px - run.d + PX; if (sx > W + 20) break; if (sx < -20) continue; drawCoin(sx, k.py, k.k, t); }
-    drawAuras(t);
-    drawRobot(PX, run.y, t, run.slide > 0 && run.ground, run.inv > 0);
-    // blaster
-    var low = run.slide > 0 && run.ground, gy = run.y - (low ? 14 : 32);
-    if (!(run.inv > 0 && Math.floor(t * 12) % 2)){ ctx.fillStyle = "#8fa0bd"; ctx.fillRect(PX + 8, gy - 3, 12, 6); ctx.fillStyle = "#34D399"; ctx.fillRect(PX + 18, gy - 2, 3, 4); }
-    if (run.flash > 0){ ctx.fillStyle = "rgba(52,211,153,.9)"; ctx.beginPath(); ctx.arc(PX + 23, gy, 6, 0, 7); ctx.fill(); }
-    lv.mixers.forEach(function(m){ drawMixer(m, t); });
-    run.foes.forEach(function(f){ drawFoe(f, t); });
-    ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 10; ctx.fillStyle = "#7CF5C8";
-    run.shots.forEach(function(s){ // each shot is a validator node with a link trail
-      var sx = PX + s.rx;
-      ctx.strokeStyle = "rgba(124,245,200,.45)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx - 22, s.y); ctx.lineTo(sx - 5, s.y); ctx.stroke();
-      ctx.fillStyle = "rgba(124,245,200,.5)"; ctx.beginPath(); ctx.arc(sx - 24, s.y, 2, 0, 7); ctx.fill();
-      ctx.fillStyle = "#7CF5C8"; ctx.beginPath(); ctx.arc(sx, s.y, 5, 0, 7); ctx.fill();
-      ctx.strokeStyle = "#E7FFF6"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, s.y, 8, 0, 7); ctx.stroke();
-    });
-    ctx.restore();
-    run.fx.forEach(function(f){ if (f.t !== "boom") return; var r = (0.35 - f.life) * 120; ctx.strokeStyle = f.c; ctx.globalAlpha = f.life * 2.5; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x - run.d + PX, f.y, r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; });
-    if (run.verify || (run.ts && run.ts < 0.95)){
-      var va = Math.min(1, (1 - (run.ts || 1)) * 1.6);
-      ctx.fillStyle = "rgba(0,0,0," + (0.35 * va) + ")"; ctx.fillRect(0, 0, W, 26); ctx.fillRect(0, H - 26, W, 26);
-      ctx.globalAlpha = va; ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("\u25C9 VERIFY MODE", W / 2, H - 13); ctx.globalAlpha = 1; ctx.textBaseline = "alphabetic";
-    }
-    if (lv.world === 7){ var fog = ctx.createRadialGradient(PX + 40, run.y - 40, 120, PX + 40, run.y - 40, 430); fog.addColorStop(0, "rgba(3,5,10,0)"); fog.addColorStop(1, "rgba(3,5,10,.82)"); ctx.fillStyle = fog; ctx.fillRect(0, 0, W, H); }
-    if (run.poison > 0){ ctx.fillStyle = "rgba(79,209,255," + (0.07 + 0.04 * Math.sin(t * 8)) + ")"; ctx.fillRect(0, 0, W, H); }
-    run.fx.forEach(function(f){ if (f.t === "boom") return; ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c || "#E7ECF5"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(f.s, f.x - run.d + PX, f.y); ctx.globalAlpha = 1; });
-    drawHUD();
-  }
-
-  function paintBackdrop(world){
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    var Wd = WORLDS[world];
-    ctx.fillStyle = Wd.bg[0]; ctx.fillRect(0, 0, cv.width, offY + 1);
-    ctx.fillStyle = "#05080f"; ctx.fillRect(0, offY + H * scale - 1, cv.width, cv.height);
-  }
+  function paintBackdrop(){ ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#05080f"; ctx.fillRect(0, 0, cv.width, cv.height); }
   function drawIdle(t){
     var w = Math.min(worldOf(save.maxLevel), 9);
-    paintBackdrop(w);
-    ctx.setTransform(scale, 0, 0, scale, 0, offY);
-    var d = t * 120;
-    drawBackground(w, d, t);
-    var fakeObs = [];
-    drawGround(w, d, fakeObs);
-    var old = run; run = { ground: true };
-    drawRobot(PX, GY, t, false, false);
+    paintBackdrop();
+    var old = run; run = { camY: -t * 30, ground: true, t: t };
+    ctx.setTransform(scale, 0, 0, scale, 0, 0); drawTowerBG(w, t);
+    ctx.setTransform(scale, 0, 0, scale, offX, 0);
+    ctx.fillStyle = "rgba(4,7,14,.45)"; ctx.fillRect(0, 0, VW, VH);
     run = old;
-    for (var i = 0; i < 6; i++){ var x = ((i * 180 - d * 1.0) % (W + 200) + W + 200) % (W + 200); drawCoin(x, GY - 60 - (i % 3) * 30, COIN_KEYS[i % 4], t); }
   }
 
   /* ================= LOOP ================= */
   function frame(ts){
     var dt = Math.min(1 / 30, (ts - lastT) / 1000 || 0); lastT = ts;
-    if (state === "run"){ update(dt); if (state === "run" || state === "win" || state === "lose"){ paintBackdrop(lv.world); ctx.setTransform(scale, 0, 0, scale, 0, offY); drawFrame(); } }
+    if (state === "run"){ update(dt); if (state === "run" || state === "win" || state === "lose"){ paintBackdrop(); drawFrame(); } }
     else if (state === "menu"){ idleT += dt; drawIdle(idleT); }
     requestAnimationFrame(frame);
   }
@@ -1138,22 +1423,29 @@
   /* ================= FLOW ================= */
   var currentLevel = 1, gearSel = { heart: false, shield: false, mega: false };
 
-  function worldUnlocked(w){ return save.worlds > w; }
+  function worldUnlocked(w){ return save.maxLevel > w * 10; } // a world opens when you clear the last block of the one before
+  function starsNeeded(level){ return level > 70 ? 3 : 2; }
+  function recordScore(level, score, stars){
+    save.best = save.best || {}; save.board = save.board || [];
+    if (!save.best[level] || score > save.best[level]) save.best[level] = score;
+    save.board.push({ n: save.name || "Investigator", s: score, l: level, st: stars, d: Date.now() });
+    save.board.sort(function(a, b){ return b.s - a.s; }); save.board = save.board.slice(0, 20);
+  }
   function levelPlayable(n){ return n <= save.maxLevel && worldUnlocked(worldOf(n)); }
 
   function openLevel(n){
     n = Math.max(1, Math.min(TOTAL_LEVELS, n));
-    if (!worldUnlocked(worldOf(n))){ openShop("worlds"); toast("Unlock " + WORLDS[worldOf(n)].name + " first"); return; }
-    if (n > save.maxLevel){ toast("Finish level " + save.maxLevel + " first"); return; }
+    if (!worldUnlocked(worldOf(n))){ toast("Clear block " + (worldOf(n) * 10) + " to enter " + WORLDS[worldOf(n)].name); return; }
+    if (n > save.maxLevel){ toast("Clear block " + save.maxLevel + " with " + "\u2605".repeat(starsNeeded(save.maxLevel)) + " first"); return; }
     currentLevel = n; state = "pre";
     var w = worldOf(n), boss = n % 10 === 0;
     $("preWorld").textContent = "// World " + (w + 1) + " \u00B7 " + WORLDS[w].name;
     $("preTitle").textContent = (boss ? "Boss block " : "Block ") + n;
     var L = buildLevel(n);
-    $("preGoal").innerHTML = "Reach the end of the chain. " + L.totalCoins + " coins to grab." + (boss ? " Longer run, bigger \u20BF reward." : "") +
+    $("preGoal").innerHTML = "Climb " + L.floors + " floors to confirm the block. " + L.totalCoins + " coins to grab." + (boss ? " Taller tower, bigger \u20BF reward." : "") +
       threatBrief(L) + "<br><span class='small'>Hearts: " + (3 + save.upg.armor) + (save.upg.boots ? " \u00B7 double jump on" : "") + "</span>" +
-      (window.innerHeight > window.innerWidth && window.innerWidth < 700 ? "<br><span class='small'>Tip: turn your phone sideways for a bigger view.</span>" : "");
-    gearSel = { heart: false, shield: false, mega: false };
+      "<br><span class='small'>Need " + "\u2605".repeat(starsNeeded(n)) + " to unlock the next block.</span>";
+    gearSel = { heart: false, shield: false, mega: false, jet: false };
     renderPreGear();
     show("scrPre");
   }
@@ -1165,7 +1457,7 @@
       var T = THREAT[k]; if (k === "airdrop") return "<b style='color:" + T.color + ";font-family:\"Share Tech Mono\",monospace;letter-spacing:.06em'>AIRDROP \u00D7" + cnt[k] + " (real or fake?)</b>"; return "<b style='color:" + T.color + ";font-family:\"Share Tech Mono\",monospace;letter-spacing:.06em'>" + T.name + " \u00D7" + cnt[k] + "</b>"; }).join(" &nbsp;") + mixTxt;
   }
   function renderPreGear(){
-    var html = ["heart", "shield", "mega"].map(function(id){
+    var html = ["heart", "shield", "mega", "jet"].map(function(id){
       var g = GEAR.filter(function(x){ return x.id === id; })[0], own = save.gear[id];
       return '<button class="tab' + (gearSel[id] ? " on" : "") + '" data-gear="' + id + '" type="button"' + (own ? "" : " disabled") + '>' +
         (gearSel[id] ? "\u2714 " : "") + g.name + " \u00D7" + own + "</button>";
@@ -1175,43 +1467,50 @@
   $("preGear").addEventListener("click", function(e){ var b = e.target.closest("[data-gear]"); if (!b || b.disabled) return; gearSel[b.dataset.gear] = !gearSel[b.dataset.gear]; renderPreGear(); });
 
   function startRun(){
-    ["heart", "shield", "mega"].forEach(function(id){ if (gearSel[id] && save.gear[id] > 0) save.gear[id]--; else gearSel[id] = false; });
+    ["heart", "shield", "mega", "jet"].forEach(function(id){ if (gearSel[id] && save.gear[id] > 0) save.gear[id]--; else gearSel[id] = false; });
     persist();
-    newRun(currentLevel, gearSel);
+    newRun(currentLevel, gearSel); keyL = keyR = false;
     state = "run"; show(null); lastT = performance.now();
   }
 
   function rewardFor(level, stars){
     var mult = 1 + 0.25 * (stars - 1), boss = level % 10 === 0;
     return {
-      trx: Math.round((5 + level * 0.3) * mult),
-      sol: Math.round((3 + level * 0.2) * mult),
-      eth: Math.round((1 + level * 0.1) * mult),
+      trx: Math.round((3 + level * 0.2) * mult),
+      sol: Math.round((2 + level * 0.14) * mult),
+      eth: Math.round((1 + level * 0.07) * mult),
       btc: (level % 5 === 0 ? 1 : 0) + (boss ? 2 : 0)
     };
   }
 
   function win(){
     state = "win"; sfx.win();
-    var share = lv.totalCoins ? run.taken / lv.totalCoins : 1;
-    var stars = run.hits === 0 && share >= 0.7 ? 3 : (run.hits <= 1 ? 2 : 1);
+    var share = lv.totalCoins ? run.taken / lv.totalCoins : 1, block = run.total ? run.kills / run.total : 1;
+    var stars = block >= 0.85 && share >= 0.6 ? 3 : block >= 0.6 ? 2 : 1, need = starsNeeded(lv.level);
+    run.score += stars * 500 + run.hearts * 100;
+    recordScore(lv.level, run.score, stars);
     var bonus = rewardFor(lv.level, stars), total = {};
     COIN_KEYS.forEach(function(k){ total[k] = run.got[k] + bonus[k]; save.coins[k] += total[k]; });
     save.stars[lv.level] = Math.max(save.stars[lv.level] || 0, stars);
     var next = Math.min(TOTAL_LEVELS, lv.level + 1);
-    if (lv.level < TOTAL_LEVELS) save.maxLevel = Math.max(save.maxLevel, next);
+    var passed = stars >= need;
+    if (lv.level < TOTAL_LEVELS && passed) save.maxLevel = Math.max(save.maxLevel, next);
     persist();
     $("winLab").textContent = lv.level === TOTAL_LEVELS ? "// Final block confirmed" : "// Block " + lv.level + " confirmed";
-    $("winTitle").textContent = lv.level === TOTAL_LEVELS ? "You mined all 100 blocks!" : (lv.boss ? "Boss block cleared" : "Level complete");
+    $("winTitle").textContent = !passed ? "Security check failed" : lv.level === TOTAL_LEVELS ? "You mined all 100 blocks!" : (lv.boss ? "Boss block cleared" : "Level complete");
+    $("winStats").innerHTML = "Threats blocked: <b>" + run.kills + "/" + run.total + "</b> (" + Math.round(block * 100) + "%) \u00B7 Coins: <b>" + Math.round(share * 100) + "%</b> \u00B7 Score: <b>" + run.score.toLocaleString() + "</b>";
     $("winStars").innerHTML = [1, 2, 3].map(function(i){ return i <= stars ? "\u2605" : '<span class="off">\u2605</span>'; }).join("");
     $("winCoins").innerHTML = COIN_KEYS.filter(function(k){ return total[k]; }).map(function(k){ return chip(k, "+" + total[k]); }).join("");
     var nb = $("wNext");
-    if (lv.level >= TOTAL_LEVELS){ nb.style.display = "none"; $("winNote").textContent = "That's the whole chain. Replay any level to collect more stars."; }
+    nb.dataset.retry = "";
+    if (!passed){ nb.style.display = ""; nb.innerHTML = "Try again &#9654;"; nb.dataset.retry = "1";
+      $("winNote").textContent = "You need " + "\u2605".repeat(need) + " to unlock the next block. " + (need === 3 ? "Block 85% of threats and grab 60% of the coins." : "Fire nodes and block at least 60% of the threats."); }
+    else if (lv.level >= TOTAL_LEVELS){ nb.style.display = "none"; $("winNote").textContent = "That's the whole chain. Replay any level to collect more stars."; }
     else {
       nb.style.display = "";
       var nw = worldOf(next);
-      if (!worldUnlocked(nw)){ nb.innerHTML = "Unlock " + WORLDS[nw].name + " &#9654;"; $("winNote").textContent = "Next world costs " + WORLD_COST_BTC[nw] + " \u20BF BTC."; }
-      else { nb.innerHTML = "Next level &#9654;"; $("winNote").textContent = stars < 3 ? "Tip: finish with no hits and most coins for 3 stars." : ""; }
+      nb.innerHTML = (nw !== lv.world ? "Enter " + WORLDS[nw].name : "Next level") + " &#9654;";
+      $("winNote").textContent = stars < 3 ? "For \u2605\u2605\u2605: block 85% of threats and grab 60% of the coins." + (next > 70 ? " From block 71 you need \u2605\u2605\u2605 to move on." : "") : "";
     }
     show("scrWin");
   }
@@ -1221,9 +1520,13 @@
     // keep half of what was collected, so a failed run still feels worth it
     var kept = {};
     COIN_KEYS.forEach(function(k){ kept[k] = Math.floor(run.got[k] / 2); save.coins[k] += kept[k]; });
+    if (!run.revived && !run.btcLives) recordScore(lv.level, run.score, 0);
     persist();
-    $("loseText").textContent = "You made it " + Math.floor(Math.min(1, run.d / lv.length) * 100) + "% through block " + lv.level + ". You keep half the coins you grabbed:";
+    $("loseText").textContent = "You reached floor " + run.bestFloor + " of " + lv.floors + " in block " + lv.level + ". You keep half the coins you grabbed:";
     $("loseCoins").innerHTML = COIN_KEYS.filter(function(k){ return kept[k]; }).map(function(k){ return chip(k, "+" + kept[k]); }).join("") || '<span class="small">No coins this time.</span>';
+    var bb2 = $("lBtc"), cost = run.btcLives + 1;
+    bb2.dataset.cost = cost; bb2.disabled = run.btcLives >= 2 || save.coins.btc < cost;
+    bb2.innerHTML = run.btcLives >= 2 ? "No more \u20BF lives" : "Extra life: " + cost + " \u20BF (1 heart)";
     var rb = $("lRevive");
     rb.disabled = !(save.gear.revive > 0) || run.revived;
     rb.innerHTML = "Revive (\u25CE chip \u00D7" + save.gear.revive + ")";
@@ -1235,10 +1538,18 @@
     save.gear.revive--;
     COIN_KEYS.forEach(function(k){ save.coins[k] -= run.kept[k]; }); // coins are banked again at the end of the run
     persist();
-    run.revived = true; run.hearts = 1; run.inv = 2; run.y = GY; run.vy = 0; run.ground = true;
+    run.revived = true; run.hearts = 1; respawn(); run.elapsed = Math.max(2.5, run.elapsed - 8);
     state = "run"; show(null); lastT = performance.now();
   }
 
+  function btcLife(){
+    var cost = run.btcLives + 1; if (run.btcLives >= 2 || save.coins.btc < cost) return;
+    save.coins.btc -= cost; run.btcLives++;
+    COIN_KEYS.forEach(function(k){ save.coins[k] -= run.kept[k]; });
+    persist(); renderWallet();
+    run.hearts = 1; respawn(); run.elapsed = Math.max(2.5, run.elapsed - 8);
+    state = "run"; show(null); lastT = performance.now();
+  }
   function pause(){ if (state !== "run") return; state = "pause"; $("pSound").textContent = "Sound: " + (save.sound ? "on" : "off"); $("pauseTitle").textContent = "Block " + lv.level + " \u00B7 paused"; show("scrPause"); }
   function resume(){ if (state !== "pause") return; state = "run"; show(null); lastT = performance.now(); }
 
@@ -1251,9 +1562,7 @@
       var doneW = 0; for (var n = w * 10 + 1; n <= w * 10 + 10; n++){ starsW += save.stars[n] || 0; if (save.stars[n]) doneW++; }
       html += '<div class="world"><div class="world-h"><b>World ' + (w + 1) + ' \u00B7 ' + WORLDS[w].name + '</b><span>' + doneW + '/10 cleared \u00B7 ' + starsW + ' of 30 \u2605</span></div>';
       if (!unlocked){
-        var can = save.coins.btc >= WORLD_COST_BTC[w] && save.worlds === w;
-        html += '<div class="gate"><span>Locked \u00B7 costs ' + WORLD_COST_BTC[w] + ' \u20BF BTC' + (save.worlds < w ? " (unlock earlier worlds first)" : "") + '</span>' +
-          '<button class="btn' + (can ? " primary" : "") + '" data-unlock="' + w + '" type="button"' + (can ? "" : " disabled") + '>Unlock</button></div>';
+        html += '<div class="gate"><span>Locked \u00B7 clear block ' + (w * 10) + ' with ' + "\u2605".repeat(starsNeeded(w * 10)) + ' to enter</span></div>';
       } else {
         html += '<div class="grid">';
         for (var m = w * 10 + 1; m <= w * 10 + 10; m++){
@@ -1300,7 +1609,17 @@
           '<button class="btn' + (can ? " primary" : "") + '" data-buy-gear="' + g.id + '" type="button"' + (can ? "" : " disabled") + '>Buy</button></div>';
       }).join("");
     } else if (shopTab === "looks"){
-      html = COSTUMES.map(function(c){
+      var sec = function(kind, title, list){
+        return '<div class="wsec" style="grid-column:1/-1;font-family:\'Share Tech Mono\',monospace;letter-spacing:.14em;color:var(--mint);font-size:12px;margin-top:6px">// ' + title + '</div>' + list.map(function(it){
+          var on = save[kind] === it.id, own = owns(kind, it.id), earned = it.need && (save.stars[it.need] || 0) > 0;
+          var can = own || (it.price && save.coins[it.coin] >= it.price) || earned;
+          var btn = on ? "Using" : own ? "Use" : it.price ? "Buy" : earned ? "Claim" : "Locked";
+          var price = own ? '<span class="lvl" style="color:var(--mint)">' + (on ? "IN USE" : "OWNED") + '</span>' : it.price ? priceChip(it.coin, it.price) : '<span class="lvl">' + it.how.toUpperCase() + '</span>';
+          return '<div class="item"><canvas class="cos" data-prev="' + kind + ':' + it.id + '" width="120" height="110"></canvas><b>' + it.name + '</b>' + price +
+            '<button class="btn' + (can && !on ? " primary" : "") + '" data-ward="' + kind + ':' + it.id + '" type="button"' + (can && !on ? "" : " disabled") + '>' + btn + '</button></div>';
+        }).join("");
+      };
+      html = '<div class="wsec" style="grid-column:1/-1;font-family:\'Share Tech Mono\',monospace;letter-spacing:.14em;color:var(--mint);font-size:12px">// OUTFITS</div>' + COSTUMES.map(function(c){
         var own = save.owned.indexOf(c.id) >= 0, on = save.costume === c.id, earned = c.need && save.maxLevel > c.need;
         var price = c.price ? priceChip(c.coin, c.price) : '<span class="lvl">' + c.how.toUpperCase() + '</span>';
         var can = own || (c.price && save.coins[c.coin] >= c.price) || earned;
@@ -1308,10 +1627,10 @@
         return '<div class="item"><canvas class="cos" data-cos="' + c.id + '" width="120" height="110" style="width:60px;height:55px;display:block;margin:0 auto 6px"></canvas><b>' + c.name + '</b>' +
           (own ? '<span class="lvl" style="color:var(--mint)">' + (on ? "WEARING" : "OWNED") + '</span>' : price) +
           '<button class="btn' + (can && !on ? " primary" : "") + '" data-cos-btn="' + c.id + '" type="button"' + (can && !on ? "" : " disabled") + '>' + btn + '</button></div>';
-      }).join("");
-    } else {
+      }).join("") + sec("hat", "HATS", HATS) + sec("acc", "ACCESSORIES", ACCS) + sec("pet", "PETS", PETS);
+    } else if (false){
       for (var w = 1; w < 10; w++){
-        var unlocked = worldUnlocked(w), next = save.worlds === w, can = next && save.coins.btc >= WORLD_COST_BTC[w];
+        var unlocked = worldUnlocked(w), next = false, can = false;
         html += '<div class="item"><b>World ' + (w + 1) + ' \u00B7 ' + WORLDS[w].name + '</b><span class="lvl">LEVELS ' + (w * 10 + 1) + '\u2013' + (w * 10 + 10) + '</span>' +
           (unlocked ? '<span class="lvl" style="color:var(--mint)">UNLOCKED</span>' : priceChip("btc", WORLD_COST_BTC[w])) +
           '<button class="btn' + (can ? " primary" : "") + '" data-buy-world="' + w + '" type="button"' + (can ? "" : " disabled") + '>' + (unlocked ? "Unlocked" : next ? "Unlock" : "Locked") + '</button></div>';
@@ -1322,9 +1641,13 @@
   }
   function paintCostumes(){
     document.querySelectorAll("canvas.cos").forEach(function(cv2){
-      var C = COSTUMES.filter(function(c){ return c.id === cv2.dataset.cos; })[0], mainCtx = ctx, oldRun = run;
+      var mainCtx = ctx, oldRun = run, pv = (cv2.dataset.prev || "").split(":");
       ctx = cv2.getContext("2d"); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 120, 110); ctx.scale(1.4, 1.4);
-      run = { ground: true }; drawRobot(43, 74, 0.3, false, false, C);
+      run = { ground: true };
+      if (pv[0] === "pet"){ if (pv[1] === "none") { ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText("\u2205", 43, 45); } else drawPet(pv[1], 40, pv[1] === "owl" || pv[1] === "drone" || pv[1] === "phoenix" ? 105 : 62, 0.4, 1.8); }
+      else if (pv[0] === "hat") drawRobot(43, 74, 0.3, false, false, null, pv[1], "none");
+      else if (pv[0] === "acc") drawRobot(43, 74, 0.3, false, false, null, null, pv[1]);
+      else { var C = COSTUMES.filter(function(c){ return c.id === cv2.dataset.cos; })[0]; drawRobot(43, 74, 0.3, false, false, C); }
       ctx = mainCtx; run = oldRun;
     });
   }
@@ -1338,6 +1661,13 @@
       var g = GEAR.filter(function(x){ return x.id === b.dataset.buyGear; })[0];
       if (save.gear[g.id] < GEAR_MAX && save.coins[g.coin] >= g.price){ save.coins[g.coin] -= g.price; save.gear[g.id]++; persist(); beep(880, .1, "triangle", .05); toast(g.name + " added"); }
     } else if (b.dataset.buyWorld){ unlockWorld(+b.dataset.buyWorld); }
+    else if (b.dataset.ward){
+      var pr = b.dataset.ward.split(":"), it = WARD[pr[0]].filter(function(x){ return x.id === pr[1]; })[0], own = owns(pr[0], it.id);
+      if (!own && it.price && save.coins[it.coin] >= it.price){ save.coins[it.coin] -= it.price; save.owned.push(pr[0] + ":" + it.id); own = true; toast(it.name + " unlocked"); }
+      else if (!own && it.need && (save.stars[it.need] || 0) > 0){ save.owned.push(pr[0] + ":" + it.id); own = true; toast(it.name + " unlocked"); }
+      if (own){ save[pr[0]] = it.id; beep(880, .1, "triangle", .05); }
+      persist(); renderWallet();
+    }
     else if (b.dataset.cosBtn){
       var c = COSTUMES.filter(function(x){ return x.id === b.dataset.cosBtn; })[0], own = save.owned.indexOf(c.id) >= 0;
       if (!own && c.price && save.coins[c.coin] >= c.price){ save.coins[c.coin] -= c.price; save.owned.push(c.id); own = true; toast(c.name + " unlocked"); }
@@ -1351,10 +1681,21 @@
 
   /* ================= WIRING ================= */
   $("roles").innerHTML = COIN_KEYS.map(function(k){ return '<div class="role">' + chip(k) + '<span>' + COIN[k].job + '</span></div>'; }).join("");
-  $("bPlay").addEventListener("click", function(){ openLevel(Math.min(save.maxLevel, save.worlds * 10)); });
+  $("bPlay").addEventListener("click", function(){ openLevel(save.maxLevel); });
   $("bMap").addEventListener("click", openMap);
   $("bShop").addEventListener("click", function(){ openShop("upg", "title"); });
   $("bHelp").addEventListener("click", function(){ show("scrHelp"); });
+  $("bBoard").addEventListener("click", function(){ renderBoard(); show("scrBoard"); });
+  $("pName").value = save.name || "";
+  $("pName").addEventListener("input", function(){ save.name = $("pName").value.trim().slice(0, 16); persist(); });
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function renderBoard(){
+    var b = save.board || [], rows = b.slice(0, 10).map(function(r, i){
+      return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.n) + '</td><td style="text-align:right"><b>' + r.s.toLocaleString() + '</b></td><td>Block ' + r.l + '</td><td style="color:#F5B93A">' + "\u2605".repeat(r.st) + '</td></tr>'; }).join("");
+    var best = Object.keys(save.best || {}).map(Number).sort(function(a, c){ return a - c; }).map(function(l){ return '<span class="chip" style="margin:3px">B' + l + ' \u00B7 ' + save.best[l].toLocaleString() + '</span>'; }).join("");
+    $("boardList").innerHTML = (rows ? '<table style="width:100%;border-collapse:collapse;font-family:\'Share Tech Mono\',monospace;font-size:13px"><tr style="color:var(--muted);text-align:left"><th>#</th><th>Name</th><th style="text-align:right">Score</th><th>Block</th><th>Stars</th></tr>' + rows + '</table>' : '<p class="small">No runs yet. Go confirm some blocks!</p>') +
+      (best ? '<p class="small" style="margin-top:12px">Your best score on each block:</p><div>' + best + '</div>' : "");
+  }
   $("mShop").addEventListener("click", function(){ openShop("upg", "map"); });
   $("preGo").addEventListener("click", startRun);
   $("preShop").addEventListener("click", function(){ openShop("gear", "pre"); });
@@ -1363,10 +1704,11 @@
   $("pQuit").addEventListener("click", openMap);
   $("pSound").addEventListener("click", function(){ save.sound = !save.sound; persist(); $("pSound").textContent = "Sound: " + (save.sound ? "on" : "off"); });
   $("pauseBtn").addEventListener("click", pause);
-  $("wNext").addEventListener("click", function(){ var n = lv.level + 1, w = worldOf(n); if (!worldUnlocked(w)) openShop("worlds", "map"); else openLevel(n); });
+  $("wNext").addEventListener("click", function(){ if ($("wNext").dataset.retry) openLevel(lv.level); else openLevel(lv.level + 1); });
   $("wShop").addEventListener("click", function(){ openShop("upg", "map"); });
   $("wRetry").addEventListener("click", function(){ openLevel(lv.level); });
   $("lRevive").addEventListener("click", revive);
+  $("lBtc").addEventListener("click", btcLife);
   $("lRetry").addEventListener("click", function(){ openLevel(lv.level); });
   $("lShop").addEventListener("click", function(){ openShop("gear", "map"); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ var g = b.dataset.go; if (g === "map") openMap(); else { state = "menu"; show("scrTitle"); } }); });
@@ -1374,26 +1716,33 @@
   document.addEventListener("keydown", function(e){
     var k = e.key;
     if (state === "run"){
-      if (k === " " || k === "ArrowUp" || k === "w" || k === "W"){ e.preventDefault(); jump(); }
+      if (k === "ArrowLeft" || k === "a" || k === "A"){ e.preventDefault(); keyL = true; }
+      else if (k === "ArrowRight" || k === "d" || k === "D"){ e.preventDefault(); keyR = true; }
+      else if (k === " " || k === "ArrowUp" || k === "w" || k === "W"){ e.preventDefault(); if (!e.repeat) jump(); }
       else if (k === "ArrowDown" || k === "s" || k === "S"){ e.preventDefault(); slide(); }
-      else if (k === "f" || k === "F" || k === "x" || k === "X" || k === "ArrowRight" || k === "Enter" || k === "d" || k === "D"){ e.preventDefault(); shoot(); }
+      else if (k === "f" || k === "F" || k === "x" || k === "X" || k === "k" || k === "K" || k === "Enter"){ e.preventDefault(); shoot(); }
       else if (k === "p" || k === "P" || k === "Escape"){ pause(); }
     } else if (state === "pause" && (k === "p" || k === "P" || k === "Escape")) resume();
     else if (state === "pre" && (k === "Enter" || k === " ")){ e.preventDefault(); startRun(); }
   });
-  cv.addEventListener("pointerdown", function(e){
-    if (state !== "run") return;
-    var r = cv.getBoundingClientRect();
-    if (e.clientX - r.left > r.width * 0.6 && e.pointerType !== "mouse") slide(); else jump();
+  document.addEventListener("keyup", function(e){
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") keyL = false;
+    if (k === "ArrowRight" || k === "d" || k === "D") keyR = false;
   });
-  $("tJump").addEventListener("pointerdown", function(e){ e.preventDefault(); jump(); });
-  $("tSlide").addEventListener("pointerdown", function(e){ e.preventDefault(); slide(); });
-  $("tShoot").addEventListener("pointerdown", function(e){ e.preventDefault(); shoot(); });
+  cv.addEventListener("pointerdown", function(e){ if (state === "run" && e.pointerType === "mouse") jump(); });
+  function hold(id, on, off){ var b = $(id); b.addEventListener("pointerdown", function(e){ e.preventDefault(); on(); b.setPointerCapture && b.setPointerCapture(e.pointerId); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){ b.addEventListener(ev, function(){ if (off) off(); }); }); }
+  hold("tLeft", function(){ keyL = true; }, function(){ keyL = false; });
+  hold("tRight", function(){ keyR = true; }, function(){ keyR = false; });
+  hold("tDown", slide);
+  hold("tJump", jump);
+  hold("tShoot", shoot);
   document.addEventListener("visibilitychange", function(){ if (document.hidden) pause(); });
   if (window.matchMedia && matchMedia("(pointer: coarse)").matches) document.body.classList.add("coarse");
 
   // small read-only hook used for automated play-testing
-  window.__BR = { state: function(){ return state; }, run: function(){ return run; }, level: function(){ return lv; }, jump: jump, slide: slide, shoot: shoot, save: function(){ return save; }, open: openLevel, start: startRun };
+  window.__BR = { state: function(){ return state; }, run: function(){ return run; }, level: function(){ return lv; }, jump: jump, slide: slide, shoot: shoot, move: move, save: function(){ return save; }, open: openLevel, start: startRun };
 
   renderWallet(); resize(); requestAnimationFrame(frame);
 })();

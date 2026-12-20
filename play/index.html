@@ -101,6 +101,14 @@
   @media (max-width:520px){ .roles{ grid-template-columns:1fr; } }
   .role{ display:flex; gap:8px; align-items:flex-start; font-size:13px; color:var(--muted); }
   .role .chip{ flex:none; }
+  .lbt{ width:100%; border-collapse:collapse; font-family:"Share Tech Mono",monospace; font-size:13px; }
+  .lbt th{ color:var(--muted); text-align:left; font-weight:400; padding:6px; border-bottom:1px solid var(--border); }
+  .lbt td{ padding:7px 6px; border-bottom:1px solid var(--border); }
+  .lbt .r{ text-align:right; } .lbt tr.me td{ background:rgba(52,211,153,.10); }
+  .lbt tr.gap td{ text-align:center; color:var(--faint); padding:2px; }
+  .lbt .you{ font-size:10px; background:var(--mint); color:#0B1220; padding:1px 5px; margin-left:4px; }
+  .sel{ background:var(--surface); color:var(--text); border:1px solid var(--border); padding:6px 10px; font-family:"Share Tech Mono",monospace; }
+  @media (max-width:560px){ .lbt{ font-size:11.5px; } .lbt th, .lbt td{ padding:6px 3px; } }
   #roadmap{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 12px; }
   #roadmap .rm{ display:inline-flex; align-items:center; gap:6px; padding:3px 8px 3px 3px; border:1px solid var(--border); font-family:"Share Tech Mono",monospace; font-size:11px; letter-spacing:.04em; color:#5d6b85; opacity:.55; }
   #roadmap .rm i{ font-style:normal; min-width:22px; text-align:center; background:#1b2537; color:#8b97ad; padding:1px 3px; }
@@ -161,8 +169,10 @@
       <div class="panel wide">
         <div class="lab">// Leaderboard</div>
         <h2>Top investigators</h2>
-        <p class="small">Best runs on this device. A worldwide leaderboard is coming soon.</p>
+        <div class="tabs" id="boardTabs"></div>
+        <p class="small" id="boardNote"></p>
         <div id="boardList"></div>
+        <p class="small" style="margin-top:10px;color:var(--faint)">Your investigator name and scores are shown publicly. No email, no sign-up. Set your name on the title screen.</p>
         <div class="btns"><button class="btn ghost" data-go="title" type="button">&larr; Back</button></div>
       </div>
     </section>
@@ -290,6 +300,6 @@
 
   </div>
 </div>
-<script src="/play/game.js?v=20261224"></script>
+<script src="/play/game.js?v=20261225"></script>
 </body>
 </html>

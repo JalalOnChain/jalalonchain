@@ -6,6 +6,8 @@
 
   /* ================= CONFIG ================= */
   var TOTAL_LEVELS = 100;
+  // worldwide leaderboard (Supabase). Leave url empty and the game keeps a device-only board.
+  var ONLINE = { url: "https://ffazrekgiejglrsqpauy.supabase.co", key: "sb_publishable_rmh_SeTunGvbSKW7gfpDeA_2Hi8uFej" };
 
   var COIN = {
     btc: { sym: "\u20BF", name: "BTC", color: "#F5B93A", job: "Hearts and extra lives (rare)" },
@@ -1665,6 +1667,7 @@
   function starsNeeded(level){ return level > 70 ? 3 : 2; }
   function recordScore(level, score, stars){
     save.best = save.best || {}; save.board = save.board || [];
+    if (score > 0){ save.outbox = (save.outbox || []).concat([{ level: level, score: Math.round(score), stars: stars }]).slice(-30); setTimeout(flushOutbox, 300); }
     if (!save.best[level] || score > save.best[level]) save.best[level] = score;
     save.board.push({ n: save.name || "Investigator", s: score, l: level, st: stars, d: Date.now() });
     save.board.sort(function(a, b){ return b.s - a.s; }); save.board = save.board.slice(0, 20);
@@ -1960,8 +1963,79 @@
   $("bBoard").addEventListener("click", function(){ renderBoard(); show("scrBoard"); });
   $("pName").value = save.name || "";
   $("pName").addEventListener("input", function(){ save.name = $("pName").value.trim().slice(0, 16); persist(); });
-  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* ---- worldwide board ---- */
+  function playerId(){
+    if (!save.pid){
+      save.pid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){ var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+      persist();
+    }
+    return save.pid;
+  }
+  function publicName(){ return (save.name || "").trim() || ("Investigator " + playerId().slice(0, 4).toUpperCase()); }
+  function api(path, body){
+    var ctl = window.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function(){ ctl.abort(); }, 8000) : null;
+    var h = { "apikey": ONLINE.key, "Content-Type": "application/json", "Prefer": "return=minimal" };
+    if (/^eyJ/.test(ONLINE.key)) h.Authorization = "Bearer " + ONLINE.key; // older-style anon keys
+    return fetch(ONLINE.url.replace(/\/$/, "") + "/rest/v1/" + path, { method: "POST", headers: h, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ if (tm) clearTimeout(tm); return r; }, function(e){ if (tm) clearTimeout(tm); throw e; });
+  }
+  var sending = false;
+  function flushOutbox(){
+    if (!ONLINE.url || sending || !save.outbox || !save.outbox.length) return;
+    sending = true;
+    var it = save.outbox[0];
+    api("runs", { player: playerId(), name: publicName(), level: it.level, score: Math.min(it.score, 5000 + it.level * 500), stars: it.stars })
+      .then(function(r){ return r.text().then(function(t){ return { ok: r.ok, status: r.status, text: t }; }); })
+      .then(function(r){
+        sending = false;
+        if (/slow down/.test(r.text)){ setTimeout(flushOutbox, 6000); return; }               // too quick: try again shortly
+        if (r.ok || r.status === 400 || r.status === 409 || r.status === 422){                // sent, or bad data the server will never take
+          save.outbox.shift(); persist();
+          if (save.outbox.length) setTimeout(flushOutbox, 6000);
+        }                                                                                     // anything else (offline, server down): keep it for later
+      }, function(){ sending = false; });
+  }
+  var boardTab = "all", boardBlock = 1;
+  function boardRows(rows, kind){
+    if (!rows.length) return '<p class="small">No scores yet. Be the first on the board!</p>';
+    var head = kind === "block" ? '<tr><th>#</th><th>Name</th><th class="r">Score</th><th>Stars</th></tr>'
+      : '<tr><th>#</th><th>Name</th><th class="r">Total score</th><th class="r">Best run</th><th class="r">Top block</th><th class="r">&#9733;</th></tr>';
+    var body = rows.map(function(r, i){
+      var gap = i > 0 && r.is_me && r.rank > (kind === "block" ? 10 : 10) && !rows[i - 1].is_me ? '<tr class="gap"><td colspan="6">&middot; &middot; &middot;</td></tr>' : "";
+      var medal = r.rank === 1 ? "#F5B93A" : r.rank === 2 ? "#cbd5e1" : r.rank === 3 ? "#d4915a" : "";
+      return gap + '<tr class="' + (r.is_me ? "me" : "") + '"><td' + (medal ? ' style="color:' + medal + ';font-weight:700"' : "") + '>' + r.rank + '</td><td>' + esc(r.name) + (r.is_me ? ' <span class="you">YOU</span>' : "") + '</td>' +
+        (kind === "block" ? '<td class="r"><b>' + Number(r.score).toLocaleString() + '</b></td><td style="color:#F5B93A">' + "\u2605".repeat(r.stars) + '</td>'
+          : '<td class="r"><b>' + Number(r.total).toLocaleString() + '</b></td><td class="r">' + Number(r.best_run).toLocaleString() + '</td><td class="r">' + (r.top_block || "\u2013") + '</td><td class="r" style="color:#F5B93A">' + r.stars + '</td>') + '</tr>';
+    }).join("");
+    return '<table class="lbt">' + head + body + '</table>';
+  }
   function renderBoard(){
+    var tabs = [["all", "All time"], ["week", "This week"], ["block", "By block"], ["device", "This device"]];
+    if (!ONLINE.url) tabs = [["device", "This device"]], boardTab = "device";
+    $("boardTabs").innerHTML = tabs.map(function(t){ return '<button class="tab' + (boardTab === t[0] ? " on" : "") + '" data-bt="' + t[0] + '" type="button">' + t[1] + '</button>'; }).join("");
+    $("boardNote").innerHTML = boardTab === "device" ? "Your best runs on this device." :
+      boardTab === "week" ? "Resets every Monday at 12:00 am IST. Total = your best score on each block this week, added up." :
+      boardTab === "block" ? "Each investigator's best run on this block." :
+      "Total = your best score on each block, added up. Best run = your highest single climb.";
+    if (boardTab === "device") return renderDeviceBoard();
+    var box = $("boardList"), pick = "";
+    if (boardTab === "block"){
+      var opts = ""; for (var n = 1; n <= TOTAL_LEVELS; n++) opts += '<option value="' + n + '"' + (n === boardBlock ? " selected" : "") + '>Block ' + n + '</option>';
+      pick = '<div style="margin:2px 0 10px"><select id="boardSel" class="sel">' + opts + '</select></div>';
+    }
+    box.innerHTML = pick + '<p class="small">Loading the worldwide board&hellip;</p>';
+    var mine = playerId(), want = boardTab + boardBlock;
+    flushOutbox();
+    var call = boardTab === "block" ? api("rpc/block_board", { lvl: boardBlock, me: mine }) : api("rpc/board", { kind: boardTab, me: mine });
+    call.then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(rows){ if (boardTab + boardBlock !== want) return; box.innerHTML = pick + boardRows(rows || [], boardTab === "block" ? "block" : "all"); })
+      .catch(function(){ if (boardTab + boardBlock !== want) return; box.innerHTML = pick + '<p class="small" style="color:#FCA5A5">Couldn\'t reach the worldwide board. Check your connection and try again, or look at This device.</p>'; });
+  }
+  $("boardTabs").addEventListener("click", function(e){ var b = e.target.closest("[data-bt]"); if (!b) return; boardTab = b.dataset.bt; renderBoard(); });
+  $("boardList").addEventListener("change", function(e){ if (e.target.id === "boardSel"){ boardBlock = +e.target.value; renderBoard(); } });
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function renderDeviceBoard(){
     var b = save.board || [], rows = b.slice(0, 10).map(function(r, i){
       return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.n) + '</td><td style="text-align:right"><b>' + r.s.toLocaleString() + '</b></td><td>Block ' + r.l + '</td><td style="color:#F5B93A">' + "\u2605".repeat(r.st) + '</td></tr>'; }).join("");
     var best = Object.keys(save.best || {}).map(Number).sort(function(a, c){ return a - c; }).map(function(l){ return '<span class="chip" style="margin:3px">B' + l + ' \u00B7 ' + save.best[l].toLocaleString() + '</span>'; }).join("");
@@ -2017,5 +2091,6 @@
   window.__BR = { build: buildLevel, scams: SCAMS, threatDef: THREAT, state: function(){ return state; }, run: function(){ return run; }, level: function(){ return lv; }, jump: jump, slide: slide, shoot: shoot, move: move, save: function(){ return save; }, open: openLevel, start: startRun };
 
   renderWallet(); resize(); requestAnimationFrame(frame);
+  setTimeout(flushOutbox, 2500);
   if (freshStart) setTimeout(function(){ toast("New climbing version: everyone starts fresh!"); }, 600);
 })();

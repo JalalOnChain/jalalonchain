@@ -46,6 +46,13 @@
   #topbar a.home{ color:var(--text); text-decoration:none; font-family:"Orbitron",sans-serif; font-weight:800; font-size:15px; white-space:nowrap; }
   #topbar a.home em{ font-style:normal; color:var(--mint); }
   .wallet{ margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .wallet{ align-items:center; }
+  .wlab{ font-family:"Share Tech Mono",monospace; font-size:10px; letter-spacing:.16em; color:var(--muted); margin-right:2px; }
+  @media (max-width:640px){ .wlab{ font-size:8px; letter-spacing:.06em; margin-right:0; } .wallet{ gap:3px; flex-wrap:nowrap; } #topbar a.home{ font-size:13px; }
+    #wallet .chip{ font-size:11px; gap:3px; padding:2px 5px 2px 3px; } #wallet .chip i{ min-width:14px; height:14px; padding:0 3px; }
+    #wallet .chip.eth i, #wallet .chip.sol i, #wallet .chip.trx i{ font-size:7px; letter-spacing:0; } }
+  .wallet.drain .chip.btc{ animation:drain 1.2s ease-out; }
+  @keyframes drain{ 0%,40%{ background:#7f1d1d; border-color:#FF5A6A; transform:scale(1.15); } 100%{ transform:none; } }
   .chip{ display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 6px; background:var(--surface); border:1px solid var(--border); font-family:"Share Tech Mono",monospace; font-size:13px; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); }
   .chip i{ font-style:normal; display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 5px; font-size:12px; font-weight:700; color:#0B1220; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
   .chip.btc i{ background:var(--btc); } .chip.eth i{ background:var(--eth); } .chip.sol i{ background:var(--sol); } .chip.trx i{ background:var(--trx); } .chip.eth i,.chip.sol i,.chip.trx i{ font-size:9px; letter-spacing:.04em; clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 50%,calc(100% - 5px) 100%,5px 100%,0 50%); }
@@ -189,7 +196,7 @@
         <p><b style="color:var(--text)">Run faster, jump higher.</b> A running jump can skip floors, and multi-floor jumps score big. You bounce off the walls without losing speed. Rocket Boots give a double jump.</p>
         <h2 style="margin-top:12px">Fire or fail</h2>
         <p>Stars come from <b style="color:var(--text)">blocking threats</b> with your node gun (it aims itself). &#9733; reach the top. &#9733;&#9733; block 60% of threats. &#9733;&#9733;&#9733; block 85% and grab 60% of the coins. You need <b style="color:var(--text)">&#9733;&#9733; to unlock the next block</b>, and <b style="color:var(--text)">&#9733;&#9733;&#9733; from block 71</b>.</p>
-        <p><b style="color:#FF5A6A">HACKERS</b> patrol the platforms and jump when you jump, so shoot them. Each type wears its own outfit: <b>Script Kiddie</b> (hoodie and backwards cap), <b>Phisher</b> (burglar mask, beanie, swag sack and a fishing rod with a key), <b>Fake Support</b> (suit and headset) and <b>Rug Puller</b> (cowboy hat and a rug). If one reaches you, you lose a heart and 20% of your run coins.</p>
+        <p><b style="color:#FF5A6A">HACKERS</b> stay on their platforms and fire glowing <b style="color:#FF5A6A">EXPLOIT TXs</b> at you from the device in their hand; it glows just before they fire. Dodge a TX or shoot it down. Each TX that hits you steals coins, and the <b>3rd hit from the same hacker drains 1 &#8383; from your wallet</b>. <b>Script Kiddie</b> (hoodie, red backwards cap) steals TRX, <b>Phisher</b> (burglar mask, swag sack, fishing rod) steals SOL, <b>Fake Support</b> (suit, headset) steals ETH, and <b>Rug Puller</b> (cowboy hat, rug) steals a bit of everything. Shoot the hacker to stop its TXs. Touching a hacker costs a heart and 20% of your climb coins.</p>
         <h2 style="margin-top:12px">Other threats</h2>
         <p><b style="color:#F5B93A">SPAM</b> flies across the shaft. <b style="color:#3EE8B5">SCAM</b> coins roll along platforms. <b style="color:#C084FC">PONZI</b> pyramids bounce. <b style="color:#FF4F7B">DRAINERS</b> crawl towards you. <b style="color:#FB923C">SANDWICH BOTS</b> hover over your swap platform: shoot the bot before you land, or you get sandwiched (bot buys first, sells after). <b style="color:#FF8A3D">MEV beams</b> sweep across the tower: wait for them to switch off.</p>
         <h2 style="margin-top:12px">Scam blocks</h2>
@@ -302,6 +309,6 @@
 
   </div>
 </div>
-<script src="/play/game.js?v=20261227"></script>
+<script src="/play/game.js?v=20261228"></script>
 </body>
 </html>

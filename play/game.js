@@ -114,7 +114,7 @@
   function scamOf(id){ return SCAMS.filter(function(x){ return x.id === id; })[0] || SCAMS[0]; }
   // what the moving threats and hacker types are, for the NEW THREAT card and the roadmap
   var THREAT_TIP = {
-    hacker: "Robots in thief outfits patrol the platforms and jump when you jump. Shoot them before they reach you.",
+    hacker: "Robots in thief outfits fire EXPLOIT TXs from a device in their hand. Dodge or shoot the TXs: 3 hits from one hacker drains 1 \u20BF from your wallet. Shoot the hacker to stop it.",
     spam: "Spam envelopes fly across the tower. One node each.",
     airdrop: "Real airdrops are calm with a \u2713: grab them. Fake ones shout, have typos or ask you to connect your wallet: shoot them.",
     scam: "Scam coins roll along the platforms. Shoot them, don't catch them.",
@@ -139,10 +139,16 @@
   // hackers are clever: they talk, and they jump when you jump
   var HACK_LINES = ["gm ser \uD83D\uDE0F", "sign here pls \u2192", "nice seed phrase", "I read your docs", "0-day loading\u2026", "trust me bro", "your keys, my coins", "approve() me \uD83D\uDE09", "wen rug?", "DYOR... I did"];
   var HACKERS = {
-    kiddie:  { tag: "SCRIPT KIDDIE", from: 1,  hp: 2, tip: "Hoodie and red backwards cap. Copy-pastes attacks. 2 hits.", body: "#20242e", lines: ["gm ser \uD83D\uDE0F", "trust me bro", "I copy-pasted this", "wen rug?"] },
-    phisher: { tag: "PHISHER",       from: 6,  hp: 2, tip: "Burglar mask, beanie and a fishing rod with a key. Wants your wallet. 2 hits.", body: "#0B0D12", lines: ["verify your wallet \uD83C\uDFA3", "click this link", "your account is locked", "free mint here"] },
-    support: { tag: "FAKE SUPPORT",  from: 15, hp: 3, tip: "Suit, headset and a fake SUPPORT badge. Real support never asks for your seed. 3 hits.", body: "#1e2a4a", lines: ["hi, I'm from support", "share your screen pls", "just need your seed", "ticket #4421 \u2705"] },
-    rugger:  { tag: "RUG PULLER",    from: 25, hp: 3, tip: "Cowboy hat and a rug. Builds hype, then runs with the money. 3 hits.", body: "#3a2016", lines: ["LP locked (not)", "devs doxxed (not)", "100x soon \uD83D\uDE80", "it's a long game"] }
+    kiddie:  { tag: "SCRIPT KIDDIE", from: 1,  hp: 2, tip: "Hoodie and red backwards cap. His EXPLOIT TXs steal TRX (1, 2, 3), then 1 \u20BF. 2 hits to stop him.", body: "#20242e", lines: ["gm ser \uD83D\uDE0F", "trust me bro", "I copy-pasted this", "wen rug?"] },
+    phisher: { tag: "PHISHER",       from: 6,  hp: 2, tip: "Burglar mask, beanie and a fishing rod with a key. His EXPLOIT TXs steal SOL (1, 2, 3), then 1 \u20BF. 2 hits to stop him.", body: "#0B0D12", lines: ["verify your wallet \uD83C\uDFA3", "click this link", "your account is locked", "free mint here"] },
+    support: { tag: "FAKE SUPPORT",  from: 15, hp: 3, tip: "Suit, headset and a fake SUPPORT badge. His EXPLOIT TXs steal ETH (1, 1, 2), then 1 \u20BF. 3 hits to stop him.", body: "#1e2a4a", lines: ["hi, I'm from support", "share your screen pls", "just need your seed", "ticket #4421 \u2705"] },
+    rugger:  { tag: "RUG PULLER",    from: 25, hp: 3, tip: "Cowboy hat and a rug. His EXPLOIT TXs steal TRX, SOL and ETH (1, 2, 3 of each), then 1 \u20BF. 3 hits to stop him.", body: "#3a2016", lines: ["LP locked (not)", "devs doxxed (not)", "100x soon \uD83D\uDE80", "it's a long game"] }
+  };
+  var EXPLOIT_TX = {
+    kiddie:  { coins: ["trx"],               amt: [1, 2, 3], color: "#FF8A3D" },
+    phisher: { coins: ["sol"],               amt: [1, 2, 3], color: "#3EE8B5" },
+    support: { coins: ["eth"],               amt: [1, 1, 2], color: "#9AA3FF" },
+    rugger:  { coins: ["trx", "sol", "eth"], amt: [1, 2, 3], color: "#FF5A6A" }
   };
   var THREAT_ORDER = ["hacker", "spam", "airdrop", "scam", "poison", "ponzi", "drainer", "sandwich"];
 
@@ -175,7 +181,8 @@
   var $ = function(id){ return document.getElementById(id); };
   function chip(k, n){ return '<span class="chip ' + k + '"><i>' + COIN[k].sym + '</i>' + (n == null ? COIN[k].name : n) + '</span>'; }
   function priceChip(k, n){ return '<span class="chip ' + k + '"><i>' + COIN[k].sym + '</i>' + n + (COIN[k].sym.length > 1 ? '' : ' ' + COIN[k].name) + '</span>'; }
-  function renderWallet(){ $("wallet").innerHTML = COIN_KEYS.map(function(k){ return chip(k, Math.floor(save.coins[k])); }).join(""); }
+  function shortNum(n){ n = Math.floor(n); return n < 1000 ? String(n) : n < 10000 ? (Math.floor(n / 100) / 10) + "k" : n < 1e6 ? Math.floor(n / 1000) + "k" : (Math.floor(n / 1e5) / 10) + "M"; }
+  function renderWallet(){ $("wallet").innerHTML = '<span class="wlab">WALLET</span>' + COIN_KEYS.map(function(k){ return chip(k, shortNum(save.coins[k])).replace('<span class="chip', '<span title="' + Math.floor(save.coins[k]).toLocaleString() + " " + COIN[k].name + '" class="chip'); }).join(""); }
   var toastT = 0;
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function(){ t.style.display = "none"; }, 1800); }
   var screens = ["scrTitle", "scrBoard", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose"];
@@ -318,7 +325,7 @@
     run = { x: VW / 2, y: 0, vx: 0, vy: 0, ground: true, jumps: 0, face: 1, onPlat: lv.plats[0],
             hearts: hearts, maxHearts: hearts, hits: 0, inv: 0, shield: !!gearUse.shield, mega: gearUse.mega ? 15 : 0, jet: !!gearUse.jet,
             got: { btc: 0, eth: 0, sol: 0, trx: 0 }, taken: 0, t: 0, fx: [], over: false, revived: false,
-            foes: [], shots: [], cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [],
+            foes: [], shots: [], etx: [], txInv: 0, cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [],
             total: 0, kills: 0, score: 0, combo: 0, shake: 0, btcLives: 0, ts: 1,
             camY: -VH + 70, scroll: 0, elapsed: 0, bestFloor: 0, hurry: 0, lastHurry: 0 };
     lv.coins.forEach(function(c){ c.taken = false; c.px = c.x; c.py = c.y; });
@@ -392,6 +399,22 @@
     run.fx.push({ t: "txt", x: clamp(run.x, 90, VW - 90), y: y, s: msg, c: T.color, life: 1.6 });
     loseHeart();
   }
+  function exploitHit(e){
+    var X = EXPLOIT_TX[e.kind], src = e.src, n = src.txHits = (src.txHits || 0) + 1, amt = X.amt[Math.min(2, n - 1)], parts = [];
+    X.coins.forEach(function(k){ takeCoins(k, amt); parts.push("-" + amt + " " + COIN[k].name); });
+    run.txInv = 0.5; run.shake = Math.max(run.shake, 0.15); sfx.hit(); (run.hitLog = run.hitLog || []).push("etx");
+    run.fx.push({ t: "txt", x: clamp(run.x, 100, VW - 100), y: run.y - 80, s: "EXPLOIT TX " + parts.join(" ") + "  (" + Math.min(n, 3) + "/3)", c: X.color, life: 1.5 });
+    if (n >= 3){
+      src.txHits = 0;
+      if (save.coins.btc >= 1){
+        save.coins.btc -= 1; persist(); renderWallet();
+        var wb = $("wallet"); wb.classList.remove("drain"); void wb.offsetWidth; wb.classList.add("drain");
+        run.fx.push({ t: "big", x: clamp(run.x, 100, VW - 100), y: run.y - 120, s: "WALLET DRAINED -1 \u20BF", c: "#F5B93A", life: 1.3, big: true });
+        run.flashW = 0.15; run.hitstop = 0.1;
+      } else run.fx.push({ t: "txt", x: clamp(run.x, 110, VW - 110), y: run.y - 112, s: "3 EXPLOIT TXs, but your \u20BF wallet is empty", c: "#F5B93A", life: 1.5 });
+    }
+    persist();
+  }
   function burst(x, y, c, n){ for (var i = 0; i < n; i++){ var a = Math.random() * 6.28, v = 80 + Math.random() * 200; run.fx.push({ t: "p", x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, c: c, life: 0.5 + Math.random() * 0.3 }); } }
   function catchDrop(f){
     if (f.real){
@@ -439,11 +462,11 @@
     burst(cx, cy, S.c, o.maxHp >= 3 ? 26 : 14);
     for (var dbi = 0; dbi < 7 + o.maxHp * 2; dbi++){ var da = -Math.PI * (0.15 + Math.random() * 0.7), dv = 120 + Math.random() * 160;
       run.fx.push({ t: "p", x: o.x + Math.random() * o.w, y: o.y - Math.random() * o.h, vx: Math.cos(da) * dv * (Math.random() < 0.5 ? -1 : 1), vy: Math.sin(da) * dv, c: dbi % 3 ? S.c : "#0B1220", sz: 5 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 16, life: 0.7 + Math.random() * 0.3 }); }
+    var headline = lv.level - S.from <= 2 || o.maxHp >= 3; // a new scam or a 3-hit one gets a headline
     if (headline){
       run.fx.push({ t: "big", x: clamp(cx, 100, VW - 100), y: cy - 46, s: o.lab + " EXPOSED!", c: S.c, life: 1.3, big: o.maxHp >= 3 });
       if (o.maxHp >= 3){ run.hitstop = 0.08; run.shake = Math.max(run.shake, 0.15); }
     }
-    var headline = lv.level - S.from <= 2 || o.maxHp >= 3;
     if (!headline) run.fx.push({ t: "txt", x: clamp(cx, 70, VW - 70), y: cy - 26, s: o.lab + " CLEARED", c: S.c, life: 1.0 });
     run.fx.push({ t: "txt", x: clamp(cx, 70, VW - 70), y: cy - 12, s: parts.join(" "), c: "#E7ECF5", life: 0.9 });
     run.fx.push({ t: "boom", x: cx, y: cy, c: S.c, life: 0.35 });
@@ -632,6 +655,17 @@
         var gy0 = p.y - 30;
         if (f.y >= gy0 - 0.5 && run.vy < -100 && Math.abs(run.x - f.x) < 140 && Math.abs(run.y - p.y) < 170 && f.cd <= 0){ f.vy = -560; f.cd = 1.6; f.say = "nope \uD83D\uDE0F"; } // you jump, they jump
         if (f.y < gy0 || f.vy < 0){ f.vy += GRAV * dt; f.y += f.vy * dt; if (f.y >= gy0){ f.y = gy0; f.vy = 0; } }
+        // exploit TXs: only while the hacker is on screen and you're within reach
+        if (f.fire == null) f.fire = 1.4 + Math.random() * 1.6;
+        var onScr = f.y > run.camY + 40 && f.y < run.camY + VH - 60, inReach = Math.abs(run.y - f.y) < 380;
+        if (onScr && inReach){
+          f.fire -= dt; f.charge = f.fire < 0.6;
+          if (f.fire <= 0){
+            var ox2 = f.x - 19, oy2 = f.y + 2, aim = Math.atan2(run.y - 30 - oy2, run.x - ox2), spd = 85 + lv.world * 6;
+            run.etx.push({ x: ox2, y: oy2, vx: Math.cos(aim) * spd, vy: Math.sin(aim) * spd, src: f, kind: f.kind || "kiddie", t: 0 });
+            f.fire = Math.max(1.8, 3.4 - lv.world * 0.17); f.charge = false; beep(380, .08, "sawtooth", .03);
+          }
+        } else f.charge = false;
       }
       else if (f.k === "spam"){ f.x += f.dir * (70 + lvl * 0.9) * dt; f.y = f.base + Math.sin(f.t * 5 + f.ph) * 18; if (f.x < -80 || f.x > VW + 80) f.alive = false; }
       else if (f.k === "scam"){ if (p && p.move) f.x += p.dx - p.pdx; f.x += f.vx * dt; if (f.x < px0 + 10){ f.x = px0 + 10; f.vx = Math.abs(f.vx); } if (f.x > px1 - 10){ f.x = px1 - 10; f.vx = -Math.abs(f.vx); } }
@@ -664,6 +698,9 @@
     });
     run.shots.forEach(function(s){
       if (s.life <= 0) return;
+      for (var ei = 0; ei < run.etx.length; ei++){ var e = run.etx[ei];
+        if (!e.dead && Math.abs(s.x - e.x) < 26 && Math.abs(s.y - e.y) < 10){ s.life = 0; e.dead = true; run.score += 5;
+          run.fx.push({ t: "txt", x: clamp(e.x, 60, VW - 60), y: e.y - 12, s: "TX BLOCKED", c: "#E7ECF5", life: 0.7 }); burst(e.x, e.y, EXPLOIT_TX[e.kind].color, 8); return; } }
       for (var oi2 = 0; oi2 < lv.obs.length; oi2++){ var o = lv.obs[oi2];
         if (o.dead || s.x < o.x - 2 || s.x > o.x + o.w + 2 || s.y > o.y || s.y < o.y - o.h - 14) continue;
         s.life = 0; o.hp--; o.hurtT = 0.15;
@@ -673,6 +710,23 @@
     });
     lv.obs = lv.obs.filter(function(o){ return !o.dead; });
     run.shots = run.shots.filter(function(s){ return s.life > 0 && s.x > -40 && s.x < VW + 40; });
+
+    // exploit TXs
+    if (run.txInv > 0) run.txInv -= dt;
+    var eb = playerBox();
+    run.etx.forEach(function(e){
+      if (e.dead) return;
+      e.t += dt; e.x += e.vx * dt; e.y += e.vy * dt;
+      if (!e.src.alive){ e.dead = true; burst(e.x, e.y, "#94A3B8", 5); return; } // hacker stopped: its TXs fizzle out
+      if (e.x < -40 || e.x > VW + 40 || e.y > run.camY + VH + 40 || e.y < run.camY - 80 || e.t > 9){ e.dead = true; return; }
+      if (e.x + 22 > eb.x0 && e.x - 22 < eb.x1 && e.y + 6 > eb.y0 && e.y - 6 < eb.y1){
+        e.dead = true;
+        if (run.inv > 0 || run.txInv > 0){ burst(e.x, e.y, "#94A3B8", 5); return; }
+        exploitHit(e);
+      }
+    });
+    run.etx = run.etx.filter(function(e){ return !e.dead; });
+    if (state !== "run") return;
 
     // touching threats
     var bb = playerBox();
@@ -926,6 +980,16 @@
     ctx.fillStyle = T.color; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillText(T.name, x, y - (f.k === "ponzi" ? 26 : 20));
   }
+  function drawExploitTx(e, t){
+    var c = EXPLOIT_TX[e.kind].color, a = Math.atan2(e.vy, e.vx);
+    for (var k = 1; k <= 4; k++){ ctx.globalAlpha = 0.28 - k * 0.06; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(e.x - Math.cos(a) * k * 9, e.y - Math.sin(a) * k * 9, 4 - k * 0.6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    var pulse = 0.55 + 0.45 * Math.sin(t * 10 + e.x);
+    ctx.save(); ctx.shadowColor = c; ctx.shadowBlur = 10 + pulse * 6;
+    ctx.fillStyle = "#140a0e"; roundRect(e.x - 25, e.y - 7, 50, 14, 4); ctx.fill();
+    ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = c; ctx.font = "bold 7px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("EXPLOIT TX", e.x, e.y + 0.5); ctx.textBaseline = "alphabetic";
+  }
   function drawHacker(f, x, y, t){
     var flash = f.hurtT > 0, step = Math.sin(t * 14 + f.x * 0.05), gy = y + 30; if (flash) f.hurtT -= 1 / 60;
     ctx.save(); ctx.translate(x, gy); ctx.scale(-1, 1); // faces left, towards you
@@ -976,10 +1040,11 @@
     // arm holding a phone/laptop
     ctx.strokeStyle = "#3b3f4a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(10, -36); ctx.lineTo(17, -28); ctx.stroke();
     ctx.fillStyle = "#11151d"; ctx.fillRect(15, -34, 9, 12); ctx.fillStyle = "#34D399"; ctx.fillRect(16.5, -32, 6, 1.5); ctx.fillRect(16.5, -29, 4, 1.5); ctx.fillRect(16.5, -26, 5, 1.5);
+    if (f.charge){ var cg = 0.5 + 0.5 * Math.sin(t * 30), cc = EXPLOIT_TX[kind].color; ctx.save(); ctx.globalAlpha = 0.45 + cg * 0.5; ctx.shadowColor = cc; ctx.shadowBlur = 14; ctx.fillStyle = cc; ctx.fillRect(15, -34, 9, 12); ctx.restore(); }
     ctx.restore();
     // health pips + name tag
     for (var i = 0; i < f.maxHp; i++){ ctx.fillStyle = i < f.hp ? "#FF5A6A" : "rgba(255,255,255,.2)"; ctx.fillRect(x - f.maxHp * 4 + i * 8, gy - 82, 6, 3); }
-    ctx.fillStyle = "#FF5A6A"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(HACKERS[f.kind || "kiddie"].tag, x, gy - 86);
+    ctx.fillStyle = "#FF5A6A"; ctx.font = "bold 9px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(HACKERS[f.kind || "kiddie"].tag + (f.txHits ? "  TX " + f.txHits + "/3" : ""), x, gy - 86);
     // speech bubble (smart talk)
     var line = f.say || f.line;
     if (line && f.y > run.camY + 70){
@@ -1526,6 +1591,7 @@
     if (run.flash > 0){ ctx.fillStyle = "rgba(52,211,153,.9)"; ctx.beginPath(); ctx.arc(run.x + fc * 23, run.y - 32, 6, 0, 7); ctx.fill(); }
     }
     run.foes.forEach(function(f){ if (!f.gate && (f.alive || f.pad)) drawFoe(f, t); });
+    run.etx.forEach(function(e){ drawExploitTx(e, t); });
     ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 10;
     run.shots.forEach(function(s){
       var a = Math.atan2(s.vy, s.vx);
@@ -1543,7 +1609,9 @@
       if (f.t === "ring"){ var rr = (0.7 - f.life) * 220; ctx.strokeStyle = f.c; ctx.globalAlpha = Math.max(0, f.life * 1.6); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(f.x, f.y, rr, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
       else if (f.t === "cf"){ ctx.save(); ctx.globalAlpha = Math.min(1, f.life); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.fillStyle = f.c; ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); }
       else if (f.t === "big"){ var age = 1.3 - f.life, sc = age < 0.18 ? 0.4 + age / 0.18 * 0.9 : 1.3 - Math.min(0.3, (age - 0.18) * 1.5);
-        ctx.save(); ctx.globalAlpha = Math.min(1, f.life * 2.5); ctx.translate(f.x, f.y - age * 20); ctx.scale(sc, sc); ctx.font = "bold " + (f.big ? 19 : 14) + "px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "bold " + (f.big ? 19 : 14) + "px 'Share Tech Mono', monospace";
+        var tw0 = ctx.measureText(f.s).width + 8; sc = Math.min(sc, (VW - 16) / tw0); var hx = clamp(f.x, tw0 * sc / 2 + 8, VW - tw0 * sc / 2 - 8); // always fits on screen
+        ctx.save(); ctx.globalAlpha = Math.min(1, f.life * 2.5); ctx.translate(hx, f.y - age * 20); ctx.scale(sc, sc); ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.lineWidth = 4; ctx.strokeStyle = "rgba(5,8,15,.9)"; ctx.strokeText(f.s, 0, 0); ctx.fillStyle = f.c; ctx.fillText(f.s, 0, 0); ctx.restore(); ctx.textBaseline = "alphabetic"; }
     });
     run.fx.forEach(function(f){ if (f.t === "boom" || f.t === "p" || f.t === "ring" || f.t === "cf" || f.t === "big") return; ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c || "#E7ECF5"; ctx.font = "bold 12px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText(f.s, clamp(f.x, 60, VW - 60), f.y); ctx.globalAlpha = 1; });

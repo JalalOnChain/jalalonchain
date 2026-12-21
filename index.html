@@ -194,8 +194,6 @@
   .mp-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin:0 0 14px; }
   .mp-coin{ display:block; padding:16px 18px; color:inherit; text-decoration:none; transition:border-color .15s; }
   .mp-coin:hover{ border-color:var(--accent) !important; }
-  .mp-go{ margin-left:auto; font-size:11.5px; color:var(--text-faint); }
-  .mp-coin:hover .mp-go{ color:var(--accent); }
   .mp-top{ display:flex; align-items:baseline; gap:8px; }
   .mp-sym{ font-family:"Share Tech Mono",monospace; font-weight:700; letter-spacing:.06em; font-size:13px; }
   .mp-sym.k-btc{ color:#F5B93A; } .mp-sym.k-eth{ color:#9AA3FF; }
@@ -666,8 +664,8 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       <span class="hint" id="mpUpdated">&mdash;</span>
     </div>
     <div class="mp-grid">
-      <a class="card mp-coin" id="mpBtc" href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener" title="Bitcoin on CoinGecko"><div class="mp-top"><span class="mp-sym k-btc">BTC</span><span class="mp-name">Bitcoin</span><span class="mp-go">CoinGecko &#8599;</span></div><div class="mp-price">&mdash;</div><div class="mp-meta">&nbsp;</div></a>
-      <a class="card mp-coin" id="mpEth" href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener" title="Ethereum on CoinGecko"><div class="mp-top"><span class="mp-sym k-eth">ETH</span><span class="mp-name">Ethereum</span><span class="mp-go">CoinGecko &#8599;</span></div><div class="mp-price">&mdash;</div><div class="mp-meta">&nbsp;</div></a>
+      <a class="card mp-coin" id="mpBtc" href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener" title="Bitcoin on CoinGecko"><div class="mp-top"><span class="mp-sym k-btc">BTC</span><span class="mp-name">Bitcoin</span></div><div class="mp-price">&mdash;</div><div class="mp-meta">&nbsp;</div></a>
+      <a class="card mp-coin" id="mpEth" href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener" title="Ethereum on CoinGecko"><div class="mp-top"><span class="mp-sym k-eth">ETH</span><span class="mp-name">Ethereum</span></div><div class="mp-price">&mdash;</div><div class="mp-meta">&nbsp;</div></a>
     </div>
     <div class="dominance-row">
       <span class="dom-label">Dominance</span>
@@ -1023,6 +1021,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       .catch(function(){});
   }
   fetchMarketPulse(); setInterval(fetchMarketPulse, 60000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden && Date.now() - mpLiveAt > 60000) fetchMarketPulse(); });
 
   // Plain-English read of the dominance numbers
   function dominanceWhy(items){

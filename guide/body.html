@@ -1,0 +1,219 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 22mm 15mm 16mm 15mm; }
+:root{ --ink:#0B1220; --mint:#14B886; --mint2:#3EE8B5; --ind:#5B63E6; --muted:#5b667a; --line:#dfe4ec; --btc:#F5B93A; --eth:#9AA3FF; --sol:#3EE8B5; --trx:#FF5A6A; }
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:Inter, sans-serif; color:var(--ink); font-size:10pt; line-height:1.5; }
+.mono{ font-family:"DejaVu Sans Mono", monospace; }
+
+/* cover */
+.cover{ width:210mm; height:297mm; background:#0B1220; color:#E7ECF5; position:relative; overflow:hidden; page-break-after:always;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:9mm 9mm; }
+.cover .top{ display:flex; align-items:center; gap:5mm; padding:20mm 18mm 0; }
+.cover .top img{ width:20mm; height:20mm; border-radius:3mm; }
+.cover .brand{ font-size:20pt; font-weight:700; letter-spacing:.01em; }
+.cover .brand span{ color:var(--mint2); }
+.cover .tag{ font-family:"DejaVu Sans Mono", monospace; font-size:8pt; letter-spacing:.22em; color:#8a97ad; }
+.cover .mid{ position:absolute; left:18mm; right:18mm; top:78mm; }
+.eyebrow{ font-family:"DejaVu Sans Mono", monospace; font-size:8.5pt; letter-spacing:.2em; color:var(--mint2); text-transform:uppercase; }
+.cover h1{ font-size:44pt; line-height:1.02; margin:4mm 0 3mm; font-weight:800; letter-spacing:-.01em; }
+.cover h1 .a{ color:var(--mint2); } .cover h1 .b{ color:#9AA3FF; }
+.beta{ display:inline-block; font-family:"DejaVu Sans Mono", monospace; font-size:10pt; letter-spacing:.14em; background:var(--mint2); color:#06140E; padding:1mm 3mm; vertical-align:middle; margin-left:3mm; }
+.cover .sub{ font-size:15pt; color:#c9d3e3; margin:0 0 8mm; }
+.cover .shot{ width:100%; border:1px solid rgba(62,232,181,.45); clip-path:polygon(5mm 0,100% 0,100% calc(100% - 5mm),calc(100% - 5mm) 100%,0 100%,0 5mm); }
+.cover .foot{ position:absolute; left:18mm; right:18mm; bottom:16mm; display:flex; justify-content:space-between; font-family:"DejaVu Sans Mono", monospace; font-size:8pt; letter-spacing:.12em; color:#8a97ad; border-top:1px solid rgba(255,255,255,.12); padding-top:4mm; }
+.coins{ display:flex; gap:3mm; margin-top:7mm; }
+
+/* coin badge */
+.c{ display:inline-flex; align-items:center; justify-content:center; min-width:9mm; height:5.2mm; padding:0 1.6mm; font-family:"DejaVu Sans Mono", monospace; font-weight:700; font-size:7pt; color:#0B1220; clip-path:polygon(1.4mm 0,calc(100% - 1.4mm) 0,100% 50%,calc(100% - 1.4mm) 100%,1.4mm 100%,0 50%); vertical-align:middle; }
+.c.btc{ background:var(--btc); font-size:8.5pt; min-width:6mm; } .c.eth{ background:var(--eth); } .c.sol{ background:var(--sol); } .c.trx{ background:var(--trx); }
+
+/* running header */
+.rh{ display:flex; align-items:center; justify-content:space-between; border-bottom:1.5px solid var(--ink); padding-bottom:2mm; margin-bottom:6mm; }
+.rh .l{ display:flex; align-items:center; gap:2.5mm; font-weight:700; font-size:9.5pt; }
+.rh img{ width:7mm; height:7mm; border-radius:1.2mm; }
+.rh .l span{ color:var(--mint); }
+.rh .r{ font-family:"DejaVu Sans Mono", monospace; font-size:7.5pt; letter-spacing:.16em; color:var(--muted); }
+.page{ page-break-after:always; }
+.page:last-child{ page-break-after:auto; }
+
+h2{ font-size:16pt; margin:0 0 1mm; letter-spacing:-.005em; }
+h2 small{ display:block; font-family:"DejaVu Sans Mono", monospace; font-size:7.5pt; letter-spacing:.2em; color:var(--mint); font-weight:400; margin-bottom:1mm; }
+h3{ font-size:11.5pt; margin:6mm 0 1.5mm; }
+p{ margin:0 0 2.5mm; }
+.lead{ font-size:11pt; color:#26324a; }
+section{ margin-bottom:6mm; } h2,h3{ break-after:avoid; } tr{ break-inside:avoid; } .pb{ break-before:page; } .fig img{ width:auto !important; max-width:100%; margin:0 auto; object-fit:contain; }
+table{ width:100%; border-collapse:collapse; margin:2mm 0 3mm; font-size:9pt; break-inside:avoid; }
+th{ text-align:left; font-family:"DejaVu Sans Mono", monospace; font-size:7pt; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:400; border-bottom:1.5px solid var(--ink); padding:1.6mm 2mm; }
+td{ border-bottom:1px solid var(--line); padding:1.8mm 2mm; vertical-align:top; }
+td b{ font-weight:700; }
+.k{ display:inline-block; font-family:"DejaVu Sans Mono", monospace; font-size:8pt; border:1px solid #c4ccd8; border-bottom-width:2px; padding:0 1.4mm; border-radius:1mm; background:#f6f8fb; margin:0 .3mm; }
+.box{ border-left:3px solid var(--mint); background:#f1fbf7; padding:3mm 4mm; margin:3mm 0; break-inside:avoid; }
+.box.warn{ border-color:var(--trx); background:#fff3f4; }
+.box.ind{ border-color:var(--ind); background:#f3f4ff; }
+.box p:last-child{ margin:0; }
+.fig{ margin:3mm 0; break-inside:avoid; }
+.fig img{ width:100%; display:block; border:1px solid var(--line); }
+.fig .cap{ font-size:8pt; color:var(--muted); margin-top:1.5mm; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+.tag2{ font-family:"DejaVu Sans Mono", monospace; font-size:7.5pt; font-weight:700; letter-spacing:.08em; padding:.3mm 1.6mm; color:#fff; }
+.t-spam{ background:#d9971a; } .t-scam{ background:#14a57d; } .t-ponzi{ background:#9b5de5; } .t-exploit{ background:#e5404f; } .t-poison{ background:#1a9fd1; } .t-drainer{ background:#e0335f; }
+.big{ font-size:22pt; font-weight:800; color:var(--mint); line-height:1; }
+.stat{ border:1px solid var(--line); padding:3mm 4mm; }
+.stat .s{ font-size:8.5pt; color:var(--muted); }
+ul{ margin:0 0 2.5mm; padding-left:5mm; } li{ margin-bottom:1mm; }
+.end{ font-size:8pt; color:var(--muted); border-top:1px solid var(--line); padding-top:3mm; margin-top:6mm; }
+
+.sc{ display:flex; gap:2.5mm; align-items:center; border-bottom:1px solid var(--line); padding:1.2mm 0; font-size:8.3pt; line-height:1.35; break-inside:avoid; }
+.sc img{ width:21mm; border-radius:1.2mm; flex:none; }
+.sc .mono{ font-size:7pt; color:var(--muted); }
+.scg{ display:grid; grid-template-columns:1fr 1fr; column-gap:6mm; }
+.wg{ display:grid; grid-template-columns:repeat(5,1fr); gap:2.5mm; }
+.wd img{ width:100%; border-radius:1.2mm; display:block; margin-bottom:1mm; }
+.wd b{ display:block; font-size:8pt; } .wd span{ font-size:7.4pt; color:var(--muted); line-height:1.3; display:block; }
+.ph{ display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+.ph img{ width:100%; border-radius:1.2mm; display:block; border:1px solid var(--line); }
+.ph .cap{ font-size:7.6pt; color:var(--muted); margin-top:1mm; line-height:1.3; }
+td,th{ padding:1.3mm 1.8mm; } table{ font-size:8.6pt; }
+.side{ display:grid; grid-template-columns:1fr 38mm; gap:6mm; align-items:start; }
+.side img{ width:100%; border-radius:1.2mm; border:1px solid var(--line); }
+</style></head><body>
+
+<div class="page">
+<h2><small>01 &middot; THE GAME</small>Climb the chain</h2>
+<div class="side"><div>
+<p class="lead">You're a JOC investigator climbing a tower of blocks. Reach the top floor to confirm the block. The tower scrolls up on its own after 1.5 seconds and keeps getting faster, so keep moving. Drop off the bottom and you lose a heart.</p>
+<p>There are <b>100 blocks in 10 worlds</b>. Block 1 has 19 floors; each block adds a little more, and every 10th block is a taller boss block. The game is free, needs no sign-up, and every coin in it is pretend.</p>
+<h3>Controls</h3>
+<table><tr><th>Action</th><th>Keyboard</th><th>Phone / tablet</th></tr>
+<tr><td>Run</td><td><span class="k">&larr;</span> <span class="k">&rarr;</span> or <span class="k">A</span> <span class="k">D</span></td><td>&#9664; &#9654;</td></tr>
+<tr><td>Jump</td><td><span class="k">Space</span> <span class="k">&uarr;</span> <span class="k">W</span> or click</td><td>JUMP</td></tr>
+<tr><td>Drop through a platform</td><td><span class="k">&darr;</span> <span class="k">S</span></td><td>&#9660;</td></tr>
+<tr><td>Fire a node</td><td><span class="k">F</span> <span class="k">X</span> <span class="k">K</span> <span class="k">Enter</span></td><td>FIRE</td></tr>
+<tr><td>Pause</td><td><span class="k">P</span> <span class="k">Esc</span></td><td>II PAUSE</td></tr></table>
+<p>A running jump goes higher and can skip floors. You bounce off the walls without losing speed. The node gun aims itself at the nearest threat, or at the nearest scam block if no threat is close.</p>
+</div><div><img src="title.jpg"></div></div>
+
+<h3>Stars: you have to fire</h3>
+<table><tr><th>Stars</th><th>What it takes</th></tr>
+<tr><td>&#9733;</td><td>Reach the top floor.</td></tr>
+<tr><td>&#9733;&#9733;</td><td>Also block at least <b>60%</b> of the threats.</td></tr>
+<tr><td>&#9733;&#9733;&#9733;</td><td>Block at least <b>85%</b> of the threats and grab at least <b>60%</b> of the coins.</td></tr></table>
+<div class="box"><p>The next block opens only when you clear this one with <b>&#9733;&#9733;</b>. From <b>block 71</b> you need <b>&#9733;&#9733;&#9733;</b>. Worlds open by clearing the last block of the world before.</p></div>
+
+<h3>Hearts</h3>
+<p>You start with <b>3 hearts</b>. Every touch costs 1 heart: a threat, a scam block, an MEV beam, a wrong address or a fall. After a hit you're safe for 1 second (1.5 seconds after falling). Armour adds up to 2 hearts and a Spare Heart 1 more, so <b>6 is the most</b>. Out of hearts? Buy an <b>extra life</b> for 1&nbsp;&#8383;, then 2&nbsp;&#8383; (1 heart each, 2 per climb), or retry. A lost climb still keeps <b>half</b> the coins you picked up.</p>
+</div>
+
+<div class="page">
+<h2><small>02 &middot; COINS AND THE SHOP</small>What each coin is for</h2>
+<table><tr><th>Coin</th><th>Buys</th><th>How to get it</th></tr>
+<tr><td><span class="c btc">&#8383;</span> BTC</td><td>Hearts and lives only</td><td>Rare. +1 every 5th block, +3 on boss blocks, rare coins in the tower, and tracing YOUR TX in a mixer.</td></tr>
+<tr><td><span class="c eth">ETH</span></td><td>Permanent powers, outfits, pets</td><td>Scarce. Clearing blocks, real airdrops, big threats.</td></tr>
+<tr><td><span class="c sol">SOL</span></td><td>Gear and packs</td><td>Clearing blocks, right addresses (+3), real airdrops (+3).</td></tr>
+<tr><td><span class="c trx">TRX</span></td><td>Hats, accessories, Coin Magnet</td><td>The most common coin.</td></tr></table>
+<p>Clearing a block pays TRX, SOL and ETH that grow with the block number, plus 25% more for each star above one, on top of everything you picked up.</p>
+
+<h3>Upgrades (permanent)</h3>
+<table><tr><th>Upgrade</th><th>Price</th><th>What it does</th></tr>
+<tr><td><b>Armour plating</b></td><td>3, then 6 &#8383;</td><td>+1 heart every climb (2 levels).</td></tr>
+<tr><td><b>Rocket boots</b></td><td>30 ETH</td><td>Double jump.</td></tr>
+<tr><td><b>Turbo legs</b></td><td>25 / 50 / 80 ETH</td><td>+8% run speed and +5% jump per level.</td></tr>
+<tr><td><b>Triple node</b></td><td>45 ETH</td><td>Fires 3 nodes in a spread.</td></tr>
+<tr><td><b>Lucky miner</b></td><td>15 / 30 / 50 / 70 / 90 ETH</td><td>+8% chance of double coins per level (40% max).</td></tr>
+<tr><td><b>Coin magnet</b></td><td>40 / 80 / 140 / 220 / 320 TRX</td><td>Pulls nearby coins in; each level reaches further.</td></tr></table>
+
+<h3>Gear (used up, pick it before a climb)</h3>
+<table><tr><th>Gear</th><th>Price</th><th>What it does</th></tr>
+<tr><td><b>Spare heart</b></td><td>1 &#8383;</td><td>+1 heart for one climb.</td></tr>
+<tr><td><b>Firewall shield</b></td><td>15 SOL</td><td>Blocks the first hit of the climb.</td></tr>
+<tr><td><b>Mega magnet</b></td><td>12 SOL</td><td>Huge coin pull for the first 15 seconds.</td></tr>
+<tr><td><b>Rescue jetpack</b></td><td>15 SOL</td><td>Saves you once if you fall off the bottom.</td></tr>
+<tr><td><b>Survival pack</b></td><td>50 SOL</td><td>2 jetpacks + 2 shields.</td></tr>
+<tr><td><b>Magnet pack</b></td><td>30 SOL</td><td>3 Mega magnets.</td></tr></table>
+<p>You can hold up to 9 of each gear item.</p>
+
+<h3>Wardrobe (looks only)</h3>
+<p><b>Outfits</b> (ETH): Hoodie Analyst 25, Node Operator 35, Compliance Officer 45, Whitehat Ninja 60; Final Block Gold for clearing block 50. <b>Hats</b> (TRX): Cap 60, Beanie 75, Headphones 90, Top hat 120; Chain crown for clearing block 100. <b>Accessories</b> (TRX): Detective glass 50, Scarf 60, Sunglasses 80, Bow tie 100. <b>Pets</b> (ETH): Owl 25, Cat 30, Dog 30, Node drone 50; Phoenix for clearing block 80.</p>
+</div>
+
+<div class="page">
+<h2><small>03 &middot; THREATS</small>Hackers and moving threats</h2>
+<p>Each threat has its own first block. Before you climb, a <b>NEW</b> card explains anything you haven't met yet, and the Levels screen lists them all under <i>Threats ahead</i>. Every touch costs 1 heart <i>and</i> does the damage below.</p>
+<table><tr><th>Threat</th><th>From</th><th>If it gets you</th><th>Block it for</th></tr>
+<tr><td><b>Hackers</b> (patrol platforms, jump when you jump)</td><td>1</td><td>Lose 20% of this climb's coins</td><td>+1 TRX +1 SOL</td></tr>
+<tr><td><b>Flying Spam</b></td><td>3</td><td>&minus;1 TRX and pop-ups cover the screen</td><td>+1 TRX</td></tr>
+<tr><td><b>Fake Airdrop</b></td><td>5</td><td>&minus;2 SOL &minus;2 TRX</td><td>+1 SOL</td></tr>
+<tr><td><b>Rolling Scam Coin</b></td><td>8</td><td>&minus;2 SOL</td><td>+1 SOL</td></tr>
+<tr><td><b>Address Poisoning</b> (phishing)</td><td>9</td><td>Your coins go to the attacker for 6 s</td><td>+3 SOL for the right address</td></tr>
+<tr><td><b>MEV beams</b> (wait for them to switch off)</td><td>9</td><td>Heart only</td><td>&ndash;</td></tr>
+<tr><td><b>Bouncing Ponzi</b></td><td>12</td><td>Lose 30% of this climb's coins</td><td>+1 ETH +1 TRX</td></tr>
+<tr><td><b>Drainer</b></td><td>16</td><td>&minus;1 ETH &minus;1 SOL &minus;1 TRX</td><td>+1 ETH +1 SOL</td></tr>
+<tr><td><b>Sandwich Bot</b></td><td>18</td><td>&minus;3 SOL: it buys before you, sells after you</td><td>+1 ETH</td></tr></table>
+<h3>The four hackers</h3>
+<table><tr><th>Hacker</th><th>From</th><th>Hits</th><th>Look</th></tr>
+<tr><td><b>Script Kiddie</b></td><td>1</td><td>2</td><td>Hoodie, red backwards cap</td></tr>
+<tr><td><b>Phisher</b></td><td>6</td><td>2</td><td>Burglar mask, beanie, swag sack, fishing rod with a key</td></tr>
+<tr><td><b>Fake Support</b></td><td>15</td><td>3</td><td>Suit, headset, fake SUPPORT badge</td></tr>
+<tr><td><b>Rug Puller</b></td><td>25</td><td>3</td><td>Cowboy hat and a rug</td></tr></table>
+<p>Kills within 2.5 seconds of each other build a <b>combo up to x5</b>.</p>
+
+</div>
+
+<div class="page">
+<h2><small>04 &middot; CHECKS</small>Slow down and verify</h2>
+<table><tr><th>Check</th><th>What happens</th><th>What to do</th></tr>
+<tr><td><b>Address poisoning</b></td><td>The game pauses for 1 second and shows YOUR WALLET next to two look-alike addresses.</td><td>Compare the middle characters and land on the match.</td></tr>
+<tr><td><b>Airdrops</b></td><td>The game slows for half a second so you can read the banner.</td><td>Catch real ones (+3 SOL +1 ETH). Shoot fakes: they shout, have typos or ask you to connect.</td></tr>
+<tr><td><b>Mixers</b></td><td>Coins spin in a ring. One is marked YOUR TX.</td><td>Touch YOUR TX for +1 &#8383; +2 SOL. The others give 1 coin each.</td></tr>
+<tr><td><b>Sandwich bot</b></td><td>A bot hovers over the YOUR SWAP platform.</td><td>Shoot it before you land on the swap.</td></tr></table>
+<div class="ph" style="width:80%">
+<div><img src="hackers.jpg"><div class="cap">The four hackers, each with a line.</div></div>
+<div><img src="sandwich.jpg"><div class="cap">Sandwich bot over YOUR SWAP, and a fake airdrop.</div></div>
+<div><img src="address.jpg"><div class="cap">Address check: land on the platform whose middle matches YOUR WALLET.</div></div>
+<div><img src="airdrops.jpg"><div class="cap">Real airdrop (calm, &#10003;) next to a fake one shouting CONNECT WALLET.</div></div>
+</div>
+<div class="ph" style="margin-top:2mm;width:80%">
+<div><img src="mixer.jpg"><div class="cap">A mixer with YOUR TX, in Mixer Maze.</div></div>
+<div><img src="mev.jpg"><div class="cap">MEV beam emitters on the walls.</div></div>
+<div><img src="pre13.jpg"><div class="cap">The NEW card before block 13.</div></div>
+<div><img src="w2.jpg"><div class="cap">Fell off the chain: &minus;1 heart, then you beam back in.</div></div>
+</div>
+</div>
+
+<div class="page">
+<h2><small>05 &middot; SCAM BLOCKS</small>22 real-world scams</h2>
+<p>Scam blocks sit on platforms. Running into one costs a heart, but you can stand on top or <b>shoot it for coins</b>; the bars above it show the hits left. World 1 has four, then every world adds two. A brand-new one blinks <b>NEW</b>.</p>
+<div class="scg"><div class="sc"><img src="scam_0.jpg"><div><b>SPAM</b><span class="mono"> &middot; block 1 &middot; 1 hit</span><br>Junk messages and dust sent to your wallet.</div></div><div class="sc"><img src="scam_1.jpg"><div><b>FREE GIFT</b><span class="mono"> &middot; block 2 &middot; 1 hit</span><br>A gift that needs your wallet to claim.</div></div><div class="sc"><img src="scam_2.jpg"><div><b>PONZI</b><span class="mono"> &middot; block 4 &middot; 2 hits</span><br>Old investors paid with new investors' money.</div></div><div class="sc"><img src="scam_3.jpg"><div><b>EXPLOIT</b><span class="mono"> &middot; block 7 &middot; 2 hits</span><br>Attack code hunting for a contract bug.</div></div><div class="sc"><img src="scam_4.jpg"><div><b>HONEYPOT</b><span class="mono"> &middot; block 11 &middot; 2 hits</span><br>A token you can buy but never sell.</div></div><div class="sc"><img src="scam_5.jpg"><div><b>FAKE PRESALE</b><span class="mono"> &middot; block 13 &middot; 2 hits</span><br>&ldquo;100x guaranteed&rdquo;, then the team vanishes.</div></div><div class="sc"><img src="scam_6.jpg"><div><b>FAKE BRIDGE</b><span class="mono"> &middot; block 21 &middot; 2 hits</span><br>Copycat bridge: coins go in, never come out.</div></div><div class="sc"><img src="scam_7.jpg"><div><b>PUMP &amp; DUMP</b><span class="mono"> &middot; block 23 &middot; 2 hits</span><br>Insiders pump the price, then dump on you.</div></div><div class="sc"><img src="scam_8.jpg"><div><b>FAKE WALLET</b><span class="mono"> &middot; block 31 &middot; 2 hits</span><br>Copycat wallet app that steals your seed phrase.</div></div><div class="sc"><img src="scam_9.jpg"><div><b>CLIPBOARD HIJACK</b><span class="mono"> &middot; block 33 &middot; 2 hits</span><br>Malware swaps the address you copied.</div></div><div class="sc"><img src="scam_10.jpg"><div><b>FAKE YIELD FARM</b><span class="mono"> &middot; block 41 &middot; 3 hits</span><br>Impossible APY, then your deposit is locked.</div></div><div class="sc"><img src="scam_11.jpg"><div><b>MALICIOUS APPROVAL</b><span class="mono"> &middot; block 43 &middot; 3 hits</span><br>A signature that gives a drainer your tokens.</div></div><div class="sc"><img src="scam_12.jpg"><div><b>FAKE EXCHANGE</b><span class="mono"> &middot; block 51 &middot; 3 hits</span><br>Big profits on screen, no withdrawals.</div></div><div class="sc"><img src="scam_13.jpg"><div><b>GIVEAWAY SCAM</b><span class="mono"> &middot; block 53 &middot; 3 hits</span><br>&ldquo;Send 1, get 2 back.&rdquo; You never do.</div></div><div class="sc"><img src="scam_14.jpg"><div><b>FAKE STAKING</b><span class="mono"> &middot; block 61 &middot; 3 hits</span><br>&ldquo;2% a day, guaranteed&rdquo;, then it's gone.</div></div><div class="sc"><img src="scam_15.jpg"><div><b>SIM SWAP</b><span class="mono"> &middot; block 63 &middot; 3 hits</span><br>Your number is moved to the attacker's SIM.</div></div><div class="sc"><img src="scam_16.jpg"><div><b>PIG BUTCHERING</b><span class="mono"> &middot; block 71 &middot; 3 hits</span><br>An online &ldquo;friend&rdquo; grooms you into a fake investment.</div></div><div class="sc"><img src="scam_17.jpg"><div><b>RECOVERY SCAM</b><span class="mono"> &middot; block 73 &middot; 3 hits</span><br>&ldquo;We'll get your crypto back&rdquo; for a fee.</div></div><div class="sc"><img src="scam_18.jpg"><div><b>FAKE NFT MINT</b><span class="mono"> &middot; block 81 &middot; 3 hits</span><br>Connecting to the mint page drains your wallet.</div></div><div class="sc"><img src="scam_19.jpg"><div><b>PERMIT PHISHING</b><span class="mono"> &middot; block 83 &middot; 3 hits</span><br>A gas-free signature hands over your tokens.</div></div><div class="sc"><img src="scam_20.jpg"><div><b>IMPERSONATION</b><span class="mono"> &middot; block 91 &middot; 3 hits</span><br>Social engineering: a fake founder, support agent or friend.</div></div><div class="sc"><img src="scam_21.jpg"><div><b>FAKE JOB</b><span class="mono"> &middot; block 93 &middot; 3 hits</span><br>Pay a deposit to unlock earnings that never come.</div></div></div>
+</div>
+
+<div class="page">
+<h2><small>06 &middot; WORLDS</small>Ten worlds, harder each time</h2>
+<div class="wg"><div class="wd"><img src="w0.jpg"><b>1 &middot; Genesis Block</b><span>Blocks 1&ndash;10. The basics. Sliding tiles from block 2.</span></div><div class="wd"><img src="w1.jpg"><b>2 &middot; The Mempool</b><span>Blocks 11&ndash;20. Narrower platforms.</span></div><div class="wd"><img src="w2.jpg"><b>3 &middot; Bridge Crossing</b><span>Blocks 21&ndash;30. Moving RELAYER platforms and PENDING planks that fail.</span></div><div class="wd"><img src="w3.jpg"><b>4 &middot; Mixer Maze</b><span>Blocks 31&ndash;40. 3 mixers per block: touch YOUR TX.</span></div><div class="wd"><img src="w4.jpg"><b>5 &middot; DeFi Canyon</b><span>Blocks 41&ndash;50. APY pads launch you high.</span></div><div class="wd"><img src="w5.jpg"><b>6 &middot; Layer 2 Skyway</b><span>Blocks 51&ndash;60. The tower scrolls 25% faster.</span></div><div class="wd"><img src="w6.jpg"><b>7 &middot; Validator Valley</b><span>Blocks 61&ndash;70. Icy platforms: you slide.</span></div><div class="wd"><img src="w7.jpg"><b>8 &middot; Rug Pull Ridge</b><span>Blocks 71&ndash;80. Rugs pulled from under you, in the dark.</span></div><div class="wd"><img src="w8.jpg"><b>9 &middot; Exploit Zone</b><span>Blocks 81&ndash;90. Glitching platforms blink in and out.</span></div><div class="wd"><img src="w9.jpg"><b>10 &middot; The Final Block</b><span>Blocks 91&ndash;100. Everything at once.</span></div></div>
+<h3>How it gets harder</h3>
+<ul><li><b>Sliding tiles</b> start at block 2 on about 1 in 5 platforms, rising to about 1 in 3, and slide faster higher up.</li>
+<li><b>Platforms</b> get narrower block by block.</li>
+<li><b>The scroll</b> starts after 1.5 seconds and speeds up the longer you take.</li>
+<li><b>More threats</b> each block, up to about 30. Boss blocks are 25% taller with 3 extra threats, and from World 5 they add a mixer.</li></ul>
+</div>
+
+<div class="page">
+<h2><small>07 &middot; SCORE AND LEADERBOARD</small>Climb the board</h2>
+<table><tr><th>Points</th><th>For</th></tr>
+<tr><td>+10</td><td>Each new floor and each coin</td></tr>
+<tr><td>floors&sup2; &times; 20</td><td>Jumping 2 or more floors at once</td></tr>
+<tr><td>100 (hackers 150) &times; combo</td><td>Blocking a threat</td></tr>
+<tr><td>60 per hit</td><td>Clearing a scam block</td></tr>
+<tr><td>+200 / +100 / +300 / +50</td><td>Right address / real airdrop / YOUR TX in a mixer / a glowing surprise tile</td></tr>
+<tr><td>+500 per star, +100 per heart left</td><td>Finishing the block</td></tr></table>
+<h3>Worldwide leaderboard</h3>
+<p>Scores go up automatically after every climb. <b>All time</b> and <b>This week</b> (resets Monday 12:00 am IST) show the top 10 by <b>total score</b> (your best score on each block, added up), with your best single run, the highest block you've cleared and your stars. If you're outside the top 10, your own rank shows underneath. <b>By block</b> shows the top 10 on any block, and <b>This device</b> keeps your personal list.</p>
+<div class="box ind"><p>Only your investigator name and scores are public. There's no email or sign-up; set your name on the title screen. If you're offline, your score waits and goes up later.</p></div>
+<h3>Tips</h3>
+<ul><li>Fire constantly: stars depend on what you block, not just reaching the top.</li>
+<li>Take a running jump to skip floors and stay ahead of the scroll.</li>
+<li>At an address check, read only the middle characters.</li>
+<li>Save BTC for Armour first; it lasts forever.</li>
+<li>Take a Firewall shield and a Rescue jetpack into boss blocks.</li></ul>
+<p class="end">Blockchain Climber is a free beta by JalalOnChain. Coins are pretend: they have no value and can't be withdrawn, sold or traded. Progress is saved in your browser. Play at jalalonchain.com/play.</p>
+</div>
+</body></html>

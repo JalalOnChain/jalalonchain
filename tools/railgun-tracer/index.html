@@ -278,7 +278,7 @@ h1{ font-weight:800; }
 
   function isConfigured(){ return ETHERSCAN_API_KEY && ETHERSCAN_API_KEY.indexOf("YOUR_ETHERSCAN") !== 0; }
   if (!isConfigured()) {
-    $configNotice.innerHTML = '<div class="notice warn">Search is switched off until an Etherscan key is added to this page.</div>';
+    $configNotice.innerHTML = '<div class="notice warn">Search is switched off until a data key is added to this page.</div>';
     $btn.disabled = true;
   }
 
@@ -306,7 +306,7 @@ h1{ font-weight:800; }
     for (var attempt = 0; ; attempt++){
       await esSlot();
       var res = await fetch(url);
-      if (!res.ok) throw new Error("Etherscan request failed (HTTP " + res.status + ")");
+      if (!res.ok) throw new Error("Data request failed (HTTP " + res.status + ")");
       var json = await res.json();
       if (esRateLimited(json) && attempt < 3){ await esWait(1100 * (attempt + 1)); continue; }
       return json;
@@ -323,14 +323,14 @@ h1{ font-weight:800; }
   async function escList(params){
     var json = await rawCall(params);
     if (json.status === "0" && !/no transactions found|no records found/i.test(json.message || "")) {
-      throw new Error(typeof json.result === "string" ? json.result : (json.message || "Etherscan API error"));
+      throw new Error(typeof json.result === "string" ? json.result : (json.message || "Data source error"));
     }
     return Array.isArray(json.result) ? json.result : [];
   }
   async function escProxy(params){
     var json = await rawCall(Object.assign({ module: "proxy" }, params));
-    if (json.error) throw new Error(json.error.message || "Etherscan proxy error");
-    if (json.status === "0") throw new Error(typeof json.result === "string" ? json.result : "Etherscan API error");
+    if (json.error) throw new Error(json.error.message || "Data source error");
+    if (json.status === "0") throw new Error(typeof json.result === "string" ? json.result : "Data source error");
     return json.result;
   }
 
@@ -679,7 +679,7 @@ h1{ font-weight:800; }
         await renderDeposit(toScan[i], win, i);
       }
     } catch (err) {
-      $results.innerHTML = '<div class="notice bad">The lookup failed: ' + esc(err.message) + '. Etherscan may be limiting requests, so wait a moment and try again.</div>';
+      $results.innerHTML = '<div class="notice bad">The lookup failed: ' + esc(err.message) + '. The data source is busy right now, so wait a moment and try again.</div>';
     } finally {
       $btn.disabled = !isConfigured();
     }
@@ -698,7 +698,7 @@ h1{ font-weight:800; }
     card.innerHTML =
       '<div class="dep-head"><span class="dep-pool">Shield of ' + fmtUnits(dep.value, info.decimals) + ' ' + esc(tokenLabel(info)) + '</span>' +
       '<span class="dep-time">' + fmtTime(m.time) + '</span></div>' +
-      '<div class="dep-sub">' + paidLine + ' ' + txLink(m.hash, "View the shield on Etherscan") + '</div>' +
+      '<div class="dep-sub">' + paidLine + ' ' + txLink(m.hash, "View the shield transaction") + '</div>' +
       '<div class="notice"><span class="spinner"></span>Checking ' + esc(info.symbol) + ' unshields ' + (range ? range.label : '') + '&hellip;</div>';
     $results.appendChild(card);
     var notice = card.querySelector(".notice");

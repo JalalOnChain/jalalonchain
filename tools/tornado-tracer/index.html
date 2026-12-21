@@ -283,7 +283,7 @@ h1{ font-weight:800; }
   function isConfigured(){ return ETHERSCAN_API_KEY && ETHERSCAN_API_KEY.indexOf("YOUR_ETHERSCAN") !== 0; }
 
   if (!isConfigured()) {
-    $configNotice.innerHTML = '<div class="notice warn">Search is switched off until an Etherscan key is added to this page.</div>';
+    $configNotice.innerHTML = '<div class="notice warn">Search is switched off until a data key is added to this page.</div>';
     $btn.disabled = true;
   }
 
@@ -312,7 +312,7 @@ h1{ font-weight:800; }
     for (var attempt = 0; ; attempt++){
       await esSlot();
       var res = await fetch(url);
-      if (!res.ok) throw new Error("Etherscan request failed (HTTP " + res.status + ")");
+      if (!res.ok) throw new Error("Data request failed (HTTP " + res.status + ")");
       var json = await res.json();
       if (esRateLimited(json) && attempt < 3){ await esWait(1100 * (attempt + 1)); continue; }
       return json;
@@ -328,7 +328,7 @@ h1{ font-weight:800; }
     // (non-error) case of an empty result set — only treat it as fatal
     // when the message isn't the "no records found" case.
     if (json.status === "0" && !/no transactions found|no records found/i.test(json.message || "")) {
-      throw new Error(json.result || json.message || "Etherscan API error");
+      throw new Error(json.result || json.message || "Data source error");
     }
     return Array.isArray(json.result) ? json.result : [];
   }
@@ -568,7 +568,7 @@ h1{ font-weight:800; }
         card.innerHTML =
           '<div class="dep-head"><span class="dep-pool">Deposit of ' + pool.denom + ' ' + pool.token + ' into the ' + poolName(pool) + '</span>' +
           '<span class="dep-time">' + fmtUtc(depTime) + '</span></div>' +
-          '<div class="dep-sub"><a href="' + etherscanTxLink(dep.hash) + '" target="_blank" rel="noopener">View the deposit on Etherscan</a></div>' +
+          '<div class="dep-sub"><a href="' + etherscanTxLink(dep.hash) + '" target="_blank" rel="noopener">View the deposit transaction</a></div>' +
           '<div class="notice info" style="margin-top:10px;"><span class="spinner"></span>Checking withdrawals from this pool ' + (range ? range.label : '') + '&hellip;</div>';
         $results.appendChild(card);
         if (!range) {
@@ -623,7 +623,7 @@ h1{ font-weight:800; }
         }
       }
     } catch (err) {
-      $results.innerHTML = '<div class="notice bad">The lookup failed: ' + err.message + '. Etherscan may be limiting requests, so wait a moment and try again.</div>';
+      $results.innerHTML = '<div class="notice bad">The lookup failed: ' + err.message + '. The data source is busy right now, so wait a moment and try again.</div>';
     } finally {
       $btn.disabled = !isConfigured();
     }

@@ -75,7 +75,7 @@ One canvas game in `play/game.js` (ES5, IIFE) plus screens in `play/index.html`.
 
 ## Player guide PDF
 
-`guide/` holds the source for the 8-page guide (cover.html, body.html, mk.js and images). Build it with `node mk.js`, then `qpdf --empty --pages cover.pdf body.pdf -- guide.pdf`. Paths inside mk.js point to /tmp/g2; change them if needed. Section 03 (hackers) needs updating for EXPLOIT TXs once that change is pushed.
+`guide/` holds the source for the 8-page guide (cover.html, body.html, mk.js and images). Build it with `node mk.js`, then `qpdf --empty --pages cover.pdf body.pdf -- guide.pdf`. Paths inside mk.js point to /tmp/g2; change them if needed. Section 03 (hackers) still needs updating for EXPLOIT TXs, which are now live.
 
 ## Tests (tests/)
 

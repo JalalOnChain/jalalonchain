@@ -13,7 +13,7 @@
   gtag('config', 'G-CVTJPLDH93');
 </script>
 <title>Railgun Tracer — JalalOnChain</title>
-<meta name="description" content="Look up an Ethereum address that deposited into Railgun and see which withdrawals of the same token match it by amount or came soon after it.">
+<meta name="description" content="Look up an Ethereum address that shielded tokens into Railgun and see which unshields of the same token match it by amount or came soon after it.">
 <link rel="canonical" href="https://jalalonchain.com/tools/railgun-tracer/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#131B2B">
@@ -21,12 +21,12 @@
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="https://jalalonchain.com/tools/railgun-tracer/">
 <meta property="og:title" content="Railgun Tracer — JalalOnChain">
-<meta property="og:description" content="Look up an Ethereum address that deposited into Railgun and see which withdrawals of the same token match it by amount or came soon after it.">
+<meta property="og:description" content="Look up an Ethereum address that shielded tokens into Railgun and see which unshields of the same token match it by amount or came soon after it.">
 <meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
 <meta name="twitter:title" content="Railgun Tracer — JalalOnChain">
-<meta name="twitter:description" content="Look up an Ethereum address that deposited into Railgun and see which withdrawals of the same token match it by amount or came soon after it.">
+<meta name="twitter:description" content="Look up an Ethereum address that shielded tokens into Railgun and see which unshields of the same token match it by amount or came soon after it.">
 <meta name="twitter:image" content="https://jalalonchain.com/assets/logo.png">
 <link rel="icon" type="image/png" href="https://jalalonchain.com/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebApplication", "name": "Railgun Tracer", "url": "https://jalalonchain.com/tools/railgun-tracer/", "applicationCategory": "Blockchain analysis tool", "description": "Look up an Ethereum address that deposited into Railgun and see which withdrawals of the same token match it by amount or came soon after it.", "publisher": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Railgun Tracer", "url": "https://jalalonchain.com/tools/railgun-tracer/", "applicationCategory": "Blockchain analysis tool", "description": "Look up an Ethereum address that shielded tokens into Railgun and see which unshields of the same token match it by amount or came soon after it.", "publisher": {"@type": "Organization", "name": "JalalOnChain", "url": "https://jalalonchain.com/"}}
 </script>
 <style>
   :root{ --btn-ink:#FFFFFF; --bg:#F4F6F9; --surface:#FFFFFF; --border:#DCE3EC; --text:#131B2B; --text-muted:#5C6B84; --text-faint:#93A1B8; --accent:#047857; --accent-soft:#D1FAE5; --teal:#047857; --teal-soft:#D1FAE5; --bad:#B23B3B; --bad-soft:#F9E3E1; color-scheme: light; }
@@ -175,28 +175,28 @@ h1{ font-weight:800; }
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://jalalonchain.com/">Home</a> &rsaquo; <a href="https://jalalonchain.com/tools/">Tools</a></nav>
   <div class="eyebrow">Tools</div>
   <h1>Railgun Tracer</h1>
-  <p class="lede">Search an Ethereum address that deposited into Railgun, and this tool looks at withdrawals of the same token after that deposit. It lists the ones whose amount matches what went in, and the ones that came out soonest. These are leads from public on-chain data, not proof that the same person is behind both. Read the notes below before relying on anything here.</p>
+  <p class="lede">Search an Ethereum address that shielded tokens into Railgun, and this tool checks the unshields of the same token that came after it. It lists the unshields whose amount matches what was shielded, and the ones that came out soonest. These are leads from public on-chain data, not proof that the same person is behind both. Read the notes below before relying on anything here.</p>
 
   <div class="panel">
     <h2>Search</h2>
     <div class="search-row">
-      <input type="text" id="addrInput" placeholder="0x... address that deposited into Railgun" autocomplete="off" spellcheck="false">
-      <button id="searchBtn">Trace</button>
+      <input type="text" id="addrInput" placeholder="0x... address that shielded" autocomplete="off" spellcheck="false">
+      <button id="searchBtn">Check likely unshields</button>
     </div>
     <div id="customRange" class="custom-range">
       <div class="cr-row">
-        <span class="cr-label">Deposit dates</span>
+        <span class="cr-label">Shield dates</span>
         <label>From <input type="datetime-local" id="depFrom"></label>
         <label>To <input type="datetime-local" id="depTo"></label>
       </div>
       <div class="cr-row">
-        <span class="cr-label">Withdrawal dates</span>
+        <span class="cr-label">Unshield dates</span>
         <label>From <input type="datetime-local" id="wdFrom"></label>
         <label>To <input type="datetime-local" id="wdTo"></label>
       </div>
-      <div class="hint">All times are in UTC. Leave a box empty if you don't want a limit on that side. With no dates set, each deposit is compared with every withdrawal of the same token made after it. <button type="button" class="cr-clear" id="crClear">Clear dates</button></div>
+      <div class="hint">All times are in UTC. Leave a box empty if you don't want a limit on that side. With no dates set, each shield is compared with every unshield of the same token made after it. <button type="button" class="cr-clear" id="crClear">Clear dates</button></div>
     </div>
-    <div class="hint">Ethereum mainnet only. Railgun calls a deposit a "shield" and a withdrawal an "unshield". There is no time limit on either, so a wider date range finds more but also adds noise.</div>
+    <div class="hint">Ethereum mainnet only. A shield moves tokens from a public address into Railgun&rsquo;s private balance; an unshield sends them back out to a public address. There is no time limit on either, so a wider date range finds more but also adds noise.</div>
     <div id="configNotice"></div>
   </div>
 
@@ -205,13 +205,13 @@ h1{ font-weight:800; }
   <div class="panel">
     <details class="methodology">
       <summary>How this works and where it falls short</summary>
-      <p>Putting money into Railgun is an ordinary transaction, so the address that deposited, the token and the amount are all public. Taking money out is public too: the receiving address, the token and the amount are written into the withdrawal. What Railgun hides is the path in between. This tool reads the deposits an address made, then pulls every withdrawal of the same token between the dates you picked.</p>
-      <p>Unlike Tornado, Railgun does not use fixed amounts, and that helps here. Railgun takes a small fee on the way in and again on the way out, but the withdrawal records both the amount sent and the fee taken. Add those two together and you get exactly what was spent from inside Railgun. If someone puts in a sum and later takes the whole of it out in one go, the numbers match to the last unit. Those rows are marked "exact" in the By amount tab. The By time tab shows the same withdrawals ordered by how soon they came after the deposit.</p>
-      <p>ETH goes in and out through a Railgun helper contract that wraps and unwraps it. When a withdrawal lands on that helper, the tool checks where the ETH went next and shows that address instead, with a small note under it.</p>
+      <p>A shield is an ordinary transaction, so the address that shielded, the token and the amount are all public. An unshield is public too: the receiving address, the token and the amount are written into it. What Railgun hides is the path in between. This tool reads the shields an address made, then pulls every unshield of the same token between the dates you picked.</p>
+      <p>Unlike Tornado, Railgun does not use fixed amounts, and that helps here. Railgun takes a small fee on the way in and again on the way out, but the unshield records both the amount sent and the fee taken. Add those two together and you get exactly what was spent from inside Railgun. If someone shields a sum and later unshields the whole of it in one go, the numbers match to the last unit. Those rows are marked "exact" in the By amount tab. The By time tab shows the same unshields ordered by how soon they came after the shield.</p>
+      <p>ETH goes in and out through a Railgun helper contract that wraps and unwraps it. When an unshield lands on that helper, the tool checks where the ETH went next and shows that address instead, with a small note under it.</p>
       <ul>
-        <li>It only works from the deposit side. If you search an address that withdrew from Railgun, the page will tell you so, but it can't trace backwards to the deposit.</li>
-        <li>Money can be swapped to another token inside Railgun before it comes out. The tool compares the same token only, so it misses those.</li>
-        <li>Partial withdrawals and several deposits merged into one withdrawal will not match exactly. The By amount tab shows the percentage difference, so close ones still show up, but they mean less.</li>
+        <li>It only works from the shield side. If you search an address that unshielded from Railgun, the page will tell you so, but it can't trace backwards to the shield.</li>
+        <li>Money can be swapped to another token inside Railgun before it is unshielded. The tool compares the same token only, so it misses those.</li>
+        <li>Partial unshields, and several shields merged into one unshield, will not match exactly. The By amount tab shows the percentage difference, so close ones still show up, but they mean less.</li>
         <li>Only Railgun on Ethereum mainnet is covered, from the November 2022 contract upgrade onwards. Railgun on Polygon, BNB Chain and Arbitrum is not included.</li>
         <li>Using Railgun is not a sign of wrongdoing on its own. Plenty of people use it for ordinary privacy. Treat every match as something to check against other evidence.</li>
       </ul>
@@ -431,9 +431,9 @@ h1{ font-weight:800; }
     var w = { custom: true, depFrom: utcSeconds("depFrom"), depTo: utcSeconds("depTo"), wdFrom: utcSeconds("wdFrom"), wdTo: utcSeconds("wdTo") };
     var now = Math.floor(Date.now() / 1000);
     if ([w.depFrom, w.depTo, w.wdFrom, w.wdTo].some(function(x){ return Number.isNaN(x); })) return { error: "One of the dates isn't complete. Fill in the date and the time, or clear the box." };
-    if (w.depFrom !== null && w.depTo !== null && w.depFrom > w.depTo) return { error: "The deposit range ends before it starts." };
-    if (w.wdFrom !== null && w.wdTo !== null && w.wdFrom > w.wdTo) return { error: "The withdrawal range ends before it starts." };
-    if (w.wdFrom !== null && w.wdFrom > now) return { error: "The withdrawal range starts in the future, so there is nothing to find yet." };
+    if (w.depFrom !== null && w.depTo !== null && w.depFrom > w.depTo) return { error: "The shield date range ends before it starts." };
+    if (w.wdFrom !== null && w.wdTo !== null && w.wdFrom > w.wdTo) return { error: "The unshield date range ends before it starts." };
+    if (w.wdFrom !== null && w.wdFrom > now) return { error: "The unshield date range starts in the future, so there is nothing to find yet." };
     return w;
   }
   function inDepositRange(w, ts){
@@ -624,13 +624,13 @@ h1{ font-weight:800; }
       if (deposits.length === 0) {
         // Deposit dates hid some of the history: say that, not "withdrawal address".
         if (touched.length < allTouched.length) {
-          $results.innerHTML = '<div class="notice">No deposits into Railgun ' + depositRangeText(win) + '. This address has other Railgun transactions outside those dates, so clear the deposit dates to check them.</div>';
+          $results.innerHTML = '<div class="notice">No shields into Railgun ' + depositRangeText(win) + '. This address has other Railgun transactions outside those dates, so clear the shield dates to check them.</div>';
           return;
         }
-        $results.innerHTML = '<div class="notice"><span class="spinner"></span>No deposits found. Checking whether this address took money out of Railgun instead&hellip;</div>';
+        $results.innerHTML = '<div class="notice"><span class="spinner"></span>No shields found. Checking whether this address unshielded from Railgun instead&hellip;</div>';
         var outs = await findWithdrawalsTo(me, tokenTx, selfUnshields);
         if (outs.length === 0) {
-          $results.innerHTML = '<div class="notice">This address has no Railgun deposits, either made directly or through Railgun\'s helper contract, and no withdrawals from Railgun either. See the notes below for what this tool can and can\'t find.</div>';
+          $results.innerHTML = '<div class="notice">This address has no Railgun shields, either made directly or through Railgun\'s helper contract, and no unshields either. See the notes below for what this tool can and can\'t find.</div>';
           return;
         }
         var items = outs.slice(0, 5).map(function(o){
@@ -638,10 +638,10 @@ h1{ font-weight:800; }
             (o.to !== me && !isRelayAdapt(o.to) ? ', sent to ' + addrLink(o.to, short(o.to)) : '') +
             ' &middot; ' + txLink(o.hash, "transaction") + '</li>';
         }).join("");
-        $results.innerHTML = '<div class="notice warn"><strong>This address didn\'t deposit into Railgun. It withdrew from it.</strong> ' +
-          'This tool starts from a deposit and looks for where the money came out, so a withdrawal address can\'t be traced here. To follow this money, search the address that made the deposit.' +
+        $results.innerHTML = '<div class="notice warn"><strong>This address didn\'t shield into Railgun. It received unshields from it.</strong> ' +
+          'This tool starts from a shield and looks for where the money was unshielded, so an unshield address can\'t be traced backwards here. To follow this money, search the address that made the shield.' +
           '<ul class="wd-list">' + items + '</ul>' +
-          (outs.length > 5 ? '<div>Showing the 5 most recent of ' + outs.length + ' withdrawals.</div>' : '') + '</div>';
+          (outs.length > 5 ? '<div>Showing the 5 most recent of ' + outs.length + ' unshields.</div>' : '') + '</div>';
         return;
       }
 
@@ -650,12 +650,12 @@ h1{ font-weight:800; }
         $results.insertAdjacentHTML("beforeend", '<div class="notice warn">This address has ' + touched.length + ' Railgun transactions. Only the ' + MAX_RECEIPTS + ' most recent were read.</div>');
       }
       if (deposits.length > MAX_DEPOSITS_SCANNED) {
-        $results.insertAdjacentHTML("beforeend", '<div class="notice warn">This address made ' + deposits.length + ' deposits. Showing the ' + MAX_DEPOSITS_SCANNED + ' most recent.</div>');
+        $results.insertAdjacentHTML("beforeend", '<div class="notice warn">This address made ' + deposits.length + ' shields. Showing the ' + MAX_DEPOSITS_SCANNED + ' most recent.</div>');
       }
       var receivedCount = tokenTx.filter(function(t){ return t.from.toLowerCase() === RAILGUN_PROXY && t.to.toLowerCase() === me; }).length;
       var wdCount = Math.max(receivedCount, selfUnshields.length);
       if (wdCount) {
-        $results.insertAdjacentHTML("beforeend", '<div class="notice">This address also withdrew from Railgun ' + (wdCount === 1 ? 'once' : wdCount + ' times') + '. Withdrawals are not listed here, because this tool only traces deposits.</div>');
+        $results.insertAdjacentHTML("beforeend", '<div class="notice">This address also received unshields from Railgun ' + (wdCount === 1 ? 'once' : wdCount + ' times') + '. Those are not listed here, because this tool only traces shields.</div>');
       }
 
       // 3. For each deposit, scan same-token withdrawals between the chosen dates.
@@ -681,15 +681,15 @@ h1{ font-weight:800; }
     var card = document.createElement("div");
     card.className = "dep-card";
     card.innerHTML =
-      '<div class="dep-head"><span class="dep-pool">Deposit of ' + fmtUnits(dep.value, info.decimals) + ' ' + esc(tokenLabel(info)) + '</span>' +
+      '<div class="dep-head"><span class="dep-pool">Shield of ' + fmtUnits(dep.value, info.decimals) + ' ' + esc(tokenLabel(info)) + '</span>' +
       '<span class="dep-time">' + fmtTime(m.time) + '</span></div>' +
-      '<div class="dep-sub">' + paidLine + ' ' + txLink(m.hash, "View the deposit on Etherscan") + '</div>' +
-      '<div class="notice"><span class="spinner"></span>Checking ' + esc(info.symbol) + ' withdrawals ' + (range ? range.label : '') + '&hellip;</div>';
+      '<div class="dep-sub">' + paidLine + ' ' + txLink(m.hash, "View the shield on Etherscan") + '</div>' +
+      '<div class="notice"><span class="spinner"></span>Checking ' + esc(info.symbol) + ' unshields ' + (range ? range.label : '') + '&hellip;</div>';
     $results.appendChild(card);
     var notice = card.querySelector(".notice");
 
     if (!range) {
-      notice.textContent = "Your withdrawal dates end before this deposit was made, so there is nothing to check.";
+      notice.textContent = "Your unshield dates end before this shield was made, so there is nothing to check.";
       return;
     }
     try {
@@ -713,7 +713,7 @@ h1{ font-weight:800; }
         .sort(function(a,b){ return a.ppm === b.ppm ? a.gap - b.gap : (a.ppm < b.ppm ? -1 : 1); });
 
       if (cands.length === 0) {
-        notice.textContent = "No " + info.symbol + " withdrawals from Railgun " + range.windowText + "." + (scan.capped ? " The search stopped after 5,000 withdrawals of all tokens, so later ones were not read. Use narrower dates to see them." : "");
+        notice.textContent = "No " + info.symbol + " unshields from Railgun " + range.windowText + "." + (scan.capped ? " The search stopped after 5,000 unshields of all tokens, so later ones were not read. Use narrower dates to see them." : "");
         return;
       }
 
@@ -748,14 +748,14 @@ h1{ font-weight:800; }
       var exactCount = byAmount.filter(function(c){ return c.diff === 0n; }).length;
 
       var amountView = byAmount.length
-        ? '<div class="table-scroll"><table class="cand"><thead><tr><th>Withdrawn to</th><th>Received</th><th>Vs deposit</th><th>Time after deposit</th><th></th></tr></thead><tbody>' + amountRows + '</tbody></table></div>' +
-          '<div class="setsize">' + (exactCount ? exactCount + ' exact match' + (exactCount === 1 ? '' : 'es') + '. ' : 'No exact match. ') + 'Withdrawals within 10% of the deposit are listed, closest first. "Vs deposit" compares the amount plus Railgun\'s withdrawal fee with what went in.</div>'
-        : '<div class="empty">No ' + esc(info.symbol) + ' withdrawal in this window came within 10% of the deposit. The money may have come out in pieces, been swapped first, or is still inside.</div>';
+        ? '<div class="table-scroll"><table class="cand"><thead><tr><th>Unshielded to</th><th>Received</th><th>Vs shield</th><th>Time after shield</th><th></th></tr></thead><tbody>' + amountRows + '</tbody></table></div>' +
+          '<div class="setsize">' + (exactCount ? exactCount + ' exact match' + (exactCount === 1 ? '' : 'es') + '. ' : 'No exact match. ') + 'Unshields within 10% of the shield are listed, closest first. "Vs shield" compares the amount plus Railgun\'s unshield fee with what was shielded.</div>'
+        : '<div class="empty">No ' + esc(info.symbol) + ' unshield in this window came within 10% of the shield. The money may have been unshielded in pieces, swapped first, or is still shielded.</div>';
       var timeView =
-        '<div class="table-scroll"><table class="cand"><thead><tr><th>Withdrawn to</th><th>Time after deposit</th><th>Received</th><th>Vs deposit</th><th></th></tr></thead><tbody>' + timeRows + '</tbody></table></div>';
+        '<div class="table-scroll"><table class="cand"><thead><tr><th>Unshielded to</th><th>Time after shield</th><th>Received</th><th>Vs shield</th><th></th></tr></thead><tbody>' + timeRows + '</tbody></table></div>';
 
-      var setSize = '<div class="setsize">' + cands.length + ' ' + esc(info.symbol) + ' withdrawal' + (cands.length === 1 ? '' : 's') + ' from Railgun ' + range.windowText + '. The fewer there are, the more a close match means.' +
-        (scan.capped ? ' The search stopped after 5,000 withdrawals of all tokens, at ' + fmtTime(scan.lastTs) + ', so later ones were not read. Use narrower dates to see them.' : '') + '</div>';
+      var setSize = '<div class="setsize">' + cands.length + ' ' + esc(info.symbol) + ' unshield' + (cands.length === 1 ? '' : 's') + ' from Railgun ' + range.windowText + '. The fewer there are, the more a close match means.' +
+        (scan.capped ? ' The search stopped after 5,000 unshields of all tokens, at ' + fmtTime(scan.lastTs) + ', so later ones were not read. Use narrower dates to see them.' : '') + '</div>';
 
       notice.remove();
       card.insertAdjacentHTML("beforeend",
@@ -775,7 +775,7 @@ h1{ font-weight:800; }
       });
     } catch (err) {
       notice.className = "notice bad";
-      notice.textContent = "Couldn't check withdrawals for this deposit: " + err.message;
+      notice.textContent = "Couldn't check unshields for this shield: " + err.message;
     }
   }
 

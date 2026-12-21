@@ -12,16 +12,36 @@ The owner is Jak (JalalOnChain). Site: jalalonchain.com, repo JalalOnChain/jalal
 - Text should sound human, and visuals shouldn't look AI-made.
 - Don't make a release file until every requested change is done.
 
-## Ready to push (not on main yet)
-
-`play/game.js` and `play/index.html` in this pack are newer than main. Jak saw the preview but hasn't said yes to pushing yet, so ask him first.
+## Latest game update (live since 21 Dec, 12:36 IST)
 
 - Hackers fire **EXPLOIT TX** packets from a hand-held device (it glows before firing). Dodge them, or shoot them down for +5.
 - Hits per hacker steal 1/2/3 coins: Script Kiddie TRX, Phisher SOL, Fake Support ETH (1/1/2), Rug Puller TRX+SOL+ETH. The **3rd hit drains 1 ₿ from the saved wallet**, then the count resets. TXs cost no hearts; touching a hacker still costs a heart and 20% of the climb's coins.
 - Fire rate: about 3.4 s in World 1 down to about 1.8 s in World 10. Killing a hacker makes its TXs fizzle.
-- Top bar now says **WALLET**. Chips are compact on phones and big numbers are shortened (1.2k), with the exact amount on hover.
-- Bug fix: the "… EXPOSED!" headline for new or 3-hit scam blocks didn't show (on live now). Long headlines also shrink to fit.
-- Cache version bumped to `game.js?v=20261228`.
+- Top bar says **WALLET**. Chips are compact on phones and big numbers are shortened (1.2k), with the exact amount on hover.
+- The start floor reads "GENESIS" on block 1 only; every other block shows "BLOCK N · START".
+- Current cache version: `game.js?v=20261229`.
+
+## The homepage (index.html), as of 21 Dec
+
+- **Top bar:** chain heartbeat · Reading the Chain · Tools ▾ · live sync pill · theme toggle. Chains/Tokens/DeFi links and the Play button were removed on purpose.
+  - Heartbeat (`assets/heartbeat.js`): BTC block + next-block fee (sat/vB) from mempool.space, ETH block + gas (gwei) from a public Ethereum RPC, polled in the visitor's browser. The BTC part links to the block on mempool.space, the ETH part to the block on Etherscan. A small trace beats per ETH block, bigger orange beat per BTC block. `window.HB_SIM = {btc, eth, gwei, fee}` fakes data for previews.
+  - Tools menu: Tornado Cash Tracer, Railgun Tracer, All tools. The top bar is allowed to be 1280px wide (page content is 1180px) so it fits on one row from ~1265px up.
+  - Live pill labels are short on purpose ("LIVE · synced 5m ago", "DELAYED · 1h ago", "STALLED · 3h ago") to keep the bar on one row.
+- **Hero:** "The Open Ledger" + the Blockchain Climber card with an animation (`assets/game-card.js`: the investigator climbs, grabs coins, shoots an EXPLOIT TX, exposes a Script Kiddie). No tracers in the middle of the page; Jak wants them only in the Tools menu and the left side panel.
+- **Market Pulse** (`#prices`): BTC and ETH cards only (price, 24h change, market cap), live from CoinGecko every minute with the hourly sync as fallback; the cards link to the coin's CoinGecko page. Dominance chips plus a plain-English read of them (`dominanceWhy`). No table, search, gainer or loser.
+- **New tokens / New DeFi:** no inner box, so card edges line up with every other section. DeFi shows 12 (6 on phones) with a Show all button; tokens show 4 on phones with Show all.
+- **Spacing rule:** every section sits 24px apart and content lines up on one left edge. Anchor links leave room for the sticky top bar (`--topbar-h`, set by a small script).
+- **Support line** under "Powered by espresso. Settled on-chain.": "Built and run by one investigator, on caffeine and curiosity. If something here was useful, you can back the next build." Jak doesn't want the word "tip" or anything that sounds like begging.
+
+## Naming rule
+
+Don't name data providers or other companies in site copy. Links can point to them; the visitor sees where they land. The one exception is the small linked "Data: CoinGecko" credit at the end of the Market Pulse note, which CoinGecko's free API requires. Etherscan's free API only needs a backlink, and the tracer results already link to etherscan.io.
+
+## Tracers (tools/)
+
+- Railgun Tracer uses Railgun's own words: shield / unshield. The button reads "Check likely unshields". Tornado Cash Tracer's button reads "Check likely withdrawals".
+- Both send Etherscan calls one at a time, at least 380 ms apart (the free key allows 3 per second, shared by every visitor), and retry up to 3 times when Etherscan says "rate limit". Don't speed this up.
+- `/tools/wallet-check/` files are still in the repo but unlinked; Jak wants to bring that tool back later.
 
 ## The game (play/)
 

@@ -1,5 +1,5 @@
-/* Blockchain Runner — JalalOnChain
-   A browser runner game. 100 levels in 10 worlds. All coins are pretend.
+/* Blockchain Climber — JalalOnChain
+   A browser arcade climbing game. 100 levels in 10 worlds. All coins are pretend.
    ------------------------------------------------------------------ */
 (function(){
   "use strict";

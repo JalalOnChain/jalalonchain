@@ -1463,7 +1463,7 @@
       ctx.font = "bold 8px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("APY", cx, y + 15); }
     if (p.full){
       ctx.fillStyle = p.top ? "#34D399" : "rgba(231,236,245,.55)"; ctx.font = "bold " + (p.top ? 12 : 9) + "px 'Share Tech Mono', monospace"; ctx.textAlign = "center";
-      ctx.fillText(p.top ? "\u25B2 BLOCK " + lv.level + " \u00B7 CONFIRM HERE" : p.floor === 0 ? "GENESIS" : "FLOOR " + p.floor, VW / 2, y + 18);
+      ctx.fillText(p.top ? "\u25B2 BLOCK " + lv.level + " \u00B7 CONFIRM HERE" : p.floor === 0 ? (lv.level === 1 ? "GENESIS" : "BLOCK " + lv.level + " \u00B7 START") : "FLOOR " + p.floor, VW / 2, y + 18);
       if (p.top){ ctx.save(); ctx.shadowColor = "#34D399"; ctx.shadowBlur = 20; ctx.fillStyle = "rgba(52,211,153,.35)"; ctx.fillRect(0, y - 3, VW, 3); ctx.restore(); }
     }
     ctx.globalAlpha = 1;

@@ -317,7 +317,7 @@
 
   /* ================= GAME STATE ================= */
   var state = "menu", lv = null, run = null, lastT = 0, idleT = 0;
-  var GRAV = 1900, keyL = false, keyR = false;
+  var GRAV = 1900, keyL = false, keyR = false, padL = false, padR = false;
 
   function newRun(level, gearUse){
     lv = buildLevel(level);
@@ -591,7 +591,7 @@
     });
 
     // horizontal movement: faster running = higher jumps
-    var dir = (keyR ? 1 : 0) - (keyL ? 1 : 0), maxV = 270 * (1 + 0.08 * (save.upg.turbo || 0)), icy = run.ground && run.onPlat && run.onPlat.ice;
+    var dir = (keyR || padR ? 1 : 0) - (keyL || padL ? 1 : 0), maxV = 270 * (1 + 0.08 * (save.upg.turbo || 0)), icy = run.ground && run.onPlat && run.onPlat.ice;
     if (dir){ run.vx += dir * (run.ground ? (icy ? 520 : 1500) : 950) * dt; run.face = dir; }
     else if (run.ground){ run.vx -= run.vx * Math.min(1, (icy ? 0.7 : 9) * dt); }
     run.vx = clamp(run.vx, -maxV, maxV);
@@ -1723,6 +1723,7 @@
   /* ================= LOOP ================= */
   function frame(ts){
     var dt = Math.min(1 / 30, (ts - lastT) / 1000 || 0); lastT = ts;
+    pollPad();
     if (state === "run"){ update(dt); if (state === "run" || state === "win" || state === "lose"){ paintBackdrop(); drawFrame(); } }
     else if (state === "menu"){ idleT += dt; drawIdle(idleT); }
     requestAnimationFrame(frame);
@@ -1800,7 +1801,8 @@
   function startRun(){
     ["heart", "shield", "mega", "jet"].forEach(function(id){ if (gearSel[id] && save.gear[id] > 0) save.gear[id]--; else gearSel[id] = false; });
     persist();
-    newRun(currentLevel, gearSel); keyL = keyR = false;
+    newRun(currentLevel, gearSel); keyL = keyR = padL = padR = false;
+    if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
     state = "run"; show(null); lastT = performance.now();
   }
 
@@ -2134,7 +2136,8 @@
       else if (k === "ArrowRight" || k === "d" || k === "D"){ e.preventDefault(); keyR = true; }
       else if (k === " " || k === "ArrowUp" || k === "w" || k === "W"){ e.preventDefault(); if (!e.repeat) jump(); }
       else if (k === "ArrowDown" || k === "s" || k === "S"){ e.preventDefault(); slide(); }
-      else if (k === "f" || k === "F" || k === "x" || k === "X" || k === "k" || k === "K" || k === "Enter"){ e.preventDefault(); shoot(); }
+      else if (k === "f" || k === "F" || k === "x" || k === "X" || k === "k" || k === "K" || k === "Enter"){ e.preventDefault(); pressShoot(); }
+      else if (PAD_KEYS[k]){ e.preventDefault(); PAD_KEYS[k](e); }
       else if (k === "p" || k === "P" || k === "Escape"){ pause(); }
     } else if (state === "pause" && (k === "p" || k === "P" || k === "Escape")) resume();
     else if (state === "pre" && (k === "Enter" || k === " ")){ e.preventDefault(); startRun(); }
@@ -2145,6 +2148,55 @@
     if (k === "ArrowRight" || k === "d" || k === "D") keyR = false;
   });
   cv.addEventListener("pointerdown", function(e){ if (state === "run" && e.pointerType === "mouse") jump(); });
+
+  /* ---- controllers ----
+     PS5 browser: the console keeps the controller for itself, so a page only gets the D-pad (as arrow keys)
+     and Cross (X) as a click. There, X fires, and nothing a click lands on during a climb can steal it.
+     Everywhere else a connected controller is read every frame through the standard gamepad mapping. */
+  var IS_PS5 = /PlayStation/i.test(navigator.userAgent || "");
+  var lastShotPress = 0, sawDown = false;
+  function pressShoot(){ var t = performance.now(); if (t - lastShotPress < 120) return; lastShotPress = t; shoot(); }
+  var PAD_KEYS = { // console browsers that turn controller buttons into key names
+    GamepadA: function(e){ if (!e.repeat) jump(); }, GamepadX: pressShoot, GamepadRightTrigger: pressShoot, GamepadRightShoulder: pressShoot,
+    GamepadB: slide, GamepadMenu: pause, GamepadDPadUp: function(e){ if (!e.repeat) jump(); }, GamepadDPadDown: slide
+  };
+  if (IS_PS5){
+    document.body.classList.add("ps5");
+    ["pointerdown", "mousedown", "click"].forEach(function(type){
+      document.addEventListener(type, function(e){
+        if (state !== "run") return;
+        if (e.target && e.target.closest && e.target.closest("#pauseBtn")) return;
+        e.preventDefault(); e.stopPropagation();
+        if (type === "click"){ if (!sawDown) pressShoot(); sawDown = false; } // click alone (no down event) still fires
+        else { sawDown = true; pressShoot(); }
+      }, true);
+    });
+  }
+  var padPrev = [];
+  function pollPad(){
+    if (!navigator.getGamepads) return;
+    var pads; try { pads = navigator.getGamepads(); } catch (err){ return; }
+    var p = null;
+    for (var i = 0; i < (pads ? pads.length : 0); i++){ if (pads[i] && pads[i].connected){ p = pads[i]; break; } }
+    if (!p){ padL = padR = false; padPrev = []; return; }
+    var b = function(n){ var x = p.buttons[n]; return !!(x && (x.pressed || x.value > 0.5)); };
+    // 0 Cross, 1 Circle, 2 Square, 3 R1, 4 R2, 5 Options, 6 D-pad up, 7 D-pad down
+    var now = [b(0), b(1), b(2), b(5), b(7), b(9), b(12), b(13)];
+    var edge = function(n){ return now[n] && !padPrev[n]; };
+    if (state === "run"){
+      var ax = p.axes && p.axes.length ? p.axes[0] : 0;
+      padL = b(14) || ax < -0.4; padR = b(15) || ax > 0.4;
+      if (edge(0) || edge(6)) jump();
+      if (edge(2) || edge(3) || edge(4)) pressShoot();
+      if (edge(1) || edge(7)) slide();
+      if (edge(5)) pause();
+    } else {
+      padL = padR = false;
+      if (state === "pause" && edge(5)) resume();
+      else if (state === "pre" && edge(0)) startRun();
+    }
+    padPrev = now;
+  }
   function hold(id, on, off){ var b = $(id); b.addEventListener("pointerdown", function(e){ e.preventDefault(); on(); b.setPointerCapture && b.setPointerCapture(e.pointerId); });
     ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){ b.addEventListener(ev, function(){ if (off) off(); }); }); }
   hold("tLeft", function(){ keyL = true; }, function(){ keyL = false; });

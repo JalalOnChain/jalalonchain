@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Controller test · Blockchain Climber</title>
+<style>
+  body{ margin:0; background:#0A0F1A; color:#E8ECF5; font:16px/1.5 system-ui, sans-serif; }
+  .wrap{ max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  h1{ font-size:22px; margin:0 0 6px; }
+  p{ color:#93A2BC; margin:0 0 14px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .box{ background:#111A2B; border:1px solid #22304A; padding:14px 16px; }
+  .box h2{ font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#34D399; margin:0 0 8px; }
+  #log{ font:14px/1.6 ui-monospace, Menlo, monospace; height:360px; overflow:auto; white-space:pre-wrap; }
+  #pad, #ua{ font:14px/1.6 ui-monospace, Menlo, monospace; white-space:pre-wrap; }
+  .hit{ color:#FBBF24; }
+  button{ font:inherit; padding:10px 16px; background:#1b2740; color:#E8ECF5; border:1px solid #34D399; margin-right:8px; }
+  @media (max-width:700px){ .grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Controller test</h1>
+  <p>Press each button on your controller, one at a time: X, Circle, Square, Triangle, R1, R2, L1, L2, Options and the D-pad. Everything this browser reports shows up below. Then send a photo of this page.</p>
+  <p><button type="button" id="clear">Clear log</button><button type="button" id="dummy">A button to click</button></p>
+  <div class="grid">
+    <div class="box"><h2>Events (newest first)</h2><div id="log">Waiting for input&hellip;</div></div>
+    <div class="box"><h2>Gamepad</h2><div id="pad">No controller seen by the page yet. Press any button.</div><h2 style="margin-top:16px">Browser</h2><div id="ua"></div></div>
+  </div>
+</div>
+<script>
+(function(){
+  var log = document.getElementById("log"), padBox = document.getElementById("pad"), lines = [];
+  document.getElementById("ua").textContent = navigator.userAgent + "\ngetGamepads: " + (navigator.getGamepads ? "yes" : "no");
+  function add(t){ lines.unshift(new Date().toLocaleTimeString() + "  " + t); lines = lines.slice(0, 60); log.textContent = lines.join("\n"); }
+  ["keydown", "keyup"].forEach(function(type){
+    document.addEventListener(type, function(e){
+      add(type + "  key=" + JSON.stringify(e.key) + "  code=" + JSON.stringify(e.code) + "  keyCode=" + e.keyCode + (e.repeat ? "  (repeat)" : ""));
+      if (/^Arrow|^ $|^Enter$/.test(e.key) && type === "keydown") e.preventDefault();
+    }, true);
+  });
+  ["pointerdown", "mousedown", "click", "contextmenu", "wheel"].forEach(function(type){
+    document.addEventListener(type, function(e){
+      var t = e.target, name = t && (t.id ? "#" + t.id : t.tagName ? t.tagName.toLowerCase() : "?");
+      add(type + "  button=" + (e.button != null ? e.button : "-") + (e.pointerType ? "  pointerType=" + e.pointerType : "") + "  on=" + name + "  at " + Math.round(e.clientX || 0) + "," + Math.round(e.clientY || 0));
+    }, true);
+  });
+  window.addEventListener("gamepadconnected", function(e){ add("gamepadconnected  " + e.gamepad.id); });
+  window.addEventListener("gamepaddisconnected", function(e){ add("gamepaddisconnected  " + e.gamepad.id); });
+  document.getElementById("clear").addEventListener("click", function(e){ lines = []; log.textContent = "Cleared."; e.stopPropagation(); });
+  var prev = "";
+  function poll(){
+    if (navigator.getGamepads){
+      var pads = []; try { pads = navigator.getGamepads(); } catch (err){}
+      var out = [];
+      for (var i = 0; i < (pads ? pads.length : 0); i++){
+        var p = pads[i]; if (!p) continue;
+        var pressed = []; p.buttons.forEach(function(b, n){ if (b.pressed || b.value > 0.5) pressed.push(n); });
+        out.push("Pad " + i + ": " + p.id + "\nmapping: " + (p.mapping || "-") + "\nbuttons pressed: " + (pressed.length ? pressed.join(", ") : "none") +
+          "\naxes: " + p.axes.map(function(a){ return a.toFixed(2); }).join("  "));
+        var sig = i + ":" + pressed.join(",");
+        if (pressed.length && sig !== prev) add("gamepad button(s) " + pressed.join(", "));
+        prev = pressed.length ? sig : "";
+      }
+      if (out.length) padBox.textContent = out.join("\n\n");
+    }
+    requestAnimationFrame(poll);
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

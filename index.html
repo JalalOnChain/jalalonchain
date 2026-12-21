@@ -697,6 +697,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     <div class="card">
       <div class="grid-cards" id="launchesGrid"><div class="empty-state">Loading tokens&hellip;</div></div>
     </div>
+    <button type="button" class="more-btn" id="launchesMore" hidden></button>
     <div class="source-note">New tokens under 30 days old that crossed $1M market cap with real liquidity, mostly from Solana launchpads. Check the contract, not the name &mdash; copycats are common. Tracking, not an endorsement.</div>
   </section>
 
@@ -734,7 +735,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     <div class="foot-support" id="support">
       <div class="foot-support-head">
         <h4 class="foot-support-tagline-main">Powered by espresso. Settled on-chain.</h4>
-        <span class="foot-support-sub">Any coin below.</span>
+        <span class="foot-support-sub">Built and run by one investigator, on caffeine and curiosity. If something here was useful, you can back the next build.</span>
       </div>
       <div class="card support-card">
         <div id="supportBody"></div>
@@ -851,7 +852,8 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     var list = state.launches.slice().sort(function(a,b){ return (Number(b.marketCapUsd)||0)-(Number(a.marketCapUsd)||0); });
     document.getElementById("launchesCount").textContent = list.length+(list.length===1?" token":" tokens");
     var el = document.getElementById("launchesGrid");
-    if(!list.length){ el.innerHTML = "<div class=\"empty-state\">No qualifying launches yet &mdash; check back after the next sync.</div>"; return; }
+    var lmore = document.getElementById("launchesMore");
+    if(!list.length){ el.innerHTML = "<div class=\"empty-state\">No qualifying launches yet &mdash; check back after the next sync.</div>"; lmore.hidden = true; return; }
     // pump.fun/DexScreener are full of copycat tokens that reuse a popular name+symbol
     // on a different contract — flag those so a repeated name isn't mistaken for a dup.
     var nameCounts = {};
@@ -859,7 +861,11 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       var key = (t.name||"").trim().toLowerCase()+"|"+(t.symbol||"").trim().toLowerCase();
       nameCounts[key] = (nameCounts[key]||0)+1;
     });
-    el.innerHTML = list.map(function(t){
+    var TOK_SHOW = window.innerWidth < 600 ? 4 : 12, total = list.length;
+    lmore.hidden = total <= TOK_SHOW;
+    lmore.textContent = state.launchesAll ? "Show fewer" : "Show all " + total + " tokens";
+    var shown = state.launchesAll ? list : list.slice(0, TOK_SHOW);
+    el.innerHTML = shown.map(function(t){
       var link = t.link ? "<a href=\""+esc(t.link)+"\" target=\"_blank\" rel=\"noopener\">view</a>" : "";
       var key = (t.name||"").trim().toLowerCase()+"|"+(t.symbol||"").trim().toLowerCase();
       var isDupName = nameCounts[key] > 1 && (t.name||"").trim() !== "";
@@ -873,6 +879,11 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       "</div>";
     }).join("");
   }
+
+  document.getElementById("launchesMore").addEventListener("click", function(){
+    state.launchesAll = !state.launchesAll; renderLaunches();
+    if(!state.launchesAll) document.getElementById("tokens").scrollIntoView({ block:"start", behavior:"smooth" });
+  });
 
   function renderDefi(){
     var list = state.defi.slice().sort(function(a,b){ return (Number(b.tvlUsd)||0)-(Number(a.tvlUsd)||0); });

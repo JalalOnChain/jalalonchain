@@ -134,15 +134,7 @@
   /* ---- hero search + tools ---- */
   .wc-label{ display:flex; align-items:center; gap:8px; margin-top:20px; font:700 12px "IBM Plex Mono", ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
   .wc-dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
-  .hero{ display:grid; grid-template-columns:minmax(0,1fr) 270px; column-gap:28px; }
-  .hero > *:not(.hero-side){ grid-column:1; }
-  .hero-side{ grid-column:2; grid-row:1 / span 5; align-self:center; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; }
-  .hero-side-h{ font:700 10.5px "IBM Plex Mono", ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-bottom:8px; }
-  .hero-side a{ display:block; text-decoration:none; border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-top:8px; background:var(--bg); transition:border-color .15s; }
-  .hero-side a:hover{ border-color:var(--hl-c, #818CF8); }
-  .hero-side b{ display:block; color:var(--text); font-size:14px; }
-  .hero-side span{ display:block; color:var(--text-muted); font-size:12px; margin-top:2px; line-height:1.4; }
-  @media (max-width:860px){ .hero{ display:block; } .hero-side{ margin-top:16px; } }
+  .hero{ display:block; }
   .hero-search{ display:flex; gap:10px; margin-top:8px; max-width:860px; flex-wrap:wrap; }
   .hero-search input{ flex:1 1 320px; min-width:0; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:12px; padding:15px 18px; font-size:15.5px; font-family:"IBM Plex Mono", ui-monospace, monospace; box-shadow:0 2px 10px var(--shadow); }
   .hero-search input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
@@ -174,15 +166,42 @@
   .soon > a{ margin-left:auto; white-space:nowrap; font-weight:700; font-size:13.5px; color:var(--accent); text-decoration:none; }
   .soon > a:hover{ text-decoration:underline; }
   @media (max-width:600px){ .soon{ flex-wrap:wrap; } .soon > a{ margin-left:0; } }
+  .hb{ display:inline-flex; align-items:center; gap:8px; font-family:"Share Tech Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); background:var(--surface); border:1px solid color-mix(in srgb, var(--hud) 30%, var(--border)); border-radius:2px; padding:4px 10px; white-space:nowrap; }
+  .hb canvas{ width:48px; height:20px; display:block; }
+  .hb b{ display:inline-block; font-weight:400; color:var(--text); }
+  .hb em{ font-style:normal; color:var(--text-faint); }
+  .hb-sep{ color:var(--text-faint); }
+  .hb-gas{ color:var(--text-faint); }
+  .nav-links .hb a.hb-i{ color:inherit; font-weight:400; letter-spacing:inherit; text-decoration:none; border-bottom:1px dashed transparent; }
+  .nav-links .hb a.hb-i::before{ content:none; }
+  .nav-links .hb a.hb-i:hover{ border-bottom-color:currentColor; }
+  .nav-links .hb a.hb-i:hover b{ color:var(--hud); }
+  .hb .k-btc{ color:#F5B93A; } .hb .k-eth{ color:#9AA3FF; }
+  :root[data-theme="light"] .hb .k-btc{ color:#B45309; } :root[data-theme="light"] .hb .k-eth{ color:#4F46E5; }
+  @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .hb .k-btc{ color:#B45309; } :root:not([data-theme="dark"]) .hb .k-eth{ color:#4F46E5; } }
+  .hb.hb-down{ opacity:.55; }
+  .topbar .nav-links{ gap:10px; }
+  .hb{ gap:6px !important; padding:4px 8px !important; font-size:11px !important; }
+  .hb canvas{ width:40px !important; }
+  .topbar .wrap{ max-width:1280px; }
+  .topbar .nav-links > a, .topbar .nav-links .nav-dd-btn{ letter-spacing:.05em; }
+  .nav-links .nav-dd-btn{ font-family:"Share Tech Mono",monospace; text-transform:uppercase; letter-spacing:.08em; font-size:13px; }
+  .nav-links .nav-dd-btn::before{ content:"// "; color:var(--hud); opacity:.7; white-space:pre; }
+  .nav-links .nav-dd-menu a::before{ content:none; }
+  .nav-links .nav-dd-menu a{ text-transform:none; letter-spacing:0; font-family:inherit; font-size:13.5px; font-weight:600; }
+  .nav-links .nav-dd-menu{ left:0; }
+  html{ scroll-padding-top:calc(var(--topbar-h, 90px) + 14px); }
+  .hb-flip{ animation:hbflip .45s ease-out; }
+  @keyframes hbflip{ from{ transform:translateY(5px); opacity:0; } to{ transform:none; opacity:1; } }
+  @media (max-width:600px){ .hb{ flex-wrap:wrap; row-gap:2px; column-gap:8px; white-space:normal; } .hb canvas, .hb-sep{ display:none; } .hb-i{ white-space:nowrap; } }
+  .game-anim{ flex:none; display:block; background:#0B1220; border:1px solid color-mix(in srgb, var(--hud) 25%, transparent); }
+  @media (max-width:600px){ .game-anim{ max-width:100%; } }
+  .soon.game-card .soon-badge{ color:var(--btn-ink); background:var(--accent); }
+  .soon > a.game-play{ color:var(--btn-ink); background:var(--accent); padding:9px 18px; text-decoration:none; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+  .soon > a.game-play:hover{ filter:brightness(1.08); text-decoration:none; }
   .hero{ position:relative; overflow:hidden; isolation:isolate; }
   .joc-net{ position:absolute; inset:0; z-index:0; pointer-events:none; }
   .hero > :not(.joc-net){ position:relative; z-index:1; }
-  .nav-links a.nav-play{ color:#06140E !important; background:var(--accent); padding:5px 12px; clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px); font-weight:700; }
-  .nav-links a.nav-play::before{ content:"" !important; }
-  .nav-links a.nav-play{ display:inline-flex; flex-direction:column; line-height:1.05; padding:4px 14px 4px 12px; }
-  .nav-links a.nav-play b{ font-size:13px; }
-  .nav-links a.nav-play small{ font-size:9px; letter-spacing:.1em; opacity:.8; }
-  .nav-links a.nav-play:hover{ filter:brightness(1.1); color:#06140E !important; }
   /* ---- hero ---- */
   .hero{
     margin-top:18px; padding:26px 28px 24px; border-radius:22px;
@@ -238,7 +257,7 @@
   .price-search-btn{ background:var(--teal); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
   .price-search-btn:hover{ filter:brightness(1.08); }
   .price-search-result:empty{ display:none; }
-  .price-table-scroll{ max-height:460px; overflow-y:auto; }
+  .price-table-scroll{ max-height:214px; overflow-y:auto; }
   .price-table-head, .price-row{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1.3fr; gap:8px; align-items:center; padding:9px 18px; }
   .price-table-head{ position:sticky; top:0; background:var(--surface); border-bottom:1px solid var(--border); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-faint); font-weight:700; z-index:1; }
   .pt-sort{ cursor:pointer; user-select:none; }
@@ -502,11 +521,21 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       </div>
     </a>
     <div class="nav-links">
-      <a href="#hub" class="nav-tab-link" data-tab="chains">Chains</a>
-      <a href="#tokens">Tokens</a>
-      <a href="#defi">DeFi</a>
-      <a href="/learn/">Learn</a>
-      <a href="/play/" class="nav-play"><b>&#9654; Play</b><small>Blockchain Climber</small></a>
+      <div class="hb" id="hb" aria-label="Live chain heartbeat">
+        <canvas id="hbEkg" width="40" height="20" aria-hidden="true"></canvas>
+        <a class="hb-i" id="hbBtcLink" href="https://mempool.space/" target="_blank" rel="noopener"><span class="k-btc">BTC</span> <b id="hbBtc">&mdash;</b> <span class="hb-gas">&middot; <b id="hbFee">&mdash;</b></span></a>
+        <span class="hb-sep">|</span>
+        <a class="hb-i" id="hbEthLink" href="https://etherscan.io/blocks" target="_blank" rel="noopener"><span class="k-eth">ETH</span> <b id="hbEth">&mdash;</b> <span class="hb-gas">&middot; <b id="hbGas">&mdash;</b></span></a>
+      </div>
+      <a href="/learn/">Reading the Chain</a>
+      <div class="nav-dd" id="toolsDd">
+        <button type="button" class="nav-dd-btn" aria-haspopup="true" aria-expanded="false">Tools</button>
+        <div class="nav-dd-menu"><div class="nav-dd-menu-inner">
+          <a href="/tools/tornado-tracer/">Tornado Cash Tracer</a>
+          <a href="/tools/railgun-tracer/">Railgun Tracer</a>
+          <a class="dd-all" href="/tools/">All tools</a>
+        </div></div>
+      </div>
       <div class="live-pill"><span class="live-dot live" id="liveDot"></span><span id="liveText">syncing&hellip;</span></div>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" title="Light / dark"></button>
     </div>
@@ -517,16 +546,14 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   <section class="hero">
     <h1>The <em>Open</em> <span class="hl">Ledger</span></h1>
     <p>Crypto never sleeps, and neither do we. Regulators cracking down, whales making moves, new chains going live, exchanges launching and others shutting down &mdash; we&rsquo;re watching all of it, hour by hour, so you don&rsquo;t have to.</p>
-    <div class="soon">
-      <span class="soon-badge">Coming soon</span>
-      <div class="soon-text"><b>Wallet Risk Check</b><span>Look up any address or transaction hash and see if it&rsquo;s tied to sanctions, hacks, scams or mixers.</span></div>
+    <div class="soon game-card">
+      <span class="soon-badge">New &middot; Game</span>
+      <div class="soon-text"><b>Blockchain Climber</b><span>The JOC investigator climbs the chain block by block, grabbing coins, dodging rug pulls and taking down hackers and scams on the way up. 100 blocks, 10 worlds, one worldwide leaderboard.</span></div>
+      <canvas id="gameCardAnim" class="game-anim" width="260" height="118" role="img" aria-label="The JOC investigator climbs platforms, grabs coins, shoots down an exploit transaction and exposes a hacker"></canvas>
+      <a href="/play/" class="game-play">&#9654; Play now</a>
     </div>
-    <aside class="hero-side" aria-label="Mixer tracers">
-      <div class="hero-side-h">Trace through mixers</div>
-      <a href="/tools/tornado-tracer/"><b>Tornado Cash Tracer</b><span>Deposit &rarr; likely withdrawals by timing</span></a>
-      <a href="/tools/railgun-tracer/"><b>Railgun Tracer</b><span>Match withdrawals by amount and timing</span></a>
-    </aside>
   </section>
+
 
 
   <section class="hub-section" id="hub">
@@ -617,7 +644,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
 
   <section class="section" id="prices">
     <div class="section-head">
-      <h2>Live prices</h2>
+      <h2>Market Pulse</h2>
       <span class="hint" id="pricesCount">0 coins</span>
     </div>
     <div class="pulse-bar" id="pulseBar">
@@ -648,7 +675,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
         <div id="priceTable"><div class="empty-state">Loading prices&hellip;</div></div>
       </div>
     </div>
-    <div class="source-note">Top 100 coins by market cap, refreshed hourly &mdash; click a column to sort. Search looks up any coin&rsquo;s live price directly, even ones outside this list.</div>
+    <div class="source-note">Top 20 coins by market cap, refreshed hourly. Click a column to sort. Search finds the live price of any coin, not just these.</div>
   </section>
 
   <section class="section" id="tokens">
@@ -979,7 +1006,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       fgEl.textContent = "Sentiment: —";
     }
     var gainEl = document.getElementById("pulseGain"), loseEl = document.getElementById("pulseLose");
-    var list = (state.prices||[]).filter(function(p){ return p.change24h!==null && p.change24h!==undefined && !isNaN(Number(p.change24h)); });
+    var list = sortedPrices().filter(function(p){ return p.change24h!==null && p.change24h!==undefined && !isNaN(Number(p.change24h)); });
     if(list.length){
       var sorted = list.slice().sort(function(a,b){ return Number(b.change24h)-Number(a.change24h); });
       var top = sorted[0], bottom = sorted[sorted.length-1];
@@ -1001,8 +1028,9 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     }).join(" ");
   }
 
+  var PRICE_TOP = 20;
   function sortedPrices(){
-    var list = (state.prices||[]).slice();
+    var list = (state.prices||[]).slice().sort(function(a,b){ return (Number(a.marketCapRank)||9999)-(Number(b.marketCapRank)||9999); }).slice(0, PRICE_TOP);
     var f = priceSortState.field, dir = priceSortState.dir;
     if(!f){
       list.sort(function(a,b){ return (Number(a.marketCapRank)||9999)-(Number(b.marketCapRank)||9999); });
@@ -1035,7 +1063,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     }) : list;
     var el = document.getElementById("priceTable");
     el.innerHTML = filtered.length ? filtered.map(priceRowHtml).join("") :
-      "<div class=\"empty-state\">No matching coins in the top 100 &mdash; try Search for a live lookup.</div>";
+      "<div class=\"empty-state\">Not in the top 20. Hit Search to look up its live price.</div>";
     document.querySelectorAll("#priceTableHead .pt-sort").forEach(function(c){
       var isActive = c.dataset.sort === priceSortState.field;
       c.classList.toggle("active", isActive);
@@ -1061,7 +1089,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     renderPriceTable();
     if(!q){ clearSearchResult(); return; }
     var qLower = q.toLowerCase();
-    var localHit = (state.prices||[]).some(function(p){
+    var localHit = sortedPrices().some(function(p){
       return (p.symbol||"").toLowerCase()===qLower || (p.name||"").toLowerCase().indexOf(qLower)!==-1;
     });
     if(localHit){ clearSearchResult(); return; }
@@ -1152,8 +1180,8 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     if(!state.updatedAt){ dot.className="live-dot"; txt.textContent="waiting for first sync"; foot.textContent="Waiting for first sync."; return; }
     var ageMin = (Date.now() - new Date(state.updatedAt).getTime())/60000;
     var cls="live", label="<b>LIVE</b> · synced "+timeAgo(state.updatedAt);
-    if(ageMin>180){ cls=""; label="sync stalled · last update "+timeAgo(state.updatedAt); }
-    else if(ageMin>75){ label="sync delayed · last update "+timeAgo(state.updatedAt); }
+    if(ageMin>180){ cls=""; label="<b>STALLED</b> · "+timeAgo(state.updatedAt); }
+    else if(ageMin>75){ label="<b>DELAYED</b> · "+timeAgo(state.updatedAt); }
     dot.className = "live-dot "+cls;
     txt.innerHTML = label;
     foot.textContent = "Updated every hour from public sources.";
@@ -1253,7 +1281,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   </div>
   <div class="rail-sec">
     <div class="rail-h">MARKETS // JUMP</div>
-    <a class="rail-link" href="#prices">Live prices</a>
+    <a class="rail-link" href="#prices">Market Pulse</a>
     <a class="rail-link" href="#tokens">New tokens</a>
     <a class="rail-link" href="#defi">New DeFi</a>
     <a class="rail-link" href="/learn/">Reading the Chain</a>
@@ -1308,5 +1336,15 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   });
 })();
 </script>
+<script>
+(function(){
+  var bar=document.querySelector(".topbar"); if(!bar) return;
+  function setH(){ document.documentElement.style.setProperty("--topbar-h", bar.getBoundingClientRect().height + "px"); }
+  setH(); window.addEventListener("resize", setH);
+  if (window.ResizeObserver) new ResizeObserver(setH).observe(bar);
+})();
+</script>
+<script src="/assets/heartbeat.js?v=20261221" defer></script>
+<script src="/assets/game-card.js?v=20261221" defer></script>
 </body>
 </html>

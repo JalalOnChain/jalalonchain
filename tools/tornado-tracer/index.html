@@ -169,7 +169,7 @@ h1{ font-weight:800; }
     <h2>Search</h2>
     <div class="search-row">
       <input type="text" id="addrInput" placeholder="0x... address that made the deposit" autocomplete="off" spellcheck="false">
-      <button id="searchBtn">Trace</button>
+      <button id="searchBtn">Check likely withdrawals</button>
     </div>
     <div id="customRange" class="custom-range">
       <div class="cr-row">
@@ -294,14 +294,36 @@ h1{ font-weight:800; }
   function etherscanAddrLink(a){ return 'https://etherscan.io/address/' + a; }
   function etherscanTxLink(h){ return 'https://etherscan.io/tx/' + h; }
 
+  // ---- Etherscan: one call at a time, spaced out for the free key's 3-per-second limit,
+  // with a short wait and retry if Etherscan still says we're going too fast ----
+  var ES_MIN_GAP = 380, esLast = 0, esQueue = Promise.resolve();
+  function esWait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function esSlot(){
+    var p = esQueue.then(function(){ var g = ES_MIN_GAP - (Date.now() - esLast); return g > 0 ? esWait(g) : null; })
+                   .then(function(){ esLast = Date.now(); });
+    esQueue = p.catch(function(){});
+    return p;
+  }
+  function esRateLimited(j){
+    var m = (typeof j.result === "string" ? j.result : "") + " " + (j.message || "") + " " + ((j.error && j.error.message) || "");
+    return /rate limit/i.test(m);
+  }
+  async function esFetchJson(url){
+    for (var attempt = 0; ; attempt++){
+      await esSlot();
+      var res = await fetch(url);
+      if (!res.ok) throw new Error("Etherscan request failed (HTTP " + res.status + ")");
+      var json = await res.json();
+      if (esRateLimited(json) && attempt < 3){ await esWait(1100 * (attempt + 1)); continue; }
+      return json;
+    }
+  }
   async function escCall(params){
     var url = new URL(ETHERSCAN_BASE);
     Object.keys(params).forEach(function(k){ url.searchParams.set(k, params[k]); });
     url.searchParams.set("chainid", CHAIN_ID);
     url.searchParams.set("apikey", ETHERSCAN_API_KEY);
-    var res = await fetch(url.toString());
-    if (!res.ok) throw new Error("Etherscan request failed (HTTP " + res.status + ")");
-    var json = await res.json();
+    var json = await esFetchJson(url.toString());
     // Etherscan returns status:"0" both for genuine errors and for the
     // (non-error) case of an empty result set — only treat it as fatal
     // when the message isn't the "no records found" case.
@@ -412,9 +434,7 @@ h1{ font-weight:800; }
     url.searchParams.set("module", "block"); url.searchParams.set("action", "getblocknobytime");
     url.searchParams.set("timestamp", String(ts)); url.searchParams.set("closest", closest);
     url.searchParams.set("chainid", CHAIN_ID); url.searchParams.set("apikey", ETHERSCAN_API_KEY);
-    var res = await fetch(url.toString());
-    if (!res.ok) throw new Error("Etherscan request failed (HTTP " + res.status + ")");
-    var json = await res.json();
+    var json = await esFetchJson(url.toString());
     var n = parseInt(json.result, 10);
     if (json.status !== "1" || isNaN(n)) throw new Error("Couldn't turn " + fmtUtc(ts) + " into a block number");
     return n;

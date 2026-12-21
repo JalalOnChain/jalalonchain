@@ -207,6 +207,20 @@
   .mp-chg small{ font-weight:500; color:var(--text-faint); }
   .mp-why{ margin:2px 0 8px; font-size:13.5px; line-height:1.6; color:var(--text-muted); max-width:820px; }
   @media (max-width:520px){ .mp-grid{ grid-template-columns:1fr; } .mp-price{ font-size:22px; } }
+  /* ---- alignment pass ---- */
+  #tokens > .card, #defi > .card{ border:0 !important; background:none !important; padding:0 !important; clip-path:none !important; box-shadow:none !important; }
+  #tokens > .card::before, #tokens > .card::after, #defi > .card::before, #defi > .card::after{ display:none !important; }
+  #tokens .grid-cards, #defi .grid-cards{ padding:0; max-height:none; overflow:visible; }
+  .section > .source-note{ padding:0; margin-top:12px; }
+  .more-btn{ display:block; margin:14px auto 0; background:var(--surface); border:1px solid color-mix(in srgb, var(--hud) 35%, var(--border)); color:var(--text); font:600 12.5px "Share Tech Mono",monospace; text-transform:uppercase; letter-spacing:.06em; padding:9px 18px; cursor:pointer; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+  .more-btn:hover{ color:var(--accent); border-color:var(--accent); }
+  .more-btn[hidden]{ display:none; }
+  .layout{ padding:0 !important; margin:24px 0; }
+  .k-hist-scroll{ max-height:none !important; overflow:visible !important; }
+  #kHistList .k-hist-item:nth-child(n+4){ display:none; }
+  #kHistList .k-hist-more{ display:inline-block; margin-top:10px; }
+  footer.page-foot{ margin-top:8px; }
+  .foot-support{ padding-top:22px !important; }
   .hb-flip{ animation:hbflip .45s ease-out; }
   @keyframes hbflip{ from{ transform:translateY(5px); opacity:0; } to{ transform:none; opacity:1; } }
   @media (max-width:600px){ .hb{ flex-wrap:wrap; row-gap:2px; column-gap:8px; white-space:normal; } .hb canvas, .hb-sep{ display:none; } .hb-i{ white-space:nowrap; } }
@@ -694,6 +708,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     <div class="card">
       <div class="grid-cards" id="defiGrid"><div class="empty-state">Loading new protocols&hellip;</div></div>
     </div>
+    <button type="button" class="more-btn" id="defiMore" hidden></button>
     <div class="source-note">Recently-listed DeFi protocols by TVL &mdash; new lending markets, DEXs, restaking and yield entities that crossed a minimum TVL floor. Tracking, not an endorsement or audit.</div>
   </section>
 
@@ -827,6 +842,11 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     }).join("") || "<div class=\"hd\">New lessons appear here every few days.</div>") + "<a class=\"k-hist-more\" href=\"/learn/\">View all lessons &rarr;</a>";
   }
 
+  document.getElementById("defiMore").addEventListener("click", function(){
+    state.defiAll = !state.defiAll; renderDefi();
+    if(!state.defiAll) document.getElementById("defi").scrollIntoView({ block:"start", behavior:"smooth" });
+  });
+
   function renderLaunches(){
     var list = state.launches.slice().sort(function(a,b){ return (Number(b.marketCapUsd)||0)-(Number(a.marketCapUsd)||0); });
     document.getElementById("launchesCount").textContent = list.length+(list.length===1?" token":" tokens");
@@ -858,7 +878,12 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     var list = state.defi.slice().sort(function(a,b){ return (Number(b.tvlUsd)||0)-(Number(a.tvlUsd)||0); });
     document.getElementById("defiCount").textContent = list.length+(list.length===1?" protocol":" protocols");
     var el = document.getElementById("defiGrid");
-    if(!list.length){ el.innerHTML = "<div class=\"empty-state\">No newly-listed protocols yet &mdash; check back after the next sync.</div>"; return; }
+    var more = document.getElementById("defiMore");
+    if(!list.length){ el.innerHTML = "<div class=\"empty-state\">No newly-listed protocols yet &mdash; check back after the next sync.</div>"; more.hidden = true; return; }
+    var DEFI_SHOW = window.innerWidth < 600 ? 6 : 12;
+    more.hidden = list.length <= DEFI_SHOW;
+    more.textContent = state.defiAll ? "Show fewer" : "Show all " + list.length + " protocols";
+    if(!state.defiAll) list = list.slice(0, DEFI_SHOW);
     el.innerHTML = list.map(function(p){
       var link = p.link ? "<a href=\""+esc(p.link)+"\" target=\"_blank\" rel=\"noopener\">view</a>" : "";
       var chains = (p.chains||[]).slice(0,3).join(", ");

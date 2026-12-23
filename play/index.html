@@ -139,11 +139,6 @@
   @media (max-width:640px){ #topbar .lab{ display:none; } #topbar{ padding:6px 10px; } .chip{ font-size:12px; padding:2px 7px 2px 5px; } }
   .bug-link{ display:inline-block; margin-top:12px; background:none; border:0; padding:0; font:inherit; font-size:12.5px; color:var(--mint); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .bug-link:hover{ color:var(--text); }
-  .bug-lede{ font-size:13.5px; }
-  #scrBug textarea, #scrBug input{ display:block; width:100%; box-sizing:border-box; margin-top:10px; background:#0B1220; border:1px solid rgba(52,211,153,.4); color:var(--text); padding:9px 10px; font:14px/1.5 "IBM Plex Sans", system-ui, sans-serif; resize:vertical; }
-  #scrBug textarea:focus, #scrBug input:focus{ outline:none; border-color:var(--mint); }
-  .bug-status{ min-height:1.2em; margin:8px 0 0; font-size:13px; }
-  .bug-status.ok{ color:var(--mint); } .bug-status.err{ color:#FCA5A5; }
   .note{ font-size:11.5px; color:var(--faint); margin-top:14px; border-top:1px solid var(--border); padding-top:10px; }
 </style>
 </head>
@@ -174,7 +169,7 @@
           <button class="btn" id="bBoard" type="button">Leaderboard</button>
           <button class="btn ghost" id="bHelp" type="button">How to play</button>
         </div>
-        <button type="button" class="bug-link" data-bug>Found a bug? Report it</button>
+        <a class="bug-link" data-bug href="mailto:contact@jalalonchain.com?subject=Blockchain%20Climber%20bug">Found a bug? Report it</a>
         <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px">Investigator name
           <input id="pName" maxlength="16" placeholder="Your name" style="flex:1;min-width:0;background:#0B1220;border:1px solid rgba(52,211,153,.4);color:var(--text);padding:6px 8px;font-family:'Share Tech Mono',monospace"></label>
         <div class="note">All coins in this game are pretend. They have no real value and can&rsquo;t be withdrawn, sold or traded. Progress is saved on this device. This is a beta, so things may change as we tune levels and add features.</div>
@@ -264,24 +259,7 @@
           <button class="btn ghost" data-go="map" type="button">Levels</button>
           <button class="btn ghost" data-go="title" type="button">&larr; Back</button>
         </div>
-        <button type="button" class="bug-link" data-bug>Found a bug? Report it</button>
-      </div>
-    </section>
-
-    <!-- BUG REPORT -->
-    <section class="screen" id="scrBug">
-      <div class="panel">
-        <div class="lab">// Report a bug</div>
-        <h2>Something not working?</h2>
-        <p class="bug-lede">Tell us what happened and what you expected instead. Your block, device and browser are added for you.</p>
-        <textarea id="bugMsg" maxlength="1000" rows="5" placeholder="e.g. On block 23 the fire button stopped working after I grabbed the magnet."></textarea>
-        <input id="bugContact" maxlength="120" placeholder="Email (optional, only if you'd like a reply)" autocomplete="email">
-        <p class="small" id="bugInfo"></p>
-        <p class="bug-status" id="bugStatus" role="status" aria-live="polite"></p>
-        <div class="btns">
-          <button class="btn primary" id="bugSend" type="button">Send report</button>
-          <button class="btn ghost" id="bugBack" type="button">&larr; Back</button>
-        </div>
+        <a class="bug-link" data-bug href="mailto:contact@jalalonchain.com?subject=Blockchain%20Climber%20bug">Found a bug? Report it</a>
       </div>
     </section>
 
@@ -336,6 +314,6 @@
 
   </div>
 </div>
-<script src="/play/game.js?v=20261231"></script>
+<script src="/play/game.js?v=20261232"></script>
 </body>
 </html>

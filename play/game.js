@@ -185,7 +185,7 @@
   function renderWallet(){ $("wallet").innerHTML = '<span class="wlab">WALLET</span>' + COIN_KEYS.map(function(k){ return chip(k, shortNum(save.coins[k])).replace('<span class="chip', '<span title="' + Math.floor(save.coins[k]).toLocaleString() + " " + COIN[k].name + '" class="chip'); }).join(""); }
   var toastT = 0;
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function(){ t.style.display = "none"; }, 1800); }
-  var screens = ["scrTitle", "scrBoard", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose", "scrBug"];
+  var screens = ["scrTitle", "scrBoard", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose"];
   function show(id){ screens.forEach(function(s){ $(s).classList.toggle("on", s === id); }); document.body.classList.toggle("playing", !id); }
 
   /* ================= SOUND ================= */
@@ -2129,52 +2129,21 @@
   $("lShop").addEventListener("click", function(){ openShop("gear", "map"); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ var g = b.dataset.go; if (g === "map") openMap(); else { state = "menu"; show("scrTitle"); } }); });
 
-  /* ---- bug reports: saved to the bug_reports table (insert-only for visitors) ---- */
-  var bugFrom = null;
-  function currentScreen(){ for (var i = 0; i < screens.length; i++){ if ($(screens[i]).classList.contains("on")) return screens[i]; } return null; }
+  /* ---- bug reports: open an email to the site's inbox with the details filled in ---- */
   function gameVersion(){ var sc = document.querySelector('script[src*="game.js"]'), m = sc && /[?&]v=([^&]+)/.exec(sc.src); return m ? m[1] : "?"; }
-  function bugContext(){
-    var blk = bugFrom && bugFrom.state === "pre" ? currentLevel : null;
-    return { block: blk, world: blk ? worldOf(blk) + 1 : null, screen: (bugFrom && bugFrom.screen || "").replace(/^scr/, "").toLowerCase(),
-      device: (navigator.userAgent || "").slice(0, 400), viewport: innerWidth + "x" + innerHeight, version: gameVersion(), player: playerId() };
-  }
-  function openBug(){
-    bugFrom = { state: state, screen: currentScreen() || "scrTitle" };
-    state = "bug";
-    var c = bugContext();
-    $("bugInfo").textContent = "Sent with it: " + (c.block ? "block " + c.block + ", " : "") + "your device and browser, game version " + c.version + ".";
-    $("bugStatus").textContent = ""; $("bugStatus").className = "bug-status";
-    show("scrBug");
-    setTimeout(function(){ try { $("bugMsg").focus(); } catch (err){} }, 60);
-  }
-  function closeBug(){
-    var f = bugFrom || { state: "menu", screen: "scrTitle" }; bugFrom = null;
-    state = f.state; show(f.screen);
-  }
-  function setBugStatus(t, kind){ $("bugStatus").textContent = t; $("bugStatus").className = "bug-status" + (kind ? " " + kind : ""); }
-  document.querySelectorAll("[data-bug]").forEach(function(b){ b.addEventListener("click", openBug); });
-  $("bugBack").addEventListener("click", closeBug);
-  $("bugSend").addEventListener("click", function(){
-    var msg = $("bugMsg").value.trim(), contact = $("bugContact").value.trim();
-    if (msg.length < 3){ setBugStatus("Add a few words about what went wrong first.", "err"); return; }
-    if (save.lastBug && Date.now() - save.lastBug < 60000){ setBugStatus("You just sent one. Give it a minute before sending another.", "err"); return; }
-    var c = bugContext(), btn = $("bugSend");
-    btn.disabled = true; setBugStatus("Sending\u2026");
-    api("bug_reports", { message: msg.slice(0, 1000), contact: contact ? contact.slice(0, 120) : null, block: c.block, world: c.world, screen: c.screen,
-      device: c.device, viewport: c.viewport, version: c.version, player: c.player })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); })
-      .then(function(){
-        save.lastBug = Date.now(); persist();
-        $("bugMsg").value = ""; $("bugContact").value = "";
-        setBugStatus("Thanks, got it. We'll look into it.", "ok");
-      })
-      .catch(function(){ setBugStatus("Couldn't send it right now. Check your connection and try again, or email contact@jalalonchain.com.", "err"); })
-      .then(function(){ btn.disabled = false; });
+  document.querySelectorAll("[data-bug]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var blk = state === "pre" ? currentLevel : null;
+      var subject = "Blockchain Climber bug" + (blk ? " (Block " + blk + ")" : "");
+      var body = "What happened:\n\n\nWhat I expected:\n\n\n---\n" +
+        (blk ? "Block " + blk + " (World " + (worldOf(blk) + 1) + ")\n" : "") +
+        "Device: " + (navigator.userAgent || "") + "\nScreen: " + innerWidth + "x" + innerHeight + "\nGame version: " + gameVersion() + "\n";
+      a.href = "mailto:contact@jalalonchain.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
   });
 
   document.addEventListener("keydown", function(e){
     var k = e.key;
-    if (state === "bug"){ if (k === "Escape") closeBug(); return; }
     if (state === "run"){
       if (k === "ArrowLeft" || k === "a" || k === "A"){ e.preventDefault(); keyL = true; }
       else if (k === "ArrowRight" || k === "d" || k === "D"){ e.preventDefault(); keyR = true; }

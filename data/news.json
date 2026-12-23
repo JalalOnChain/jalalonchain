@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-23T15:46:01Z",
+  "updatedAt": "2026-12-23T21:18:27Z",
   "items": [
+    {
+      "id": "news-d5077232f9b6",
+      "title": "The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats",
+      "publishedAt": "2026-12-23T21:01:03Z",
+      "fetchedAt": "2026-12-23T21:18:27Z",
+      "summary": "Ethereum's developers spent 2026 planning to rebuild almost the entire protocol, as quantum computing and AI jumped up the threat list."
+    },
+    {
+      "id": "news-38eeff54cb6a",
+      "title": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors",
+      "publishedAt": "2026-12-23T20:01:02Z",
+      "fetchedAt": "2026-12-23T21:18:27Z",
+      "summary": "Bitcoin tumbled over the course of the year after war, rising rates, and AI-driven cryptography fears rattled investors."
+    },
     {
       "id": "news-8c25596e1353",
       "title": "From Screen Price to Wallet: How a Tokenized Stock Swap Actually Works",
@@ -40,6 +60,16 @@
       "publishedAt": "2026-12-23T11:38:12Z",
       "fetchedAt": "2026-12-23T15:46:00Z",
       "summary": "The stake goes to a trust run by a former Democratic senator, a day after ProPublica traced $366 million to Trump-linked wallets."
+    },
+    {
+      "id": "news-ceea34a0d73f",
+      "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
+      "publishedAt": "2026-12-23T10:43:50Z",
+      "fetchedAt": "2026-12-23T21:18:27Z",
+      "summary": "Privacy coin Zcash jumped double digits as the AI firm singled out its cryptography as \"perhaps the most sophisticated\" deployed."
     },
     {
       "id": "news-ac9130ceab7f",
@@ -1470,36 +1500,6 @@
       "publishedAt": "2026-12-01T17:00:54Z",
       "fetchedAt": "2026-12-01T23:10:23Z",
       "summary": "After days of speculation about broken encryption, Anthropic published four research papers that pose no practical threat to existing security systems. We've seen this kind of AI research hype before."
-    },
-    {
-      "id": "news-c35cf75cfd2b",
-      "title": "Fireblocks Pitches a Quantum-Safe Bitcoin Fix That Needs No Network Upgrade",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384288/fireblocks-quantum-safe-bitcoin-fix-needs-no-network-upgrade",
-      "publishedAt": "2026-12-01T14:01:03Z",
-      "fetchedAt": "2026-12-01T23:10:23Z",
-      "summary": "Developed by researcher Oren Yomtov, the open-source technique cuts the cost of a quantum-safe Bitcoin transaction from about $60 to $3 and meets a NIST post-quantum benchmark\u2014without any change to Bitcoin\u2019s consensus rules."
-    },
-    {
-      "id": "news-03626c445f08",
-      "title": "Bitcoin Researchers Propose Quantum-Resistant Signatures That Preserve Wallet Features",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384286/bitcoin-researchers-propose-quantum-resistant-signatures",
-      "publishedAt": "2026-11-30T23:26:02Z",
-      "fetchedAt": "2026-12-01T04:13:22Z",
-      "summary": "A new signature scheme would allow Bitcoin users to monitor funds without exposing spending keys and receive payments more privately, at the cost of significantly larger transactions on the blockchain."
-    },
-    {
-      "id": "news-7a577e16e1d5",
-      "title": "Bitcoin Heads for Worst Month Since June 2022 as Price Crashes 25% in November",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384267/bitcoin-worst-month-since-june-2022-price-crashes",
-      "publishedAt": "2026-11-30T20:26:02Z",
-      "fetchedAt": "2026-12-01T04:13:22Z",
-      "summary": "Bitcoin has shed a quarter of its value in November as record withdrawals from spot ETFs and mounting pressure in derivatives markets threaten to extend the cryptocurrency's slide into December."
     }
   ]
 }

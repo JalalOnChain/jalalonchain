@@ -2129,8 +2129,8 @@
   $("lShop").addEventListener("click", function(){ openShop("gear", "map"); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ var g = b.dataset.go; if (g === "map") openMap(); else { state = "menu"; show("scrTitle"); } }); });
 
-  /* ---- bug reports: a small form, emailed to the site's inbox through formsubmit.co (no mail app needed) ---- */
-  var BUG_URL = "https://formsubmit.co/ajax/contact@jalalonchain.com", bugFrom = null, bugBusy = false, bugLast = 0;
+  /* ---- bug reports: a small form, emailed to the site's inbox through Web3Forms (no mail app needed; the key is public by design) ---- */
+  var BUG_URL = "https://api.web3forms.com/submit", BUG_KEY = "4c0bf14f-b48c-4756-8bdf-78cf8f7edcf7", bugFrom = null, bugBusy = false, bugLast = 0;
   function browserName(){
     var u = navigator.userAgent || "", m;
     if (/PlayStation/i.test(u)){ m = /PlayStation (\d)/i.exec(u); return "PlayStation" + (m ? " " + m[1] : "") + " browser"; }
@@ -2161,7 +2161,7 @@
     bugBusy = true; $("bugSend").disabled = true; bugStatus("Sending\u2026");
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
     fetch(BUG_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ _subject: "Blockchain Climber bug" + (blk ? ": Block " + blk : ""), _template: "table", "What went wrong": msg, "Block number": blk || "Not given", "Browser": br }) })
+      body: JSON.stringify({ access_key: BUG_KEY, from_name: "Blockchain Climber", subject: "Blockchain Climber bug" + (blk ? ": Block " + blk : ""), "What went wrong": msg, "Block number": blk || "Not given", "Browser": br }) })
       .then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status); }); })
       .then(function(){ bugLast = Date.now(); $("bugMsg").value = ""; bugStatus("Sent. Thanks for the report!", "ok"); })
       .catch(function(){ bugStatus("That didn't send. Try again, or write to the email below.", "err"); })

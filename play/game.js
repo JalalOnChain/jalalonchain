@@ -185,7 +185,7 @@
   function renderWallet(){ $("wallet").innerHTML = '<span class="wlab">WALLET</span>' + COIN_KEYS.map(function(k){ return chip(k, shortNum(save.coins[k])).replace('<span class="chip', '<span title="' + Math.floor(save.coins[k]).toLocaleString() + " " + COIN[k].name + '" class="chip'); }).join(""); }
   var toastT = 0;
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function(){ t.style.display = "none"; }, 1800); }
-  var screens = ["scrTitle", "scrBoard", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose"];
+  var screens = ["scrTitle", "scrBoard", "scrHelp", "scrMap", "scrShop", "scrPre", "scrPause", "scrWin", "scrLose", "scrBug"];
   function show(id){ screens.forEach(function(s){ $(s).classList.toggle("on", s === id); }); document.body.classList.toggle("playing", !id); }
 
   /* ================= SOUND ================= */
@@ -2129,21 +2129,48 @@
   $("lShop").addEventListener("click", function(){ openShop("gear", "map"); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ var g = b.dataset.go; if (g === "map") openMap(); else { state = "menu"; show("scrTitle"); } }); });
 
-  /* ---- bug reports: open an email to the site's inbox with the details filled in ---- */
-  function gameVersion(){ var sc = document.querySelector('script[src*="game.js"]'), m = sc && /[?&]v=([^&]+)/.exec(sc.src); return m ? m[1] : "?"; }
-  document.querySelectorAll("[data-bug]").forEach(function(a){
-    a.addEventListener("click", function(){
-      var blk = state === "pre" ? currentLevel : null;
-      var subject = "Blockchain Climber bug" + (blk ? " (Block " + blk + ")" : "");
-      var body = "What happened:\n\n\nWhat I expected:\n\n\n---\n" +
-        (blk ? "Block " + blk + " (World " + (worldOf(blk) + 1) + ")\n" : "") +
-        "Device: " + (navigator.userAgent || "") + "\nScreen: " + innerWidth + "x" + innerHeight + "\nGame version: " + gameVersion() + "\n";
-      a.href = "mailto:contact@jalalonchain.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    });
+  /* ---- bug reports: a small form, emailed to the site's inbox through formsubmit.co (no mail app needed) ---- */
+  var BUG_URL = "https://formsubmit.co/ajax/contact@jalalonchain.com", bugFrom = null, bugBusy = false, bugLast = 0;
+  function browserName(){
+    var u = navigator.userAgent || "", m;
+    if (/PlayStation/i.test(u)){ m = /PlayStation (\d)/i.exec(u); return "PlayStation" + (m ? " " + m[1] : "") + " browser"; }
+    var os = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? "iPad" : /Android/.test(u) ? "Android" : /Windows/.test(u) ? "Windows" : /Mac OS X/.test(u) ? "Mac" : /CrOS/.test(u) ? "ChromeOS" : /Linux/.test(u) ? "Linux" : "";
+    var list = [["Edge", /Edg(?:e|A|iOS)?\/(\d+)/], ["Opera", /OPR\/(\d+)/], ["Samsung Internet", /SamsungBrowser\/(\d+)/], ["Firefox", /(?:Firefox|FxiOS)\/(\d+)/], ["Chrome", /(?:Chrome|CriOS)\/(\d+)/], ["Safari", /Version\/(\d+).*Safari/]];
+    for (var i = 0; i < list.length; i++){ m = list[i][1].exec(u); if (m) return list[i][0] + " " + m[1] + (os ? " on " + os : ""); }
+    return os || "Unknown";
+  }
+  function bugStatus(t, kind){ $("bugStatus").textContent = t; $("bugStatus").className = "bug-status" + (kind ? " " + kind : ""); }
+  function openBug(){
+    var pre = state === "pre";
+    bugFrom = { state: state, screen: pre ? "scrPre" : "scrTitle" };
+    state = "bug";
+    $("bugBlock").value = pre ? currentLevel : "";
+    $("bugBrowser").value = browserName();
+    bugStatus(""); show("scrBug");
+  }
+  function closeBug(){ var f = bugFrom || { state: "menu", screen: "scrTitle" }; bugFrom = null; state = f.state; show(f.screen); }
+  document.querySelectorAll("[data-bug]").forEach(function(b){ b.addEventListener("click", openBug); });
+  $("bugBack").addEventListener("click", closeBug);
+  $("bugForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (bugBusy) return;
+    var msg = $("bugMsg").value.trim(), blk = $("bugBlock").value.trim(), br = $("bugBrowser").value.trim() || browserName();
+    if (msg.length < 3){ bugStatus("Tell us what went wrong first.", "err"); $("bugMsg").focus(); return; }
+    if (blk && !(+blk >= 1 && +blk <= TOTAL_LEVELS && +blk % 1 === 0)){ bugStatus("Block number should be between 1 and " + TOTAL_LEVELS + ".", "err"); $("bugBlock").focus(); return; }
+    if (Date.now() - bugLast < 30000){ bugStatus("You just sent one. Wait a moment before sending another.", "err"); return; }
+    bugBusy = true; $("bugSend").disabled = true; bugStatus("Sending\u2026");
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
+    fetch(BUG_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ _subject: "Blockchain Climber bug" + (blk ? ": Block " + blk : ""), _template: "table", "What went wrong": msg, "Block number": blk || "Not given", "Browser": br }) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status); }); })
+      .then(function(){ bugLast = Date.now(); $("bugMsg").value = ""; bugStatus("Sent. Thanks for the report!", "ok"); })
+      .catch(function(){ bugStatus("That didn't send. Try again, or write to the email below.", "err"); })
+      .then(function(){ clearTimeout(tm); bugBusy = false; $("bugSend").disabled = false; });
   });
 
   document.addEventListener("keydown", function(e){
     var k = e.key;
+    if (state === "bug"){ if (k === "Escape") closeBug(); return; }
     if (state === "run"){
       if (k === "ArrowLeft" || k === "a" || k === "A"){ e.preventDefault(); keyL = true; }
       else if (k === "ArrowRight" || k === "d" || k === "D"){ e.preventDefault(); keyR = true; }

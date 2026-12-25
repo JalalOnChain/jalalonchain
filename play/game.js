@@ -323,13 +323,13 @@
   function comeback(level){ var f = (save.fails && save.fails[level]) || 0; return f >= 4 ? 2 : f >= 2 ? 1 : 0; }
   function newRun(level, gearUse){
     lv = buildLevel(level);
-    var help = comeback(level), hearts = Math.min(6, 3 + save.upg.armor + (gearUse.heart ? 1 : 0) + help);
+    var help = comeback(level), own = 3 + save.upg.armor + (gearUse.heart ? 1 : 0), hearts = Math.min(6, own + help);
     run = { x: VW / 2, y: 0, vx: 0, vy: 0, ground: true, jumps: 0, face: 1, onPlat: lv.plats[0],
             hearts: hearts, maxHearts: hearts, hits: 0, inv: 0, shield: !!gearUse.shield, mega: gearUse.mega ? 15 : 0, jet: !!gearUse.jet,
             got: { btc: 0, eth: 0, sol: 0, trx: 0 }, taken: 0, t: 0, fx: [], over: false, revived: false,
             foes: [], shots: [], etx: [], txInv: 0, cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [],
             total: 0, kills: 0, score: 0, combo: 0, shake: 0, btcLives: 0, ts: 1,
-            wall: 0, wallT: 0, lastKick: 0, jbuf: 0, coyote: 0, roll: 0, rollDir: 1, help: help,
+            wall: 0, wallT: 0, lastKick: 0, jbuf: 0, coyote: 0, roll: 0, rollDir: 1, help: help, extra: hearts - own, helpT: help ? 3 : 0,
             camY: -VH + 70, scroll: 0, elapsed: 0, bestFloor: 0, hurry: 0, lastHurry: 0 };
     lv.coins.forEach(function(c){ c.taken = false; c.px = c.x; c.py = c.y; });
     lv.plats.forEach(function(p){ p.gone = false; p.goneT = 0; p.backT = 0; p.tm = 0; p.dx = 0; p.pdx = 0; p.bonusTaken = false; p.alertT = 0; });
@@ -603,6 +603,7 @@
     for (var ai = 0; ai < lv.plats.length; ai++){ if (lv.plats[ai].alertT > 0) lv.plats[ai].alertT -= dt; }
     if (run.beamIn > 0) run.beamIn -= dt;
     if (run.wallT > 0) run.wallT -= dt;
+    if (run.helpT > 0) run.helpT -= dt;
     if (run.jbuf > 0) run.jbuf -= dt;
     if (run.coyote > 0) run.coyote -= dt;
     if (run.roll > 0) run.roll -= dt;
@@ -1670,6 +1671,18 @@
     var dz = clamp((run.y - run.camY) / VH, 0, 1); if (dz > 0.78){ var dg = ctx.createLinearGradient(0, VH - 90, 0, VH); dg.addColorStop(0, "rgba(255,90,106,0)"); dg.addColorStop(1, "rgba(255,90,106," + (0.35 * (dz - 0.78) / 0.22) + ")"); ctx.fillStyle = dg; ctx.fillRect(0, VH - 90, VW, 90); }
     if (!run.sand && (run.verify || run.ts < 0.95)){ ctx.globalAlpha = Math.min(1, (1 - run.ts) * 1.6); ctx.fillStyle = "#4FD1FF"; ctx.font = "bold 11px 'Share Tech Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("\u25C9 VERIFY MODE", VW / 2, VH - 70 - (document.body.classList.contains("coarse") ? 96 : 0)); ctx.globalAlpha = 1; }
     drawHUD();
+    if (run.helpT > 0 && !run.fallAnim) drawHelpCard();
+  }
+  function drawHelpCard(){ // start of a climb with comeback help: say where the extra hearts came from
+    var age = 3 - run.helpT, k = Math.min(1, age / 0.2), w = 300, h = 92, x = (VW - w) / 2, y = VH * 0.3;
+    ctx.save(); ctx.globalAlpha = Math.min(1, run.helpT * 2) * k; ctx.translate(VW / 2, y + h / 2); ctx.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k); ctx.translate(-VW / 2, -y - h / 2);
+    ctx.fillStyle = "rgba(8,16,28,.94)"; ctx.fillRect(x, y, w, h); ctx.strokeStyle = "#34D399"; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#34D399"; ctx.font = "bold 13px 'Share Tech Mono', monospace"; ctx.fillText("COMEBACK HELP", VW / 2, y + 23);
+    for (var i = 0; i < run.extra; i++) heart(VW / 2 - 78 - (run.extra - 1 - i) * 22, y + 44, 9, true);
+    ctx.textAlign = "center"; ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 20px 'Share Tech Mono', monospace"; ctx.fillText(run.extra ? "+" + run.extra + (run.extra > 1 ? " HEARTS" : " HEART") : "SLOWER TOWER", VW / 2 + (run.extra ? 12 : 0), y + 52);
+    ctx.fillStyle = "#B8C4DA"; ctx.font = "12px 'Share Tech Mono', monospace"; ctx.fillText("Tower " + run.help * 10 + "% slower until you clear it", VW / 2, y + 76);
+    ctx.restore();
   }
 
   function drawHUD(){
@@ -1790,7 +1803,7 @@
     $("preTitle").textContent = (boss ? "Boss block " : "Block ") + n;
     var L = buildLevel(n);
     $("preGoal").innerHTML = "Climb " + L.floors + " floors to confirm the block. " + L.totalCoins + " coins to grab." + (boss ? " Taller tower, bigger \u20BF reward." : "") +
-      threatBrief(L) + scamBrief(L) + newCard(n) + "<br><span class='small'>Hearts: " + Math.min(6, 3 + save.upg.armor + comeback(n)) + (comeback(n) ? " \u00B7 <b style='color:#34D399'>comeback help: +" + comeback(n) + " heart" + (comeback(n) > 1 ? "s" : "") + ", slower tower</b>" : "") + (save.upg.boots ? " \u00B7 double jump on" : "") + "</span>" +
+      threatBrief(L) + scamBrief(L) + newCard(n) + "<br><span class='small'>Hearts: " + Math.min(6, 3 + save.upg.armor + comeback(n)) + (comeback(n) ? " \u00B7 <b style='color:#34D399'>comeback help: " + (function(x){ return x ? "+" + x + " heart" + (x > 1 ? "s" : "") + ", " : ""; })(Math.min(6, 3 + save.upg.armor + comeback(n)) - 3 - save.upg.armor) + "slower tower</b>" : "") + (save.upg.boots ? " \u00B7 double jump on" : "") + "</span>" +
       "<br><span class='small'>Need " + "\u2605".repeat(starsNeeded(n)) + " to unlock the next block.</span>";
     gearSel = { heart: false, shield: false, mega: false, jet: false };
     renderPreGear();
@@ -1857,7 +1870,7 @@
     state = "win"; sfx.win();
     var share = lv.totalCoins ? run.taken / lv.totalCoins : 1, block = run.total ? run.kills / run.total : 1;
     var stars = block >= 0.85 && share >= 0.6 ? 3 : block >= 0.6 ? 2 : 1, need = starsNeeded(lv.level);
-    run.score += stars * 500 + Math.max(0, run.hearts - run.help) * 100; // comeback hearts don't score
+    run.score += stars * 500 + Math.max(0, run.hearts - run.extra) * 100; // comeback hearts don't score
     recordScore(lv.level, run.score, stars);
     var bonus = rewardFor(lv.level, stars), total = {};
     COIN_KEYS.forEach(function(k){ total[k] = run.got[k] + bonus[k]; save.coins[k] += total[k]; });

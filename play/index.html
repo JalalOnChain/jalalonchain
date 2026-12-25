@@ -206,6 +206,7 @@
         <p class="keys">Run: &larr; &rarr; / A D, or &#9664; &#9654;<br>Jump: Space / &uarr; / W, or JUMP<br>Climb down through a platform: &darr; / S, or &#9660;<br>Fire a node: F / X / K, or FIRE &middot; Pause: P / Esc<br>Controller: D-pad or stick to move, Cross jump, Square / R1 / R2 fire, Circle down, Options pause<br>PS5 browser: D-pad to move and jump, X to fire</p>
         <p>You can climb back down as long as the platforms below are still on screen. Fall off the bottom and you tumble off the chain and lose a heart.</p>
         <p><b style="color:var(--text)">Run faster, jump higher.</b> A running jump can skip floors, and multi-floor jumps score big. You bounce off the walls without losing speed. Rocket Boots give a double jump.</p>
+        <p><b style="color:var(--text)">Wall jump.</b> In the air, touch a wall and press jump: you kick off and roll up about two floors. Each wall works once until you land again. Planks and rugs that drop come back after a few seconds.</p>
         <h2 style="margin-top:12px">Fire or fail</h2>
         <p>Stars come from <b style="color:var(--text)">blocking threats</b> with your node gun (it aims itself). &#9733; reach the top. &#9733;&#9733; block 60% of threats. &#9733;&#9733;&#9733; block 85% and grab 60% of the coins. You need <b style="color:var(--text)">&#9733;&#9733; to unlock the next block</b>, and <b style="color:var(--text)">&#9733;&#9733;&#9733; from block 71</b>.</p>
         <p><b style="color:#FF5A6A">HACKERS</b> stay on their platforms and fire glowing <b style="color:#FF5A6A">EXPLOIT TXs</b> at you from the device in their hand; it glows just before they fire. Dodge a TX or shoot it down. Each TX that hits you steals coins, and the <b>3rd hit from the same hacker drains 1 &#8383; from your wallet</b>. <b>Script Kiddie</b> (hoodie, red backwards cap) steals TRX, <b>Phisher</b> (burglar mask, swag sack, fishing rod) steals SOL, <b>Fake Support</b> (suit, headset) steals ETH, and <b>Rug Puller</b> (cowboy hat, rug) steals a bit of everything. Shoot the hacker to stop its TXs. Touching a hacker costs a heart and 20% of your climb coins.</p>
@@ -219,6 +220,7 @@
         <p>Mempool: narrow platforms. Bridge: moving relayer platforms and PENDING planks that fail. Mixer Maze: trace YOUR TX in the mixers. DeFi: APY pads launch you up. Layer 2: faster scroll. Validator Valley: icy platforms. Rug Pull Ridge: rugs get pulled, in the dark. Exploit Zone: glitching platforms. Final Block: everything.</p>
         <h2 style="margin-top:12px">Hearts, powers and score</h2>
         <p>Every hit costs 1 heart. Out of hearts? Use a <b style="color:#F5B93A">&#8383; extra life</b> (1 &#8383;, then 2 &#8383;, 1 heart each). You start with 3 hearts; Armour adds up to 2 more and a Spare Heart 1 more, so 6 is the most you can ever have.</p>
+        <p><b style="color:var(--text)">Out of coins? You can always climb.</b> Every climb is free and starts with full hearts. With no &#8383; left, the faucet gives you one free life per climb. Fail a block twice in a row and you get an extra heart and a slower tower until you clear it. Hackers can&rsquo;t take your last &#8383;.</p>
         <h2 style="margin-top:12px">What each coin buys</h2>
         <p><b style="color:#F5B93A">&#8383; BTC</b> (rare): hearts and lives only: Armour plating, Spare hearts and extra lives. <b style="color:#FF5A6A">TRX</b>: small things: hats, accessories and the Coin Magnet. <b style="color:#3EE8B5">SOL</b>: gear and packs: Rescue Jetpack, Firewall Shield, Mega Magnet, Survival pack and Magnet pack. <b style="color:#9AA3FF">ETH</b> (scarce): permanent powers (Rocket Boots, Turbo Legs, Triple Node, Lucky Miner), outfits and pets. Kills in a row build a combo up to x5. Your best runs go on the Leaderboard.</p>
         <h2 style="margin-top:12px">Wardrobe</h2>
@@ -333,6 +335,7 @@
         <h2>Out of hearts</h2>
         <p id="loseText"></p>
         <div class="coins-row" id="loseCoins"></div>
+        <p class="small" id="loseHelp"></p>
         <div class="btns">
           <button class="btn primary" id="lBtc" type="button">Extra life: 1 &#8383;</button>
           <button class="btn" id="lRevive" type="button" style="display:none">Revive</button>
@@ -345,6 +348,6 @@
 
   </div>
 </div>
-<script src="/play/game.js?v=20261234"></script>
+<script src="/play/game.js?v=20261235"></script>
 </body>
 </html>

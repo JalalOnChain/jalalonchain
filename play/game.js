@@ -165,7 +165,7 @@
   function freshSave(){
     return { v: 2, coins: { btc: 0, eth: 0, sol: 0, trx: 0 }, maxLevel: 1, worlds: 1, stars: {},
              upg: { armor: 0, boots: 0, magnet: 0, lucky: 0, turbo: 0, triple: 0 }, gear: { heart: 0, shield: 0, mega: 0, jet: 0 },
-             sound: true, costume: "detective", owned: ["detective"], hat: "auto", acc: "none", pet: "none", name: "", board: [], best: {} };
+             fails: {}, sound: true, costume: "detective", owned: ["detective"], hat: "auto", acc: "none", pet: "none", name: "", board: [], best: {} };
   }
   var rawSave = Store.load();
   var save = Object.assign(freshSave(), rawSave || {});
@@ -319,17 +319,20 @@
   var state = "menu", lv = null, run = null, lastT = 0, idleT = 0;
   var GRAV = 1900, keyL = false, keyR = false, padL = false, padR = false;
 
+  // Comeback help: after 2 failed climbs in a row on a block you get +1 heart and a slower tower, after 4 it's +2. Clearing the block resets it.
+  function comeback(level){ var f = (save.fails && save.fails[level]) || 0; return f >= 4 ? 2 : f >= 2 ? 1 : 0; }
   function newRun(level, gearUse){
     lv = buildLevel(level);
-    var hearts = 3 + save.upg.armor + (gearUse.heart ? 1 : 0);
+    var help = comeback(level), hearts = Math.min(6, 3 + save.upg.armor + (gearUse.heart ? 1 : 0) + help);
     run = { x: VW / 2, y: 0, vx: 0, vy: 0, ground: true, jumps: 0, face: 1, onPlat: lv.plats[0],
             hearts: hearts, maxHearts: hearts, hits: 0, inv: 0, shield: !!gearUse.shield, mega: gearUse.mega ? 15 : 0, jet: !!gearUse.jet,
             got: { btc: 0, eth: 0, sol: 0, trx: 0 }, taken: 0, t: 0, fx: [], over: false, revived: false,
             foes: [], shots: [], etx: [], txInv: 0, cool: 0, flash: 0, poison: 0, spam: 0, ti: 0, wi: 0, banner: null, popups: [],
             total: 0, kills: 0, score: 0, combo: 0, shake: 0, btcLives: 0, ts: 1,
+            wall: 0, wallT: 0, lastKick: 0, jbuf: 0, coyote: 0, roll: 0, rollDir: 1, help: help,
             camY: -VH + 70, scroll: 0, elapsed: 0, bestFloor: 0, hurry: 0, lastHurry: 0 };
     lv.coins.forEach(function(c){ c.taken = false; c.px = c.x; c.py = c.y; });
-    lv.plats.forEach(function(p){ p.gone = false; p.tm = 0; p.dx = 0; p.pdx = 0; p.bonusTaken = false; p.alertT = 0; });
+    lv.plats.forEach(function(p){ p.gone = false; p.goneT = 0; p.backT = 0; p.tm = 0; p.dx = 0; p.pdx = 0; p.bonusTaken = false; p.alertT = 0; });
     lv.mixers.forEach(function(m){ m.taken = []; });
   }
 
@@ -337,15 +340,32 @@
   function glitchOn(o){ return !o.glitch || Math.sin(run.t * 3.2 + o.ph) > -0.3; }
   function playerBox(){ return { x0: run.x - 10, x1: run.x + 10, y0: run.y - 52, y1: run.y - 1 }; }
   function jumpPower(){ return 600 * (1 + 0.05 * (save.upg.turbo || 0)); }
+  // Which wall you can kick off right now: -1 left, 1 right, 0 none. The same wall works once per landing,
+  // and the shaft is too wide to zig-zag up on kicks alone, so it rescues you without replacing the climb.
+  function wallSide(){ return run.wallT > 0 && run.wall !== run.lastKick ? run.wall : 0; }
+  function wallKick(){
+    var side = run.wall;
+    run.vy = -820 * (1 + 0.03 * (save.upg.turbo || 0)); run.vx = -side * 170; run.face = -side;
+    run.lastKick = side; run.wallT = 0; run.jbuf = 0; run.roll = 0.5; run.rollDir = -side; run.ground = false;
+    if (run.jumpFloor == null) run.jumpFloor = run.bestFloor;
+    burst(side < 0 ? 4 : VW - 4, run.y - 20, "#34D399", 8); beep(520, .08, "triangle", .05); beep(780, .1, "triangle", .04);
+    if (!save.wallTip || save.wallTip < 3){ save.wallTip = (save.wallTip || 0) + 1; persist(); }
+  }
   function jump(){
-    if (state !== "run") return;
+    if (state !== "run" || run.fallAnim || run.winAnim) return;
     var maxJ = save.upg.boots ? 2 : 1;
-    if (run.ground){ run.vy = -(jumpPower() + Math.abs(run.vx) * 0.9); run.ground = false; run.jumps = 1; run.jumpFloor = run.bestFloor; sfx.jump(); }
+    // a tile that just dropped away (or an edge you just ran off) still gives a full jump for a moment
+    if (run.ground || (run.coyote > 0 && run.jumps === 0)){
+      var jv = jumpPower() + Math.abs(run.vx) * 0.9, sunk = run.ground ? 0 : clamp(run.y - run.coyoteY, 0, 50);
+      run.vy = -Math.sqrt(jv * jv + 2 * GRAV * sunk); run.ground = false; run.coyote = 0; run.jumps = 1; run.jumpFloor = run.bestFloor; sfx.jump();
+    }
+    else if (wallSide()) wallKick();
     else if (run.jumps < maxJ){ run.vy = -jumpPower() * 0.92; run.jumps++; sfx.jump(); }
+    else run.jbuf = 0.14; // pressed a touch early: kick as soon as the wall is reached
   }
   function slide(){ // on a platform: drop down through it; in the air: drop faster
     if (state !== "run" || run.fallAnim || run.winAnim) return;
-    if (run.ground && run.onPlat && run.onPlat.floor > 0){ run.dropPlat = run.onPlat; run.dropT = 0.3; run.ground = false; run.vy = 140; run.y += 2; return; }
+    if (run.ground && run.onPlat && run.onPlat.floor > 0){ run.dropPlat = run.onPlat; run.dropT = 0.3; run.ground = false; run.coyote = 0; run.vy = 140; run.y += 2; return; }
     if (!run.ground) run.vy = Math.max(run.vy, 720);
   }
   function move(d){ keyL = d < 0; keyR = d > 0; }
@@ -406,12 +426,12 @@
     run.fx.push({ t: "txt", x: clamp(run.x, 100, VW - 100), y: run.y - 80, s: "EXPLOIT TX " + parts.join(" ") + "  (" + Math.min(n, 3) + "/3)", c: X.color, life: 1.5 });
     if (n >= 3){
       src.txHits = 0;
-      if (save.coins.btc >= 1){
+      if (save.coins.btc >= 2){ // hackers never get your last one
         save.coins.btc -= 1; persist(); renderWallet();
         var wb = $("wallet"); wb.classList.remove("drain"); void wb.offsetWidth; wb.classList.add("drain");
         run.fx.push({ t: "big", x: clamp(run.x, 100, VW - 100), y: run.y - 120, s: "WALLET DRAINED -1 \u20BF", c: "#F5B93A", life: 1.3, big: true });
         run.flashW = 0.15; run.hitstop = 0.1;
-      } else run.fx.push({ t: "txt", x: clamp(run.x, 110, VW - 110), y: run.y - 112, s: "3 EXPLOIT TXs, but your \u20BF wallet is empty", c: "#F5B93A", life: 1.5 });
+      } else run.fx.push({ t: "txt", x: clamp(run.x, 110, VW - 110), y: run.y - 112, s: save.coins.btc >= 1 ? "Your last \u20BF is safe in cold storage" : "3 EXPLOIT TXs, but your \u20BF wallet is empty", c: "#F5B93A", life: 1.5 });
     }
     persist();
   }
@@ -582,12 +602,18 @@
     if (run.dropT > 0) run.dropT -= dt;
     for (var ai = 0; ai < lv.plats.length; ai++){ if (lv.plats[ai].alertT > 0) lv.plats[ai].alertT -= dt; }
     if (run.beamIn > 0) run.beamIn -= dt;
+    if (run.wallT > 0) run.wallT -= dt;
+    if (run.jbuf > 0) run.jbuf -= dt;
+    if (run.coyote > 0) run.coyote -= dt;
+    if (run.roll > 0) run.roll -= dt;
     if (run.flashW > 0) run.flashW -= dt;
 
     // moving platforms + falling planks
     lv.plats.forEach(function(p){
       if (p.move){ p.pdx = p.dx; p.dx = Math.sin(run.t * p.move.sp + p.move.ph) * p.move.amp; p.dx = clamp(p.dx, -p.x0 + 4, VW - 4 - p.x1); }
-      if (p.kind && !p.gone && p.tm > 0){ p.tm += dt; if (p.tm > (p.kind === "rug" ? 0.35 : 0.45)){ p.gone = true; run.fx.push({ t: "txt", x: (p.x0 + p.x1) / 2, y: p.y - 14, s: p.kind === "rug" ? "RUG PULLED!" : "TX FAILED", c: "#FF5A6A", life: 1 }); if (run.onPlat === p) run.ground = false; } }
+      if (p.kind && !p.gone && p.tm > 0){ p.tm += dt; if (p.tm > (p.kind === "rug" ? 0.35 : 0.45)){ p.gone = true; run.fx.push({ t: "txt", x: (p.x0 + p.x1) / 2, y: p.y - 14, s: p.kind === "rug" ? "RUG PULLED!" : "TX FAILED", c: "#FF5A6A", life: 1 }); if (run.onPlat === p && run.ground){ run.ground = false; run.coyote = 0.2; run.coyoteY = p.y; } } }
+      if (p.gone){ p.goneT = (p.goneT || 0) + dt; if (p.goneT > (p.kind === "rug" ? 3.5 : 2.5)){ p.gone = false; p.goneT = 0; p.tm = 0; p.backT = 0.5; } } // failed tiles are retried, so nobody is stranded
+      if (p.backT > 0) p.backT -= dt;
     });
 
     // horizontal movement: faster running = higher jumps
@@ -597,8 +623,15 @@
     run.vx = clamp(run.vx, -maxV, maxV);
     if (run.ground && run.onPlat && run.onPlat.move) run.x += run.onPlat.dx - run.onPlat.pdx;
     run.x += run.vx * dt;
+    var hitW = run.x <= 12 ? -1 : run.x >= VW - 12 ? 1 : 0;
     if (run.x < 12){ run.x = 12; if (run.vx < 0) run.vx = -run.vx * 0.85; }
     if (run.x > VW - 12){ run.x = VW - 12; if (run.vx > 0) run.vx = -run.vx * 0.85; }
+    if (hitW){ run.wall = hitW; run.wallT = 0.25;
+      if (!run.ground && wallSide()){
+        if (run.jbuf > 0) wallKick();
+        else if ((save.wallTip || 0) < 3 && !(run.tipT > run.t)){ run.tipT = run.t + 4; run.fx.push({ t: "txt", x: clamp(run.x, 100, VW - 100), y: run.y - 70, s: "JUMP TO KICK OFF THE WALL", c: "#34D399", life: 1.2 }); }
+      }
+    }
 
     // vertical movement with one-way platforms
     var prevY = run.y, wasGround = run.ground;
@@ -609,7 +642,7 @@
         if (run.dropT > 0 && p === run.dropPlat) continue;
         var x0 = p.x0 + p.dx, x1 = p.x1 + p.dx;
         if (run.x > x0 - 8 && run.x < x1 + 8 && prevY <= p.y + 3 && run.y >= p.y){
-          run.y = p.y; run.vy = 0; run.ground = true; run.jumps = 0;
+          run.y = p.y; run.vy = 0; run.ground = true; run.jumps = 0; run.lastKick = 0; run.roll = 0;
           if (!wasGround || run.onPlat !== p) landOn(p);
           run.onPlat = p; break;
         }
@@ -619,9 +652,11 @@
     if (!run.ground && run.vy >= 0){
       for (var oi = 0; oi < lv.obs.length; oi++){ var ob = lv.obs[oi], otop = ob.y - ob.h;
         if (ob.y < run.camY - 50 || ob.y > run.camY + VH + 50) continue;
-        if (run.x > ob.x - 6 && run.x < ob.x + ob.w + 6 && prevY <= otop + 3 && run.y >= otop){ run.y = otop; run.vy = 0; run.ground = true; run.jumps = 0; break; } }
+        if (run.x > ob.x - 6 && run.x < ob.x + ob.w + 6 && prevY <= otop + 3 && run.y >= otop){ run.y = otop; run.vy = 0; run.ground = true; run.jumps = 0; run.lastKick = 0; run.roll = 0; break; } }
     }
     if (state !== "run") return;
+
+    if (wasGround && !run.ground && run.vy >= 0 && !(run.dropT > 0)){ run.coyote = 0.16; run.coyoteY = prevY; }
 
     // camera follows you up, and the tower keeps scrolling faster
     var target = run.y - VH * 0.52;
@@ -629,7 +664,7 @@
     run.elapsed += dt;
     if (run.elapsed > 1.5){
       var sp = (12 + lv.level * 0.3 + (run.elapsed - 1.5) * 0.39 * (1 + lv.level / 80)) * (lv.world === 5 ? 1.25 : 1);
-      run.scroll = Math.min(120, sp); run.camY -= run.scroll * dt;
+      run.scroll = Math.min(120, sp) * (1 - 0.1 * run.help); run.camY -= run.scroll * dt;
       var band = Math.floor(run.scroll / 20);
       if (band > run.lastHurry){ run.lastHurry = band; if (band >= 2){ run.hurry = 1.6; beep(880, .08, "square", .04); setTimeout(function(){ beep(1100, .08, "square", .04); }, 90); } }
     }
@@ -1440,7 +1475,7 @@
     if (p.bonus && !p.bonusTaken){ var ga = 0.25 + 0.2 * Math.sin(t * 2.5 + p.floor); ctx.save(); ctx.shadowColor = "#FDE68A"; ctx.shadowBlur = 16; ctx.fillStyle = "rgba(253,230,138," + ga + ")"; ctx.fillRect(x0 - 2, y - 2, x1 - x0 + 4, 10); ctx.restore();
       ctx.fillStyle = "rgba(253,230,138," + (0.55 + 0.3 * Math.sin(t * 2.5 + p.floor)) + ")"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("\u2726", (x0 + x1) / 2, y - 8 + Math.sin(t * 2) * 2); }
     if (p.alertT > 0){ var aa = Math.min(1, p.alertT / 0.6) * (0.22 + 0.12 * Math.sin(t * 6)); ctx.save(); ctx.shadowColor = "#FF5A6A"; ctx.shadowBlur = 14; ctx.fillStyle = "rgba(255,90,106," + aa + ")"; ctx.fillRect(x0 - 2, y - 2, x1 - x0 + 4, 10); ctx.restore(); }
-    ctx.globalAlpha = on ? 1 : 0.18 + 0.1 * Math.random();
+    ctx.globalAlpha = p.backT > 0 ? 1 - p.backT * 1.6 : on ? 1 : 0.18 + 0.1 * Math.random();
     var shake = p.tm > 0 ? (Math.random() - 0.5) * 3 : 0;
     if (p.kind === "rug"){
       ctx.fillStyle = "#9b2c45"; ctx.fillRect(x0 + shake, y, x1 - x0, 6); ctx.strokeStyle = "#F5B93A"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.strokeRect(x0 + 3, y + 1.5, x1 - x0 - 6, 3); ctx.setLineDash([]);
@@ -1585,7 +1620,9 @@
     } else {
     if (run.beamIn > 0){ var ba = run.beamIn / 0.6; ctx.save(); ctx.globalAlpha = ba; var bgr = ctx.createLinearGradient(0, run.camY, 0, run.y); bgr.addColorStop(0, "rgba(52,211,153,0)"); bgr.addColorStop(1, "rgba(52,211,153,.55)");
       ctx.fillStyle = bgr; ctx.fillRect(run.x - 16 * ba - 4, run.camY, 32 * ba + 8, run.y - run.camY); ctx.restore(); }
-    drawRobot(run.x, run.y, t, false, run.inv > 0 && !(run.beamIn > 0));
+    if (run.roll > 0){ // rolling up off the wall
+      ctx.save(); ctx.translate(run.x, run.y - 30); ctx.rotate(run.rollDir * (1 - run.roll / 0.5) * Math.PI * 2); drawRobot(0, 30, t, false, run.inv > 0 && !(run.beamIn > 0)); ctx.restore();
+    } else drawRobot(run.x, run.y, t, false, run.inv > 0 && !(run.beamIn > 0));
     var fc = run.face;
     if (!(run.inv > 0 && Math.floor(t * 12) % 2)){ ctx.fillStyle = "#8fa0bd"; ctx.fillRect(run.x + (fc > 0 ? 8 : -20), run.y - 35, 12, 6); ctx.fillStyle = "#34D399"; ctx.fillRect(run.x + (fc > 0 ? 18 : -21), run.y - 34, 3, 4); }
     if (run.flash > 0){ ctx.fillStyle = "rgba(52,211,153,.9)"; ctx.beginPath(); ctx.arc(run.x + fc * 23, run.y - 32, 6, 0, 7); ctx.fill(); }
@@ -1753,7 +1790,7 @@
     $("preTitle").textContent = (boss ? "Boss block " : "Block ") + n;
     var L = buildLevel(n);
     $("preGoal").innerHTML = "Climb " + L.floors + " floors to confirm the block. " + L.totalCoins + " coins to grab." + (boss ? " Taller tower, bigger \u20BF reward." : "") +
-      threatBrief(L) + scamBrief(L) + newCard(n) + "<br><span class='small'>Hearts: " + (3 + save.upg.armor) + (save.upg.boots ? " \u00B7 double jump on" : "") + "</span>" +
+      threatBrief(L) + scamBrief(L) + newCard(n) + "<br><span class='small'>Hearts: " + Math.min(6, 3 + save.upg.armor + comeback(n)) + (comeback(n) ? " \u00B7 <b style='color:#34D399'>comeback help: +" + comeback(n) + " heart" + (comeback(n) > 1 ? "s" : "") + ", slower tower</b>" : "") + (save.upg.boots ? " \u00B7 double jump on" : "") + "</span>" +
       "<br><span class='small'>Need " + "\u2605".repeat(starsNeeded(n)) + " to unlock the next block.</span>";
     gearSel = { heart: false, shield: false, mega: false, jet: false };
     renderPreGear();
@@ -1820,13 +1857,14 @@
     state = "win"; sfx.win();
     var share = lv.totalCoins ? run.taken / lv.totalCoins : 1, block = run.total ? run.kills / run.total : 1;
     var stars = block >= 0.85 && share >= 0.6 ? 3 : block >= 0.6 ? 2 : 1, need = starsNeeded(lv.level);
-    run.score += stars * 500 + run.hearts * 100;
+    run.score += stars * 500 + Math.max(0, run.hearts - run.help) * 100; // comeback hearts don't score
     recordScore(lv.level, run.score, stars);
     var bonus = rewardFor(lv.level, stars), total = {};
     COIN_KEYS.forEach(function(k){ total[k] = run.got[k] + bonus[k]; save.coins[k] += total[k]; });
     save.stars[lv.level] = Math.max(save.stars[lv.level] || 0, stars);
     var next = Math.min(TOTAL_LEVELS, lv.level + 1);
     var passed = stars >= need;
+    if (passed && save.fails) delete save.fails[lv.level];
     if (lv.level < TOTAL_LEVELS && passed) save.maxLevel = Math.max(save.maxLevel, next);
     persist();
     $("winLab").textContent = lv.level === TOTAL_LEVELS ? "// Final block confirmed" : "// Block " + lv.level + " confirmed";
@@ -1853,13 +1891,19 @@
     // keep half of what was collected, so a failed run still feels worth it
     var kept = {};
     COIN_KEYS.forEach(function(k){ kept[k] = Math.floor(run.got[k] / 2); save.coins[k] += kept[k]; });
-    if (!run.revived && !run.btcLives) recordScore(lv.level, run.score, 0);
+    if (!run.revived && !run.btcLives && !run.faucet) recordScore(lv.level, run.score, 0);
+    if (!run.failCounted){ run.failCounted = true; if (!save.fails) save.fails = {}; save.fails[lv.level] = (save.fails[lv.level] || 0) + 1; }
     persist();
     $("loseText").textContent = "You reached floor " + run.bestFloor + " of " + lv.floors + " in block " + lv.level + ". You keep half the coins you grabbed:";
     $("loseCoins").innerHTML = COIN_KEYS.filter(function(k){ return kept[k]; }).map(function(k){ return chip(k, "+" + kept[k]); }).join("") || '<span class="small">No coins this time.</span>';
     var bb2 = $("lBtc"), cost = run.btcLives + 1;
     bb2.dataset.cost = cost; bb2.disabled = run.btcLives >= 2 || save.coins.btc < cost;
     bb2.innerHTML = run.btcLives >= 2 ? "No more \u20BF lives" : "Extra life: " + cost + " \u20BF (1 heart)";
+    // no BTC at all? the faucet gives one free life per climb
+    var free = save.coins.btc < 1 && !run.faucet && run.btcLives < 2;
+    if (free){ bb2.disabled = false; bb2.dataset.cost = 0; bb2.textContent = "Free life from the faucet (1 heart)"; }
+    var cb = comeback(lv.level);
+    $("loseHelp").textContent = cb ? "Comeback help is on: your next climb of this block starts with +" + cb + " heart" + (cb > 1 ? "s" : "") + " and a slower tower." : "Climbing is always free. Fail this block twice and the next climb gets an extra heart.";
     $("lRevive").style.display = "none";
     run.kept = kept;
     show("scrLose");
@@ -1874,8 +1918,10 @@
   }
 
   function btcLife(){
-    var cost = run.btcLives + 1; if (run.btcLives >= 2 || save.coins.btc < cost) return;
-    save.coins.btc -= cost; run.btcLives++;
+    if (state !== "lose") return;
+    var cost = run.btcLives + 1;
+    if (save.coins.btc < 1 && !run.faucet && run.btcLives < 2) run.faucet = true;
+    else { if (run.btcLives >= 2 || save.coins.btc < cost) return; save.coins.btc -= cost; run.btcLives++; }
     COIN_KEYS.forEach(function(k){ save.coins[k] -= run.kept[k]; });
     persist(); renderWallet();
     run.hearts = 1; respawn(); run.elapsed = Math.max(1.5, run.elapsed - 8);

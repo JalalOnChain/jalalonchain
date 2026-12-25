@@ -50,6 +50,10 @@ One canvas game in `play/game.js` (ES5, IIFE) plus screens in `play/index.html`.
 - **Save:** localStorage key `jocBlockchainRunner.v1` (keep the key), save version `v:2`. Older saves reset to a fresh start but keep name and leaderboard.
 - **Stars:** ★ reach the top; ★★ block ≥60% of threats; ★★★ block ≥85% and grab ≥60% of coins. You need ★★ to unlock the next block, and ★★★ from block 71.
 - **Hearts:** start with 3; Armour +2 max; Spare heart +1; 6 max. Every touch costs 1 heart. An extra life costs 1 ₿, then 2 ₿ (2 per climb). Losing keeps half the climb's coins.
+- **Never stranded:** dropped planks return after 2.5 s and rugs after 3.5 s. For 0.2 s after a tile drops (or you run off an edge) you still get a full jump. Wall jump: touch a wall in the air + jump kicks you off and up about 2 floors; each wall works once per landing.
+- **Out of coins:** climbs are free. With no BTC, one free "faucet" life per climb. Comeback help per block (`save.fails`): 2 fails = +1 heart and 10% slower scroll, 4 fails = +2 and 20%, cleared on a pass; those hearts don't score. Hackers can't drain the last BTC.
+- **Bug reports:** "Found a bug? Report it" opens an in-game form (what went wrong, block, browser) sent through Web3Forms to Jak's inbox. The key in game.js is public by design. FormSubmit was dropped because it kept going down.
+- **PS5 / controllers:** on the PS5 browser X fires and the D-pad moves; other browsers use the Gamepad API. Test page: `/play/pad-test/`.
 - **What coins buy:**
   - BTC: hearts and lives (Armour 3/6 ₿, Spare heart 1 ₿).
   - TRX: hats, accessories, Coin Magnet.

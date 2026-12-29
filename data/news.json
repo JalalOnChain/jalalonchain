@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-28T19:59:22Z",
+  "updatedAt": "2026-12-29T02:56:04Z",
   "items": [
+    {
+      "id": "news-b4a729e95f44",
+      "title": "Google Moves to Stop Gemini From Helping Users Break Encryption",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption",
+      "publishedAt": "2026-12-28T22:12:01Z",
+      "fetchedAt": "2026-12-29T02:56:03Z",
+      "summary": "Google says Gemini will still help developers secure their software and students study cryptography. It offered no test results showing how well its new models can tell those requests apart."
+    },
     {
       "id": "news-3872b2e164f2",
       "title": "Users Find 'Spyware' in Claude Desktop. Anthropic Calls It a Test",
@@ -40,6 +50,26 @@
       "publishedAt": "2026-12-28T16:22:15Z",
       "fetchedAt": "2026-12-28T19:59:21Z",
       "summary": "The world's largest corporate Bitcoin holder raised $300 million selling common shares last week, spending most of the proceeds on preferred stock buybacks and keeping the rest in cash reserves."
+    },
+    {
+      "id": "news-4dee38aba529",
+      "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
+      "publishedAt": "2026-12-28T15:01:03Z",
+      "fetchedAt": "2026-12-29T02:56:03Z",
+      "summary": "In 2026, quantum computers got more reliable and estimates for cracking modern cryptography fell sharply, pushing crypto to prepare."
+    },
+    {
+      "id": "news-a918a3579bd0",
+      "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385639/the-year-in-stablecoins-2026-wall-street-moves-in-as-supply-shrinks",
+      "publishedAt": "2026-12-28T12:01:03Z",
+      "fetchedAt": "2026-12-29T02:56:03Z",
+      "summary": "Regulators finished most of the GENIUS Act rulebook and big banks lined up to issue coins, but stablecoin supply shrank over the year."
     },
     {
       "id": "news-04a2693ed0d9",
@@ -1470,36 +1500,6 @@
       "publishedAt": "2026-12-02T22:16:02Z",
       "fetchedAt": "2026-12-06T00:57:02Z",
       "summary": "The U.S. intelligence agency is accelerating its push for quantum-resistant security after AI companies privately disclosed cryptographic discoveries, though officials say existing encryption faces no immediate, widespread threat from AI."
-    },
-    {
-      "id": "news-96e4d1c6399c",
-      "title": "The Record Bitcoin ETF Exodus Isn\u2019t Entirely What It Looks Like, Analysts Say",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384446/record-bitcoin-etf-exodus-isnt-entirely-what-it-looks-like-analysts",
-      "publishedAt": "2026-12-02T21:16:04Z",
-      "fetchedAt": "2026-12-06T00:57:02Z",
-      "summary": "Glassnode and Bitfinex each estimate that roughly 40% of the record ETF outflows reflects hedge funds unwinding a market-neutral \u201cbasis trade\u201d\u2014mechanical deleveraging, not a bearish bet on Bitcoin."
-    },
-    {
-      "id": "news-acbc1693727d",
-      "title": "Why the Clock Is Ticking on Trump's SEC Picks That Could Cement Crypto\u2019s Rules",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384439/clock-ticking-trump-sec-picks-cement-crypto-rules",
-      "publishedAt": "2026-12-02T18:36:03Z",
-      "fetchedAt": "2026-12-06T00:57:02Z",
-      "summary": "Committee votes advanced Trump\u2019s SEC and CFTC picks, but the full Senate must confirm all four before the new Congress convenes in January\u2014or the process resets, leaving crypto\u2019s rulemakers short-staffed."
-    },
-    {
-      "id": "news-c972b6c78b89",
-      "title": "Rapid growth exposes weaknesses and significant poor practices in the claims management market",
-      "source": "UK FCA",
-      "category": "enforcement",
-      "link": "https://www.fca.org.uk/news/press-releases/rapid-growth-exposes-weaknesses-and-significant-poor-practices-claims-management-market",
-      "publishedAt": "2026-12-02T18:13:48Z",
-      "fetchedAt": "2026-12-02T18:13:48Z",
-      "summary": "A rapid expansion of claims management activity since 2024, fuelled by significantly increased sums of funding and online marketing, has exposed weaknesses in the market.\n\nThese weaknesses have been exploited through widespread poor practice, undermining effective competition and"
     }
   ]
 }

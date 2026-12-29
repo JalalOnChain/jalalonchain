@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T19:59:25Z",
+  "updatedAt": "2026-12-29T02:56:08Z",
   "items": [
     {
       "id": "ds-0x5f29bf1588ad90060a5fa99950da88ca60b9f03b",
@@ -8,10 +8,10 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 31321801.0,
-      "liquidityUsd": 1576742.31,
+      "marketCapUsd": 31293192.0,
+      "liquidityUsd": 1587649.07,
       "createdAt": "2026-12-19T23:23:39Z",
-      "fetchedAt": "2026-12-28T19:59:22Z",
+      "fetchedAt": "2026-12-29T02:56:04Z",
       "link": "https://dexscreener.com/base/0x1af8ef710841b8d18637e3e61b1b0bdda8480c472b7d58bacc7564b48c04e19c",
       "address": "0x5F29BF1588AD90060A5fA99950Da88cA60b9F03B"
     },
@@ -22,12 +22,12 @@
       "chain": "Base",
       "chainId": "base",
       "platform": "Base",
-      "marketCapUsd": 17338150.0,
+      "marketCapUsd": 17847167.0,
       "createdAt": null,
-      "fetchedAt": "2026-12-28T19:59:22Z",
+      "fetchedAt": "2026-12-29T02:56:04Z",
       "link": "https://dexscreener.com/base/0xe30d5bf485f7476ac15884a28ffb3c9cea635dcb",
       "address": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
-      "liquidityUsd": 412297.94
+      "liquidityUsd": 427157.06
     },
     {
       "id": "ds-0x33fff28d963ecd1af7bfcffd271b688a137d46b8",
@@ -36,10 +36,10 @@
       "chain": "Ink",
       "chainId": "ink",
       "platform": "Ink",
-      "marketCapUsd": 8595482.0,
-      "liquidityUsd": 139622.04,
+      "marketCapUsd": 7690987.0,
+      "liquidityUsd": 137745.78,
       "createdAt": "2026-12-22T22:52:14Z",
-      "fetchedAt": "2026-12-28T19:59:22Z",
+      "fetchedAt": "2026-12-29T02:56:04Z",
       "link": "https://dexscreener.com/ink/0x646984d72c4442f3c1e645020039bc2a8d7edb1e3683245b7b39c264ea8994af",
       "address": "0x33Fff28D963ecD1aF7BFcfFD271B688a137D46B8"
     },
@@ -50,10 +50,10 @@
       "chain": "BNB Chain",
       "chainId": "bsc",
       "platform": "BNB Chain",
-      "marketCapUsd": 2317428.0,
-      "liquidityUsd": 170218.4,
+      "marketCapUsd": 2433146.0,
+      "liquidityUsd": 175195.99,
       "createdAt": "2026-12-17T10:23:08Z",
-      "fetchedAt": "2026-12-28T19:59:23Z",
+      "fetchedAt": "2026-12-29T02:56:05Z",
       "link": "https://dexscreener.com/bsc/0xe783283adf1c9ddc61cf23eea4a71b9e43b68f78",
       "address": "0x5384D176485abf7bFA98C97092771c6DB24E7777"
     },
@@ -64,12 +64,26 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana",
-      "marketCapUsd": 1667132.0,
-      "liquidityUsd": 89441.2,
+      "marketCapUsd": 1757999.0,
+      "liquidityUsd": 93144.78,
       "createdAt": "2026-12-07T22:31:03Z",
-      "fetchedAt": "2026-12-28T19:59:23Z",
+      "fetchedAt": "2026-12-29T02:56:05Z",
       "link": "https://dexscreener.com/solana/uqsejnkhstusxkz3a33g9zt5f3yfn4haug1ayzmkfye",
       "address": "61ZExsqwkQdbSBDjkPYya4UFHGvCtDCTAzz34iYuf4A4"
+    },
+    {
+      "id": "ds-8lfgm2v7n27jrxdnujswowjxhcwtdgzuxu3su1wpump",
+      "name": "Live Until 2027",
+      "symbol": "2027",
+      "chain": "Solana",
+      "chainId": "solana",
+      "platform": "Solana \u00b7 pump.fun",
+      "marketCapUsd": 1101449.0,
+      "liquidityUsd": 84386.01,
+      "createdAt": "2026-12-28T03:43:48Z",
+      "fetchedAt": "2026-12-29T02:56:07Z",
+      "link": "https://dexscreener.com/solana/rd3cuubavp1v43qhggsqunfbpsdnbu8a7iykyvm5cdn",
+      "address": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump"
     },
     {
       "id": "ds-8zkqvjmimsaefghastpi14eq2cmrfe227ymxdpxb5hpx",
@@ -92,10 +106,10 @@
       "chain": "Ethereum",
       "chainId": "ethereum",
       "platform": "Ethereum",
-      "marketCapUsd": 839031.0,
-      "liquidityUsd": 81976.83,
+      "marketCapUsd": 856397.0,
+      "liquidityUsd": 83916.28,
       "createdAt": "2026-12-21T23:51:35Z",
-      "fetchedAt": "2026-12-28T19:59:23Z",
+      "fetchedAt": "2026-12-29T02:56:05Z",
       "link": "https://dexscreener.com/ethereum/0x054e3e833601ff31b02a5f7ee37cfb91769a1a6f",
       "address": "0xbfDc282cff43dF791c963Bb6d7C2294b5eAf79d2"
     },
@@ -106,10 +120,10 @@
       "chain": "Solana",
       "chainId": "solana",
       "platform": "Solana \u00b7 pump.fun",
-      "marketCapUsd": 501000.0,
-      "liquidityUsd": 70242.91,
+      "marketCapUsd": 372329.0,
+      "liquidityUsd": 62201.55,
       "createdAt": "2026-12-09T12:10:13Z",
-      "fetchedAt": "2026-12-28T19:59:23Z",
+      "fetchedAt": "2026-12-29T02:56:05Z",
       "link": "https://dexscreener.com/solana/hdngvftyvlfetcmv5nd3g3uph4ynr5r6nlyfujtyd5mo",
       "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump"
     }

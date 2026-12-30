@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-29T18:48:23Z",
+  "updatedAt": "2026-12-30T00:35:12Z",
   "items": [
+    {
+      "id": "news-9a698d67f8a2",
+      "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
+      "publishedAt": "2026-12-29T21:36:03Z",
+      "fetchedAt": "2026-12-30T00:35:11Z",
+      "summary": "Analytics firm BitOK traced 340 test operations and at least 57 Coinbase accounts behind the Christmas Day exploit. The exchange has not said how much it lost."
+    },
+    {
+      "id": "news-8d2ab1fbb031",
+      "title": "FBI Investigates Hack That Stole Code From Google\u2019s Most Powerful AI Model",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+      "publishedAt": "2026-12-29T20:34:57Z",
+      "fetchedAt": "2026-12-30T00:35:11Z",
+      "summary": "Google confirmed a hacker stole code from two Gemini models over Christmas but hasn't disclosed whether the attacker also obtained the weights that could allow someone to recreate them independently."
+    },
+    {
+      "id": "news-9f11fbdb6752",
+      "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
+      "publishedAt": "2026-12-29T20:08:10Z",
+      "fetchedAt": "2026-12-30T00:35:11Z",
+      "summary": "Judge Lorna Schofield stayed the CFTC's approval of never-expiring single-stock futures, finding the agency likely overstepped and that the products are probably SEC-regulated security-based swaps."
+    },
+    {
+      "id": "news-499e76a74606",
+      "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
+      "source": "Decrypt",
+      "category": "market-news",
+      "link": "https://decrypt.co/385760/kazakhstan-bitcoin-mining-state-crypto-reserve",
+      "publishedAt": "2026-12-29T19:16:03Z",
+      "fetchedAt": "2026-12-30T00:35:11Z",
+      "summary": "Under Kazakhstan's new \"strategic mining\" program, investors who build unsubsidized data centers hand 10% of the Bitcoin they mine to the state\u2014deepening the country's year-long push to build a national crypto reserve."
+    },
     {
       "id": "news-eb48e4c957f5",
       "title": "Anthropic Admits 'Spyware' in Claude Desktop Was on Your Smartphone Too",
@@ -1460,46 +1500,6 @@
       "publishedAt": "2026-12-03T16:58:47Z",
       "fetchedAt": "2026-12-03T19:59:30Z",
       "summary": "Bitcoin is suffering its sharpest daily sell-off in four years, breaking a historically significant support zone even as long-term holders accumulate at levels not seen since the FTX collapse."
-    },
-    {
-      "id": "news-63956643edc4",
-      "title": "This Week, Crypto Remembered What Its Name Means",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384485/this-week-crypto-remembered-what-its-name-means",
-      "publishedAt": "2026-12-03T16:31:02Z",
-      "fetchedAt": "2026-12-04T10:15:01Z",
-      "summary": "StarkWare CEO Eli Ben-Sasson on what Anthropic's lattice research and the NSA's warning mean for the field crypto is named after."
-    },
-    {
-      "id": "news-1d7b4e2c5b6a",
-      "title": "ApeCoin Drops to Record Low After ApeChain Exploit Conjures 268M APE",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384472/apecoin-drops-to-record-low-after-apechain-exploit-conjures-268m-ape",
-      "publishedAt": "2026-12-03T13:52:44Z",
-      "fetchedAt": "2026-12-04T10:15:01Z",
-      "summary": "An attacker doubled a balance of 1 APE 28 times in a single transaction, bridging out 138 million tokens before ApeChain was paused."
-    },
-    {
-      "id": "news-1ee73a6c3fdc",
-      "title": "Morning Minute: Bitcoin Plummets as The NSA Warns Post-Quantum Crypto Needed Now",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384468/morning-minute-bitcoin-plummets-as-the-nsa-warns-post-quantum-crypto-needed-now",
-      "publishedAt": "2026-12-03T13:19:41Z",
-      "fetchedAt": "2026-12-05T10:39:05Z",
-      "summary": "Bitcoin has fallen 15% overnight to new multi-year lows in the wake of the latest warning about AI-powered threats to cryptography."
-    },
-    {
-      "id": "news-6e1245612b0c",
-      "title": "Ethereum's Vitalik Buterin Criticizes 'Vagueposting' Over AI Threats to Cryptography",
-      "source": "Decrypt",
-      "category": "market-news",
-      "link": "https://decrypt.co/384466/vitalik-buterin-criticizes-vagueposting-over-ai-threats-to-cryptography",
-      "publishedAt": "2026-12-03T11:28:20Z",
-      "fetchedAt": "2026-12-05T10:39:05Z",
-      "summary": "The Ethereum co-founder said researchers should publish their findings openly, or at least say which algorithms are affected."
     }
   ]
 }

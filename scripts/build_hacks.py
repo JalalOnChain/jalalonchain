@@ -7,7 +7,7 @@ from html import escape as E
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jalalonchain.com"
-V = "20270102"
+V = "20270103"
 KEYS = [("back", "Back with the owner"), ("frozen", "Frozen"), ("parked", "Still in the thief's wallets"), ("gone", "Moved, mixed or lost")]
 EXPL = {"eth": ("Ethereum", "https://etherscan.io/address/", "https://etherscan.io/tx/"),
         "btc": ("Bitcoin", "https://mempool.space/address/", "https://mempool.space/tx/"),
@@ -60,6 +60,7 @@ def head(title, desc, path, ld, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/hacks/hacks.css?v={V}">
+<link rel="stylesheet" href="/hacks/stage.css?v={V}">
 <script type="application/ld+json">{js(ld)}</script>
 </head>
 <body>
@@ -96,6 +97,10 @@ def index(d):
     view = [dict(slug=h["slug"], name=h["name"], short=h["short"], date=h["date"], nice=nice(h["date"]), loss=h["loss"], lossLabel=h["lossLabel"],
                  type=h["type"], method=h["method"], chains=h["chains"], who=h["who"], hook=h["hook"], out=h["out"], ring=RING.get(h["slug"], 1.0),
                  wallets=[dict(addr=w["addr"], role=w["role"], note=w["note"], kind=w["kind"], tx=w["tx"]) for w in h["wallets"]]) for h in H]
+    # Small copy for the homepage's black hole
+    slim = [{k: v for k, v in x.items() if k not in ("wallets", "chains", "who", "method")} for x in view]
+    with open(os.path.join(ROOT, "hacks", "dash.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(total=f"${total/1000:.2f}B", items=slim), f, ensure_ascii=False, separators=(",", ":"))
     desc = f"The biggest crypto hacks of 2026, explained in plain English: how each one happened, a replay of the theft, where the money went, and {n_w} wallet addresses to check."
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Hack incidents", "url": SITE + "/hacks/", "description": desc,
           "hasPart": [{"@type": "Article", "headline": h["name"] + " hack", "url": f"{SITE}/hacks/{h['slug']}/"} for h in H]}

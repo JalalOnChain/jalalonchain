@@ -1,7 +1,7 @@
 /* The hole: 2026 is a clock around a black hole, each hack is a planet sized by its loss.
    Stolen money leaves the planet and falls in, freezes, stays parked in orbit, or gets out again. */
-(function(){
-  var D=JSON.parse(document.getElementById("hackData").textContent), H=D.items;
+window.JOCHole=function(D){
+  var H=D.items;
   var sky=document.getElementById("sky"), cv=document.getElementById("hole"), g=cv.getContext("2d");
   var core=document.getElementById("core"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var COL={back:"#34D399",frozen:"#7DD3FC",parked:"#FBBF24",gone:"#FB7185"}, KEYS=["back","frozen","parked","gone"];
@@ -13,10 +13,10 @@
   function size(){
     W=sky.clientWidth; HH=sky.clientHeight; dpr=Math.min(2,window.devicePixelRatio||1);
     cv.width=W*dpr; cv.height=HH*dpr;
-    var m=W<640; cx=W/2; cy=HH/2; rx=Math.min(W*.5-(m?46:92),370); ry=HH/2-(m?70:86); R0=m?52:78;
+    var m=W<640; cx=W/2; cy=HH/2; rx=Math.min(W*.5-(m?46:92),370); ry=HH/2-(m?(HH<430?52:70):(HH<560?66:86)); R0=m?(HH<430?42:52):(HH<560?62:78);
     core.style.left=cx+"px"; core.style.top=(cy-R0*.16)+"px";
     H.forEach(function(h,i){
-      h.a=ang(h.date); h.k=(m&&h.ring<1)?h.ring-.08:h.ring; h.r=(m?7:9)+(m?5:7.5)*Math.log(h.loss/30)/Math.LN10*1.25;
+      h.a=ang(h.date); h.k=(m&&h.ring<1)?h.ring-.08:h.ring; h.r=(m?7:9)+(m?5:HH<560?6:7.5)*Math.log(h.loss/30)/Math.LN10*1.25;
       var p=pt(h.a,h.k); h.x=p[0]; h.y=p[1];
       var b=orbs[i], s=Math.max(44,h.r*2+14); b.style.left=h.x+"px"; b.style.top=h.y+"px"; b.style.width=b.style.height=s+"px";
       b.classList.toggle("up",h.y<cy&&h.k===1);
@@ -101,6 +101,7 @@
   if(!still){ new IntersectionObserver(function(e){ var v=e[0].isIntersecting; if(v&&!vis){ vis=true; last=performance.now(); requestAnimationFrame(loop); } vis=v; }).observe(sky); requestAnimationFrame(loop); }
 
   /* finder: name, chain, method, or any wallet address */
+  if(!E("find")) return;
   var q=E("find"), sort=E("sort"), list=E("cases"), cards=[].slice.call(list.children), v=E("verdict");
   function looksAddr(s){ return /^(0x[a-f0-9]{40}([a-f0-9]{24})?|bc1[a-z0-9]{20,70}|[1-9A-HJ-NP-Za-km-z]{25,90}|[a-f0-9]{64})$/i.test(s); }
   function run(){
@@ -115,4 +116,6 @@
   }
   q.addEventListener("input",run);
   sort.addEventListener("change",function(){ cards.sort(function(a,b){ var x=H[+a.dataset.i],y=H[+b.dataset.i]; return sort.value==="loss"?y.loss-x.loss:sort.value==="back"?(y.out.back+y.out.frozen)-(x.out.back+x.out.frozen):(x.date<y.date?1:-1); }).forEach(function(c){ list.appendChild(c); }); });
-})();
+};
+/* /hacks/ carries its data in the page; the homepage loads /hacks/dash.json and calls JOCHole itself */
+(function(){ var d=document.getElementById("hackData"); if(d) JOCHole(JSON.parse(d.textContent)); })();

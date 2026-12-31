@@ -50,7 +50,8 @@ Don't name data providers or other companies in site copy. Links can point to th
 - `out` must add up to 100: `back` / `frozen` / `parked` / `gone`. Set the ring for new cases in `RING` in the build script if two planets sit close together.
 - Reports are our own writing, researched from several public sources each. Never copy or mirror another site's hack database; the big public one forbids republishing. Check every address on-chain before adding it, and set `checked: false` if that wasn't possible.
 - `sync.py` adds the pages to the sitemap from the same data file. The top-bar link hides below 1090px (the homepage section covers it).
-- Homepage order: hero and game card, Hack incidents, alerts tabs (Enforcement first), Market Pulse, tokens, DeFi, lessons. The general News section was removed in Jan 2027.
+- Homepage first screen: slim game strip, then the black hole (`hacks/dash.json`, written by the build script), sized so both fit without scrolling. No visible title; the page heading is there for search engines and screen readers. `hacks/stage.css` holds the black-hole styles shared with /hacks/.
+- Homepage order after that: alerts tabs (Enforcement first), Market Pulse, tokens, DeFi, lessons. The general News section was removed in Jan 2027.
 - OFAC tab: `sync.py` reads OFAC's own feed (`/recent-actions/index.json`), with the Federal Register API as backup. `CRYPTO_RE` decides what counts as crypto and matches whole words only.
 
 ## The game (play/)

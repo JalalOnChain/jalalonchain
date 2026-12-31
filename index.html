@@ -577,7 +577,8 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   <section class="hero gs">
     <div class="soon game-card">
       <span class="soon-badge">New &middot; Game</span>
-      <b class="gs-name">Blockchain Climber</b>
+      <div class="gs-txt"><b class="gs-name">Blockchain Climber</b><span class="gs-line"><span class="gs-l">Play the investigator. Climb the chain and shoot down hackers and scams.</span><span class="gs-s">Shoot hackers &amp; scams</span></span></div>
+      <div class="gs-range" id="gsRange" aria-hidden="true"><i>HACKER</i><i>SCAM</i><i>DRAINER</i><i>PHISHER</i><i>RUG PULL</i><i>EXPLOIT</i><u></u></div>
       <canvas id="gameCardAnim" class="game-anim" width="260" height="118" role="img" aria-label="The JOC investigator climbs platforms, grabs coins, shoots down an exploit transaction and exposes a hacker"></canvas>
       <a href="/play/" class="game-play">&#9654; Play<span class="gs-now"> now</span></a>
     </div>
@@ -1301,7 +1302,20 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   .hero.gs::before, .hero.gs::after{ display:none; }
   .gs .soon.game-card{ max-width:none; margin:0; padding:9px 16px; gap:16px; background:linear-gradient(100deg, var(--accent-soft), var(--surface) 38%, color-mix(in srgb, var(--hud2) 16%, var(--surface))) !important; }
   .gs-name{ font:800 18px "Orbitron","IBM Plex Sans",sans-serif; color:var(--text); }
-  .gs #gameCardAnim{ width:163px !important; height:74px !important; margin-left:auto; }
+  .gs-txt{ display:flex; flex-direction:column; gap:3px; min-width:0; } .gs .gs-line{ font-size:14.5px; line-height:1.4; color:var(--text-muted); max-width:290px; text-wrap:balance; }
+  /* little shooting range: targets get hit one after another; clicking one hits it too */
+  .gs-range{ position:relative; display:grid; grid-template-columns:repeat(3,auto); gap:8px 10px; margin:0 auto; user-select:none; cursor:crosshair; }
+  .gs-range i{ position:relative; font:normal 13px "Share Tech Mono","IBM Plex Mono",monospace; letter-spacing:.05em; text-align:center; padding:4px 12px; color:var(--bad); border:1px solid color-mix(in srgb, var(--bad) 60%, transparent); background:color-mix(in srgb, var(--bad) 9%, transparent); transition:opacity .3s, transform .3s; }
+  .gs-range i.hit{ color:var(--accent); border-color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); animation:gsHit .32s ease-out; }
+  .gs-range i.hit::before{ content:""; position:absolute; left:6px; right:6px; top:50%; height:2px; background:var(--accent); }
+  .gs-range i.out{ opacity:.12; transform:scale(.86); }
+  .gs-range u{ position:absolute; left:0; top:0; width:26px; height:26px; margin:-13px 0 0 -13px; border:2px solid var(--accent); border-radius:50%; pointer-events:none; transition:transform .42s cubic-bezier(.3,.9,.3,1); box-shadow:0 0 10px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .gs-range u::before, .gs-range u::after{ content:""; position:absolute; background:var(--accent); } .gs-range u::before{ left:10px; top:-6px; width:2px; height:34px; } .gs-range u::after{ top:10px; left:-6px; height:2px; width:34px; }
+  .gs-range u.fire{ background:color-mix(in srgb, var(--accent) 55%, transparent); }
+  @keyframes gsHit{ 0%{ transform:translateX(0); } 25%{ transform:translateX(5px) rotate(2deg); } 55%{ transform:translateX(-4px) rotate(-2deg); } 100%{ transform:none; } }
+  .gs-s{ display:none; }
+  @media (max-width:1120px){ .gs-range{ display:none; } .gs #gameCardAnim{ margin-left:auto; } .gs .gs-line{ max-width:420px; } }
+  .gs #gameCardAnim{ width:163px !important; height:74px !important; }
   .gs .soon > a.game-play{ margin-left:0; font-size:15px; padding:11px 22px; }
   #hacks{ margin-top:14px; padding-top:12px; } #hacks .section-head{ margin-bottom:9px; } #hacks .section-head .hint{ font-size:13.5px; color:var(--accent); }
   .stage.home .sky{ height:clamp(430px, calc(100vh - 300px), 600px); }
@@ -1313,9 +1327,23 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     .stage.home .when, .stage.home .lock p, .stage.home .legend, .stage.home .nav2{ display:none; }
     .stage.home .lock h2{ font-size:16px; } .stage.home .lock .amt{ font-size:20px; } .stage.home .lock .bar{ height:7px; margin-top:4px; }
     .stage.home .lock .btn{ grid-column:2; grid-row:1 / span 4; margin:0; padding:10px 16px; font-size:0; } .stage.home .lock .btn::after{ content:"Open case"; font-size:14.5px; } }
-  @media (max-width:640px){ .gs .soon.game-card{ flex-wrap:nowrap; padding:8px 10px; gap:10px; } .gs .soon-badge{ display:none; } .gs-name{ font-size:13.5px; line-height:1.25; } .gs #gameCardAnim{ width:106px !important; height:48px !important; } .gs .soon > a.game-play{ padding:10px 14px; font-size:14px; } .gs-now{ display:none; } #hacks{ padding:9px 10px 10px; } }
+  @media (max-width:640px){ .gs .soon.game-card{ flex-wrap:nowrap; padding:8px 10px; gap:10px; } .gs .soon-badge{ display:none; } .gs-name{ font-size:13px; line-height:1.2; } .gs #gameCardAnim{ width:106px !important; height:48px !important; } .gs .soon > a.game-play{ padding:10px 14px; font-size:14px; } .gs-now{ display:none; } .gs .gs-line{ font-size:12.5px; line-height:1.3; } .gs-l{ display:none; } .gs-s{ display:inline; } #hacks{ padding:9px 10px 10px; } }
 </style>
 <script src="/hacks/hole.js?v=20270103" defer></script>
+<script>
+(function(){
+  var box=document.getElementById("gsRange"); if(!box) return;
+  var t=[].slice.call(box.querySelectorAll("i")), aim=box.querySelector("u"), order=[0,4,2,3,1,5], k=0, busy=false;
+  function to(el){ aim.style.transform="translate("+(el.offsetLeft+el.offsetWidth/2)+"px,"+(el.offsetTop+el.offsetHeight/2)+"px)"; }
+  function hit(el){ if(el.className) return; aim.classList.add("fire"); setTimeout(function(){ aim.classList.remove("fire"); },130);
+    el.className="hit"; setTimeout(function(){ el.className="hit out"; },750); setTimeout(function(){ el.className=""; },3300); }
+  box.addEventListener("click",function(e){ var i=t.indexOf(e.target); if(i>=0){ busy=true; to(t[i]); hit(t[i]); setTimeout(function(){ busy=false; },1500); } });
+  function first(){ if(box.offsetWidth) to(t[order[0]]); }
+  first(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(first);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(function(){ if(busy||document.hidden||!box.offsetWidth) return; var el=t[order[k++%order.length]]; to(el); setTimeout(function(){ if(!busy) hit(el); },450); },1250);
+})();
+</script>
 <script>
 window.addEventListener("DOMContentLoaded",function(){
   var sky=document.getElementById("sky");

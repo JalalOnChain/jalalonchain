@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:29:11Z",
+  "updatedAt": "2026-12-31T21:30:30Z",
   "positions": [
     {
       "id": "hlpos-5291b9d94ca1",
@@ -7,12 +7,12 @@
       "coin": "BTC",
       "side": "short",
       "size": 1444.41139,
-      "positionValueUsd": 71399421.62,
+      "positionValueUsd": 71440587.35,
       "entryPx": "52762.8",
-      "unrealizedPnlUsd": 4811790.11,
+      "unrealizedPnlUsd": 4770624.39,
       "leverage": 40,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -21,12 +21,12 @@
       "coin": "ETH",
       "side": "short",
       "size": 39199.3175,
-      "positionValueUsd": 62548390.97,
+      "positionValueUsd": 62601310.05,
       "entryPx": "1729.32",
-      "unrealizedPnlUsd": 5239834.27,
+      "unrealizedPnlUsd": 5186915.19,
       "leverage": 25,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -34,13 +34,13 @@
       "address": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
       "coin": "USDC-equiv",
       "side": "spot",
-      "size": 40485980.71,
-      "positionValueUsd": 40485980.71,
+      "size": 40370075.14,
+      "positionValueUsd": 40370075.14,
       "entryPx": null,
       "unrealizedPnlUsd": null,
       "leverage": null,
       "kind": "spot",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:28Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -48,13 +48,13 @@
       "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
       "coin": "USDC-equiv",
       "side": "spot",
-      "size": 23309314.62,
-      "positionValueUsd": 23309314.62,
+      "size": 23285771.94,
+      "positionValueUsd": 23285771.94,
       "entryPx": null,
       "unrealizedPnlUsd": null,
       "leverage": null,
       "kind": "spot",
-      "fetchedAt": "2026-12-31T21:29:09Z",
+      "fetchedAt": "2026-12-31T21:30:28Z",
       "link": "https://hypurrscan.io/address/0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66"
     },
     {
@@ -63,12 +63,12 @@
       "coin": "BTC",
       "side": "short",
       "size": 376.70397,
-      "positionValueUsd": 18626881.2,
+      "positionValueUsd": 18630648.24,
       "entryPx": "49369.7",
-      "unrealizedPnlUsd": -29104.35,
+      "unrealizedPnlUsd": -32871.39,
       "leverage": 20,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -77,12 +77,12 @@
       "coin": "AAVE",
       "side": "short",
       "size": 96092.08,
-      "positionValueUsd": 9075608.68,
+      "positionValueUsd": 9087428.01,
       "entryPx": "93.4231",
-      "unrealizedPnlUsd": -98382.83,
+      "unrealizedPnlUsd": -110202.16,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:09Z",
+      "fetchedAt": "2026-12-31T21:30:28Z",
       "link": "https://hypurrscan.io/address/0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66"
     },
     {
@@ -90,13 +90,13 @@
       "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
       "coin": "XMR",
       "side": "short",
-      "size": 19859.57,
-      "positionValueUsd": 7899143.97,
-      "entryPx": "356.686",
-      "unrealizedPnlUsd": -815506.7,
+      "size": 19870.1,
+      "positionValueUsd": 7915055.63,
+      "entryPx": "356.708",
+      "unrealizedPnlUsd": -827229.07,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:09Z",
+      "fetchedAt": "2026-12-31T21:30:28Z",
       "link": "https://hypurrscan.io/address/0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66"
     },
     {
@@ -105,12 +105,12 @@
       "coin": "HYPE",
       "side": "long",
       "size": 91243.32,
-      "positionValueUsd": 6511762.02,
+      "positionValueUsd": 6518057.81,
       "entryPx": "68.8934",
-      "unrealizedPnlUsd": 225698.13,
+      "unrealizedPnlUsd": 231993.92,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -118,13 +118,13 @@
       "address": "0xe867fbdad3291530e41530301ecb77693850c78e",
       "coin": "USDC-equiv",
       "side": "spot",
-      "size": 6071446.94,
-      "positionValueUsd": 6071446.94,
+      "size": 6071447.4,
+      "positionValueUsd": 6071447.4,
       "entryPx": null,
       "unrealizedPnlUsd": null,
       "leverage": null,
       "kind": "spot",
-      "fetchedAt": "2026-12-31T21:28:56Z",
+      "fetchedAt": "2026-12-31T21:30:17Z",
       "link": "https://hypurrscan.io/address/0xe867fbdad3291530e41530301ecb77693850c78e"
     },
     {
@@ -133,12 +133,12 @@
       "coin": "HYPE",
       "side": "short",
       "size": 74852.02,
-      "positionValueUsd": 5341440.15,
+      "positionValueUsd": 5347877.42,
       "entryPx": "67.9353",
-      "unrealizedPnlUsd": -256342.55,
+      "unrealizedPnlUsd": -262779.82,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -147,12 +147,12 @@
       "coin": "NEAR",
       "side": "short",
       "size": 1135998.8,
-      "positionValueUsd": 2883505.75,
+      "positionValueUsd": 2884414.55,
       "entryPx": "2.3621",
-      "unrealizedPnlUsd": -200153.99,
+      "unrealizedPnlUsd": -201062.79,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -161,12 +161,12 @@
       "coin": "XRP",
       "side": "long",
       "size": 3208683.0,
-      "positionValueUsd": 2381324.09,
+      "positionValueUsd": 2382768.0,
       "entryPx": "0.820792",
-      "unrealizedPnlUsd": -252339.02,
+      "unrealizedPnlUsd": -250895.11,
       "leverage": 20,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -175,12 +175,12 @@
       "coin": "ETH",
       "side": "short",
       "size": 1308.9025,
-      "positionValueUsd": 2088759.7,
+      "positionValueUsd": 2089924.62,
       "entryPx": "1580.34",
-      "unrealizedPnlUsd": -20241.73,
+      "unrealizedPnlUsd": -21406.66,
       "leverage": 20,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -189,12 +189,12 @@
       "coin": "NEAR",
       "side": "short",
       "size": 696682.7,
-      "positionValueUsd": 1768180.69,
+      "positionValueUsd": 1769574.06,
       "entryPx": "3.08176",
-      "unrealizedPnlUsd": 378835.13,
+      "unrealizedPnlUsd": 377441.76,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -203,12 +203,12 @@
       "coin": "ZEC",
       "side": "short",
       "size": 1091.74,
-      "positionValueUsd": 1145781.13,
+      "positionValueUsd": 1153070.79,
       "entryPx": "896.5614",
-      "unrealizedPnlUsd": -166969.1,
+      "unrealizedPnlUsd": -174258.75,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -216,13 +216,13 @@
       "address": "0x856c35038594767646266bc7fd68dc26480e910d",
       "coin": "USDC-equiv",
       "side": "spot",
-      "size": 1020072.36,
-      "positionValueUsd": 1020072.36,
+      "size": 1019835.79,
+      "positionValueUsd": 1019835.79,
       "entryPx": null,
       "unrealizedPnlUsd": null,
       "leverage": null,
       "kind": "spot",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:24Z",
       "link": "https://hypurrscan.io/address/0x856c35038594767646266bc7fd68dc26480e910d"
     },
     {
@@ -231,12 +231,12 @@
       "coin": "BTC",
       "side": "short",
       "size": 18.50345,
-      "positionValueUsd": 914940.09,
+      "positionValueUsd": 915125.13,
       "entryPx": "66490.6",
-      "unrealizedPnlUsd": 315365.58,
+      "unrealizedPnlUsd": 315180.55,
       "leverage": 20,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0x856c35038594767646266bc7fd68dc26480e910d"
     },
     {
@@ -245,12 +245,12 @@
       "coin": "CC",
       "side": "short",
       "size": 8455028.0,
-      "positionValueUsd": 855310.63,
+      "positionValueUsd": 854803.33,
       "entryPx": "0.090271",
-      "unrealizedPnlUsd": -92058.72,
+      "unrealizedPnlUsd": -91551.42,
       "leverage": 3,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -259,12 +259,12 @@
       "coin": "ENA",
       "side": "short",
       "size": 6902730.0,
-      "positionValueUsd": 850347.31,
+      "positionValueUsd": 851865.91,
       "entryPx": "0.116677",
-      "unrealizedPnlUsd": -44953.96,
+      "unrealizedPnlUsd": -46472.56,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -273,12 +273,12 @@
       "coin": "ADA",
       "side": "long",
       "size": 5980939.0,
-      "positionValueUsd": 742473.77,
+      "positionValueUsd": 742832.62,
       "entryPx": "0.130247",
-      "unrealizedPnlUsd": -36528.1,
+      "unrealizedPnlUsd": -36169.24,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -287,12 +287,12 @@
       "coin": "WLFI",
       "side": "long",
       "size": 108214801.0,
-      "positionValueUsd": 686406.48,
+      "positionValueUsd": 686298.27,
       "entryPx": "0.006615",
-      "unrealizedPnlUsd": -29481.23,
+      "unrealizedPnlUsd": -29589.44,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -301,12 +301,12 @@
       "coin": "MON",
       "side": "short",
       "size": 78395369.0,
-      "positionValueUsd": 670829.17,
+      "positionValueUsd": 670985.96,
       "entryPx": "0.00968",
-      "unrealizedPnlUsd": 88079.19,
+      "unrealizedPnlUsd": 87922.4,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -315,12 +315,12 @@
       "coin": "SOL",
       "side": "long",
       "size": 9782.24,
-      "positionValueUsd": 587306.13,
+      "positionValueUsd": 587540.9,
       "entryPx": "60.4188",
-      "unrealizedPnlUsd": -3725.12,
+      "unrealizedPnlUsd": -3490.35,
       "leverage": 20,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -329,12 +329,12 @@
       "coin": "PUMP",
       "side": "short",
       "size": 135046898.0,
-      "positionValueUsd": 498458.1,
+      "positionValueUsd": 499538.48,
       "entryPx": "0.003083",
-      "unrealizedPnlUsd": -81992.19,
+      "unrealizedPnlUsd": -83072.57,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -342,13 +342,13 @@
       "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
       "coin": "ZEC",
       "side": "long",
-      "size": 472.33,
-      "positionValueUsd": 495899.27,
+      "size": 440.59,
+      "positionValueUsd": 464778.39,
       "entryPx": "935.0961",
-      "unrealizedPnlUsd": 54225.3,
+      "unrealizedPnlUsd": 52784.37,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -357,12 +357,12 @@
       "coin": "UNI",
       "side": "short",
       "size": 94089.4,
-      "positionValueUsd": 452916.26,
+      "positionValueUsd": 453501.5,
       "entryPx": "5.10708",
-      "unrealizedPnlUsd": 27606.29,
+      "unrealizedPnlUsd": 27021.05,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -371,27 +371,13 @@
       "coin": "ETHFI",
       "side": "short",
       "size": 1324573.1,
-      "positionValueUsd": 430618.71,
+      "positionValueUsd": 431135.3,
       "entryPx": "0.42662",
-      "unrealizedPnlUsd": 134480.8,
+      "unrealizedPnlUsd": 133964.22,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
-    },
-    {
-      "id": "hlpos-0d5f994478a5",
-      "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
-      "coin": "BTC",
-      "side": "short",
-      "size": 8.40222,
-      "positionValueUsd": 415380.55,
-      "entryPx": "49461.2",
-      "unrealizedPnlUsd": 204.08,
-      "leverage": 3,
-      "kind": "perp",
-      "fetchedAt": "2026-12-31T21:28:53Z",
-      "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
       "id": "hlpos-12c9d3b5d8e9",
@@ -399,12 +385,12 @@
       "coin": "TRUMP",
       "side": "long",
       "size": 546517.2,
-      "positionValueUsd": 399230.81,
+      "positionValueUsd": 398820.93,
       "entryPx": "0.76389",
-      "unrealizedPnlUsd": -18253.0,
+      "unrealizedPnlUsd": -18662.89,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -413,12 +399,12 @@
       "coin": "CASHCAT",
       "side": "short",
       "size": 6594869.0,
-      "positionValueUsd": 302737.46,
+      "positionValueUsd": 303970.7,
       "entryPx": "0.051443",
-      "unrealizedPnlUsd": 36524.99,
+      "unrealizedPnlUsd": 35291.75,
       "leverage": 3,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -427,12 +413,12 @@
       "coin": "POL",
       "side": "short",
       "size": 5248676.0,
-      "positionValueUsd": 291259.53,
+      "positionValueUsd": 291506.22,
       "entryPx": "0.072101",
-      "unrealizedPnlUsd": 87178.03,
+      "unrealizedPnlUsd": 86931.34,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -441,12 +427,12 @@
       "coin": "STRK",
       "side": "short",
       "size": 3687322.3,
-      "positionValueUsd": 284218.8,
+      "positionValueUsd": 285583.11,
       "entryPx": "0.05117",
-      "unrealizedPnlUsd": -95513.21,
+      "unrealizedPnlUsd": -96877.52,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -455,12 +441,12 @@
       "coin": "LDO",
       "side": "short",
       "size": 1242468.4,
-      "positionValueUsd": 266670.99,
+      "positionValueUsd": 266931.91,
       "entryPx": "0.2291",
-      "unrealizedPnlUsd": 17986.1,
+      "unrealizedPnlUsd": 17725.19,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -469,12 +455,12 @@
       "coin": "PAXG",
       "side": "long",
       "size": 72.931,
-      "positionValueUsd": 259320.76,
+      "positionValueUsd": 259277.0,
       "entryPx": "4091.681",
-      "unrealizedPnlUsd": -39089.68,
+      "unrealizedPnlUsd": -39133.44,
       "leverage": 8,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -488,7 +474,7 @@
       "unrealizedPnlUsd": null,
       "leverage": null,
       "kind": "spot",
-      "fetchedAt": "2026-12-31T21:28:57Z",
+      "fetchedAt": "2026-12-31T21:30:18Z",
       "link": "https://hypurrscan.io/address/0x4e14fc11f58b64740e66e4b1aa188a4b007c0eab"
     },
     {
@@ -497,12 +483,12 @@
       "coin": "HBAR",
       "side": "short",
       "size": 5078308.0,
-      "positionValueUsd": 220403.65,
+      "positionValueUsd": 220703.27,
       "entryPx": "0.051114",
-      "unrealizedPnlUsd": 39169.38,
+      "unrealizedPnlUsd": 38869.76,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -511,12 +497,12 @@
       "coin": "FIL",
       "side": "long",
       "size": 451937.1,
-      "positionValueUsd": 205202.04,
+      "positionValueUsd": 205491.28,
       "entryPx": "0.42782",
-      "unrealizedPnlUsd": 11850.3,
+      "unrealizedPnlUsd": 12139.54,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -525,12 +511,12 @@
       "coin": "PENGU",
       "side": "long",
       "size": 51806661.0,
-      "positionValueUsd": 185467.85,
+      "positionValueUsd": 185416.04,
       "entryPx": "0.00328",
-      "unrealizedPnlUsd": 15520.15,
+      "unrealizedPnlUsd": 15468.34,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -539,12 +525,12 @@
       "coin": "ENA",
       "side": "short",
       "size": 1466248.0,
-      "positionValueUsd": 180641.75,
+      "positionValueUsd": 180935.0,
       "entryPx": "0.110271",
-      "unrealizedPnlUsd": -18955.73,
+      "unrealizedPnlUsd": -19248.98,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0x856c35038594767646266bc7fd68dc26480e910d"
     },
     {
@@ -553,12 +539,12 @@
       "coin": "RUNE",
       "side": "long",
       "size": 384378.9,
-      "positionValueUsd": 180312.14,
+      "positionValueUsd": 180446.67,
       "entryPx": "0.49971",
-      "unrealizedPnlUsd": -11766.09,
+      "unrealizedPnlUsd": -11631.56,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -567,12 +553,12 @@
       "coin": "LIT",
       "side": "long",
       "size": 71485.0,
-      "positionValueUsd": 172829.28,
+      "positionValueUsd": 173215.3,
       "entryPx": "2.214458",
-      "unrealizedPnlUsd": 14528.72,
+      "unrealizedPnlUsd": 14914.74,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -586,7 +572,7 @@
       "unrealizedPnlUsd": null,
       "leverage": null,
       "kind": "spot",
-      "fetchedAt": "2026-12-31T21:29:02Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -595,12 +581,12 @@
       "coin": "AAVE",
       "side": "long",
       "size": 1791.66,
-      "positionValueUsd": 169216.91,
+      "positionValueUsd": 169437.29,
       "entryPx": "93.3842",
-      "unrealizedPnlUsd": 1904.02,
+      "unrealizedPnlUsd": 2124.39,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -609,12 +595,12 @@
       "coin": "DOT",
       "side": "long",
       "size": 318841.2,
-      "positionValueUsd": 167547.86,
+      "positionValueUsd": 167748.73,
       "entryPx": "0.55871",
-      "unrealizedPnlUsd": -10593.8,
+      "unrealizedPnlUsd": -10392.93,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -623,12 +609,12 @@
       "coin": "USELESS",
       "side": "short",
       "size": 1645230.0,
-      "positionValueUsd": 163989.95,
+      "positionValueUsd": 164258.12,
       "entryPx": "0.107726",
-      "unrealizedPnlUsd": 13244.51,
+      "unrealizedPnlUsd": 12976.34,
       "leverage": 3,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -637,12 +623,12 @@
       "coin": "LTC",
       "side": "short",
       "size": 3991.89,
-      "positionValueUsd": 159595.76,
+      "positionValueUsd": 159572.21,
       "entryPx": "43.328",
-      "unrealizedPnlUsd": 13365.23,
+      "unrealizedPnlUsd": 13388.78,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -651,12 +637,12 @@
       "coin": "VVV",
       "side": "short",
       "size": 4276.1,
-      "positionValueUsd": 148334.06,
+      "positionValueUsd": 148449.09,
       "entryPx": "21.4232",
-      "unrealizedPnlUsd": -56726.03,
+      "unrealizedPnlUsd": -56841.05,
       "leverage": 3,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -665,12 +651,12 @@
       "coin": "SOL",
       "side": "short",
       "size": 2436.31,
-      "positionValueUsd": 146249.25,
+      "positionValueUsd": 146329.65,
       "entryPx": "77.9686",
-      "unrealizedPnlUsd": 43706.44,
+      "unrealizedPnlUsd": 43626.04,
       "leverage": 20,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -679,12 +665,12 @@
       "coin": "XPL",
       "side": "short",
       "size": 5841905.0,
-      "positionValueUsd": 141473.41,
+      "positionValueUsd": 141677.88,
       "entryPx": "0.031961",
-      "unrealizedPnlUsd": 45245.01,
+      "unrealizedPnlUsd": 45040.54,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -693,12 +679,12 @@
       "coin": "BNB",
       "side": "short",
       "size": 295.806,
-      "positionValueUsd": 136777.74,
+      "positionValueUsd": 136866.48,
       "entryPx": "579.952",
-      "unrealizedPnlUsd": 34775.71,
+      "unrealizedPnlUsd": 34686.97,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0x856c35038594767646266bc7fd68dc26480e910d"
     },
     {
@@ -707,12 +693,12 @@
       "coin": "PENDLE",
       "side": "short",
       "size": 135858.0,
-      "positionValueUsd": 133782.09,
+      "positionValueUsd": 133989.95,
       "entryPx": "1.101502",
-      "unrealizedPnlUsd": 15865.87,
+      "unrealizedPnlUsd": 15658.01,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -726,7 +712,7 @@
       "unrealizedPnlUsd": 15974.32,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -735,12 +721,12 @@
       "coin": "ARB",
       "side": "short",
       "size": 1270761.3,
-      "positionValueUsd": 121383.12,
+      "positionValueUsd": 121586.44,
       "entryPx": "0.10232",
-      "unrealizedPnlUsd": 8641.53,
+      "unrealizedPnlUsd": 8438.21,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
     },
     {
@@ -749,13 +735,27 @@
       "coin": "PAXG",
       "side": "short",
       "size": 32.313,
-      "positionValueUsd": 114879.18,
+      "positionValueUsd": 114875.95,
       "entryPx": "4049.762",
-      "unrealizedPnlUsd": 15980.81,
+      "unrealizedPnlUsd": 15984.05,
       "leverage": 10,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
+    },
+    {
+      "id": "hlpos-0d5f994478a5",
+      "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+      "coin": "BTC",
+      "side": "short",
+      "size": 2.24522,
+      "positionValueUsd": 111030.62,
+      "entryPx": "49451.9",
+      "unrealizedPnlUsd": -0.18,
+      "leverage": 3,
+      "kind": "perp",
+      "fetchedAt": "2026-12-31T21:30:14Z",
+      "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
       "id": "hlpos-a62da322ffcb",
@@ -763,30 +763,29 @@
       "coin": "INJ",
       "side": "short",
       "size": 21277.8,
-      "positionValueUsd": 107586.94,
+      "positionValueUsd": 107559.28,
       "entryPx": "4.91332",
-      "unrealizedPnlUsd": -3042.14,
+      "unrealizedPnlUsd": -3014.47,
       "leverage": 5,
       "kind": "perp",
-      "fetchedAt": "2026-12-31T21:29:08Z",
+      "fetchedAt": "2026-12-31T21:30:27Z",
       "link": "https://hypurrscan.io/address/0xdf954bbe619273a56e0cfa90dad8382195dc7d72"
-    },
-    {
-      "id": "hlpos-068156ab543e",
-      "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
-      "coin": "ETH",
-      "side": "long",
-      "size": 65.383,
-      "positionValueUsd": 104312.04,
-      "entryPx": "1588.49",
-      "unrealizedPnlUsd": 451.61,
-      "leverage": 3,
-      "kind": "perp",
-      "fetchedAt": "2026-12-31T21:28:53Z",
-      "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     }
   ],
   "activity": [
+    {
+      "id": "hlfill-0x0b3f407970ed8afc0cb8044c32e1790202f9005f0be0a9ceaf07ebcc2fe164e6",
+      "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+      "coin": "BTC",
+      "dir": "Close Short",
+      "size": 3.04657,
+      "price": 49420.0,
+      "notionalUsd": 150561.49,
+      "closedPnlUsd": 123.69,
+      "time": "2026-12-31T21:29:30Z",
+      "fetchedAt": "2026-12-31T21:30:15Z",
+      "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
+    },
     {
       "id": "hlfill-0xdbe06669c9afb3fadd5a044c32d8bc0202d6004f64a2d2cc7fa911bc88a38de5",
       "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
@@ -797,7 +796,7 @@
       "notionalUsd": 249735.22,
       "closedPnlUsd": 104.55,
       "time": "2026-12-31T21:26:52Z",
-      "fetchedAt": "2026-12-31T21:28:54Z",
+      "fetchedAt": "2026-12-31T21:30:15Z",
       "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
@@ -810,7 +809,7 @@
       "notionalUsd": 112521.5,
       "closedPnlUsd": 189.19,
       "time": "2026-12-31T21:25:08Z",
-      "fetchedAt": "2026-12-31T21:28:54Z",
+      "fetchedAt": "2026-12-31T21:30:15Z",
       "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
@@ -823,7 +822,7 @@
       "notionalUsd": 121226.57,
       "closedPnlUsd": 214.97,
       "time": "2026-12-31T21:25:08Z",
-      "fetchedAt": "2026-12-31T21:28:54Z",
+      "fetchedAt": "2026-12-31T21:30:15Z",
       "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
@@ -836,7 +835,7 @@
       "notionalUsd": 100482.83,
       "closedPnlUsd": -80.89,
       "time": "2026-12-31T21:20:06Z",
-      "fetchedAt": "2026-12-31T21:28:54Z",
+      "fetchedAt": "2026-12-31T21:30:15Z",
       "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
@@ -849,7 +848,7 @@
       "notionalUsd": 277370.44,
       "closedPnlUsd": -223.29,
       "time": "2026-12-31T21:18:09Z",
-      "fetchedAt": "2026-12-31T21:28:54Z",
+      "fetchedAt": "2026-12-31T21:30:15Z",
       "link": "https://hypurrscan.io/address/0xf5d81a135f756ca16544e53c20fc20643ec3ad53"
     },
     {
@@ -862,7 +861,7 @@
       "notionalUsd": 162374.39,
       "closedPnlUsd": 963.0,
       "time": "2026-12-31T21:11:50Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -875,7 +874,7 @@
       "notionalUsd": 100000.52,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T21:00:03Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -888,7 +887,7 @@
       "notionalUsd": 593246.35,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T20:57:09Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -901,7 +900,7 @@
       "notionalUsd": 116048.34,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T20:57:08Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -914,7 +913,7 @@
       "notionalUsd": 564142.84,
       "closedPnlUsd": -1740.33,
       "time": "2026-12-31T20:18:03Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -927,7 +926,7 @@
       "notionalUsd": 374890.42,
       "closedPnlUsd": -1087.95,
       "time": "2026-12-31T20:17:59Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -940,7 +939,7 @@
       "notionalUsd": 132946.6,
       "closedPnlUsd": -1720.13,
       "time": "2026-12-31T19:17:00Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -953,7 +952,7 @@
       "notionalUsd": 418680.93,
       "closedPnlUsd": -5071.83,
       "time": "2026-12-31T19:10:12Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -966,7 +965,7 @@
       "notionalUsd": 296389.2,
       "closedPnlUsd": -3706.36,
       "time": "2026-12-31T19:10:11Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -979,7 +978,7 @@
       "notionalUsd": 147068.67,
       "closedPnlUsd": -1952.24,
       "time": "2026-12-31T18:55:24Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -992,7 +991,7 @@
       "notionalUsd": 245924.48,
       "closedPnlUsd": -3216.3,
       "time": "2026-12-31T18:33:12Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1005,7 +1004,7 @@
       "notionalUsd": 590502.16,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T18:31:10Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1018,7 +1017,7 @@
       "notionalUsd": 119286.75,
       "closedPnlUsd": -1737.27,
       "time": "2026-12-31T18:07:57Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1031,7 +1030,7 @@
       "notionalUsd": 123553.47,
       "closedPnlUsd": -1790.74,
       "time": "2026-12-31T18:07:26Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1044,7 +1043,7 @@
       "notionalUsd": 186625.25,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T18:03:39Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1057,7 +1056,7 @@
       "notionalUsd": 186548.05,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T18:03:30Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1070,7 +1069,7 @@
       "notionalUsd": 124545.94,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T18:03:19Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1083,7 +1082,7 @@
       "notionalUsd": 197325.49,
       "closedPnlUsd": -2738.21,
       "time": "2026-12-31T18:00:01Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1096,7 +1095,7 @@
       "notionalUsd": 177638.9,
       "closedPnlUsd": -2804.24,
       "time": "2026-12-31T17:50:00Z",
-      "fetchedAt": "2026-12-31T21:29:03Z",
+      "fetchedAt": "2026-12-31T21:30:23Z",
       "link": "https://hypurrscan.io/address/0xfc667adba8d4837586078f4fdcdc29804337ca06"
     },
     {
@@ -1109,7 +1108,7 @@
       "notionalUsd": 249999.54,
       "closedPnlUsd": -35.63,
       "time": "2026-12-31T17:49:25Z",
-      "fetchedAt": "2026-12-31T21:28:56Z",
+      "fetchedAt": "2026-12-31T21:30:17Z",
       "link": "https://hypurrscan.io/address/0xe867fbdad3291530e41530301ecb77693850c78e"
     },
     {
@@ -1122,7 +1121,7 @@
       "notionalUsd": 105342.4,
       "closedPnlUsd": 0.0,
       "time": "2026-12-31T17:14:48Z",
-      "fetchedAt": "2026-12-31T21:28:56Z",
+      "fetchedAt": "2026-12-31T21:30:17Z",
       "link": "https://hypurrscan.io/address/0xe867fbdad3291530e41530301ecb77693850c78e"
     }
   ]

@@ -113,16 +113,15 @@ CHAIN_LABELS = {
 # Elliptic) were dropped per request — their posts were stale/not needed.
 # REMOVED_NEWS_SOURCES actively purges any of those already sitting in the
 # saved data file, not just future fetches, so old items from them disappear
-# on the next sync too. Decrypt fills the coin-specific/market-news slot —
-# moderate frequency, and it covers non-crypto tech stories too (it's a
-# broader tech-and-crypto outlet), so filter=True keeps only the
-# crypto/blockchain-relevant articles from it.
+# on the next sync too. The
+# general News section (Decrypt, BlockBeats) was removed in Jan 2027: this
+# file now holds enforcement and OFAC items only.
 #
 # Enforcement coverage beyond the U.S.: OFSI (UK Treasury's sanctions arm),
 # the NCA (UK's national law-enforcement agency), the FCA (UK financial
 # regulator), Europol (EU-wide seizures/takedowns) and the DFSA (Dubai's
 # financial regulator) all publish real RSS/Atom feeds and are filtered the
-# same way as DOJ/SEC (title+description checked against CRYPTO_KEYWORDS,
+# same way as DOJ/SEC (title+description checked against CRYPTO_RE,
 # since most of what these agencies publish isn't crypto-related). OFSI's
 # feed is Atom, not RSS, hence "format": "atom" below. Checked but not wired
 # in — no clean feed exists, only ad-hoc HTML scraping like OFAC below would
@@ -139,23 +138,29 @@ NEWS_RSS_SOURCES = [
     {"url": "https://www.fca.org.uk/news/rss.xml", "source": "UK FCA", "category": "enforcement", "filter": True},
     {"url": "https://www.europol.europa.eu/cms/api/rss/news", "source": "Europol", "category": "enforcement", "filter": True},
     {"url": "https://www.dfsa.ae/rss", "source": "DFSA (Dubai)", "category": "enforcement", "filter": True},
-    {"url": "https://decrypt.co/feed", "source": "Decrypt", "category": "market-news", "filter": True},
 ]
-REMOVED_NEWS_SOURCES = {"Chainalysis", "TRM Labs", "Merkle Science", "Elliptic", "The Block", "CoinDesk"}
-OFAC_URL = "https://ofac.treasury.gov/recent-actions"
-CRYPTO_KEYWORDS = [
-    "crypto", "cryptocurrency", "bitcoin", "ether", "ethereum", "blockchain",
-    "digital asset", "digital currency", "virtual currency", "virtual asset",
-    "stablecoin", "defi", "nft", "token", "wallet", "smart contract", "web3",
-    "coin offering", "usdt", "usdc", "binance", "coinbase", "solana",
-    "hyperliquid", "mining", "exchange hack", "seized", "seizure",
-]
-MONTHS_RE = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+REMOVED_NEWS_SOURCES = {"Chainalysis", "TRM Labs", "Merkle Science", "Elliptic", "The Block", "CoinDesk", "Decrypt", "BlockBeats"}
+OFAC_INDEX_URL = "https://ofac.treasury.gov/recent-actions/index.json"
+FEDERAL_REGISTER_OFAC_URL = ("https://www.federalregister.gov/api/v1/documents.json"
+                             "?conditions[agencies][]=foreign-assets-control-office&order=newest&per_page=20")
+OFAC_KEEP = 40          # newest actions to track
+OFAC_MAX_PER_RUN = 10   # each new one costs a page fetch; the rest catch up on later syncs
+# Whole words only. Plain substring matching used to let in anything containing
+# "together" or "whether" (ether), "defined" (defi) or "determining" (mining).
+CRYPTO_RE = re.compile(
+    r"\b(crypto\w*|bitcoins?|ethereum|ether|blockchains?|stablecoins?|altcoins?|memecoins?|defi|web3|nfts?|usdt|usdc|tether|"
+    r"digital[- ](assets?|currency|currencies|tokens?)|virtual[- ](assets?|currency|currencies)|smart contracts?|"
+    r"(digital|hardware|crypto\w*|bitcoin) wallets?|wallet address(es)?|tokeni[sz]\w+|initial coin offerings?|coin offerings?|"
+    r"binance|coinbase|solana|hyperliquid|monero|tornado cash)\b", re.I)
 
 
 def is_crypto_relevant(text):
-    low = (text or "").lower()
-    return any(k in low for k in CRYPTO_KEYWORDS)
+    return bool(CRYPTO_RE.search(text or ""))
+
+
+def shorten(text, limit=280):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:.") + "..."
 
 
 TITLE_NORM_RE = re.compile(r"[^a-z0-9]+")
@@ -168,6 +173,9 @@ def news_dedupe_key(item):
     same headline stored multiple times under different ids — this key
     lets a single pass collapse those regardless of when they were saved.
     """
+    # OFAC reuses titles ("Iran-related Designations") for different actions, so go by link.
+    if item.get("source") == "OFAC (U.S. Treasury)":
+        return ("ofac", item.get("link"))
     title_norm = TITLE_NORM_RE.sub(" ", (item.get("title") or "").lower()).strip()[:140]
     return (item.get("source") or "", title_norm)
 
@@ -266,7 +274,6 @@ def fetch_rss(url):
     return out
 
 
-OFAC_MAX_DAYS_CHECKED = 6  # cap on per-day detail-page fetches per sync run
 
 
 
@@ -278,173 +285,78 @@ OFAC_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
            "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
 
 
+def fetch_ofac_index():
+    """OFAC's own machine-readable list of recent actions (the page itself now
+    fills in with JavaScript, so scraping its HTML returns nothing)."""
+    r = requests.get(OFAC_INDEX_URL, timeout=30, headers={"User-Agent": OFAC_UA, "Accept": "application/json"})
+    r.raise_for_status()
+    out = []
+    for x in r.json():
+        path, title, date = x.get("url") or "", (x.get("title") or "").strip(), x.get("date") or ""
+        if title and path.startswith("/recent-actions/") and re.match(r"^\d{4}-\d{2}-\d{2}$", date):
+            out.append({"date": date, "title": title, "link": "https://ofac.treasury.gov" + path, "kind": x.get("category_label") or ""})
+    out.sort(key=lambda e: e["date"], reverse=True)
+    return out[:OFAC_KEEP]
+
+
+def fetch_ofac_federal_register():
+    """Backup if OFAC's own feed is down: the Federal Register's free API.
+    Official, but its notices run days behind and have generic titles."""
+    r = requests.get(FEDERAL_REGISTER_OFAC_URL, timeout=30, headers={"User-Agent": UA})
+    r.raise_for_status()
+    return [{"date": x["publication_date"], "title": x["title"], "link": x["html_url"], "kind": x.get("type") or "",
+             "summary": x.get("abstract") or ""} for x in r.json().get("results", []) if x.get("title") and x.get("html_url")]
+
+
+def ofac_details(link):
+    """(press-release headlines, full text) of one action page."""
+    from bs4 import BeautifulSoup
+    r = requests.get(link, timeout=20, headers={"User-Agent": OFAC_UA, "Accept": "text/html"})
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+    heads = [a.get_text(" ", strip=True) for a in soup.select(".field--name-field-press-release-link a")]
+    heads = [h for h in heads if h and not re.match(r"^(PRESS )?CHART\b", h)]
+    body = soup.select_one(".field--name-field-body .field__item") or soup.select_one(".field--name-field-body")
+    text = re.sub(r"\s+", " ", body.get_text(" ")).strip() if body else ""
+    return heads, re.sub(r"^Recent Actions Body\s*", "", text)
+
+
 def scrape_ofac(existing_ids):
-    entries = []
+    backup = False
     try:
-        from bs4 import BeautifulSoup
-        r = requests.get(OFAC_URL, timeout=20, headers={"User-Agent": OFAC_UA, "Accept": "text/html"})
-        print(f"ofac: listing fetch status={r.status_code}, {len(r.text)} bytes")
-        soup = BeautifulSoup(r.text, "html.parser")
-        text = soup.get_text("\n")
-        lines = [l.strip() for l in text.split("\n") if l.strip()]
-        date_re = re.compile(r"^" + MONTHS_RE + r"\s+\d{1,2},\s*\d{4}$")
-        i = 0
-        while i < len(lines):
-            if date_re.match(lines[i]):
-                date_str = lines[i]
-                title = lines[i + 1] if i + 1 < len(lines) else ""
-                if title and not date_re.match(title):
-                    entries.append({"date": date_str, "title": title})
-                i += 2
-            else:
-                i += 1
-        print(f"ofac: {len(entries)} dated entries parsed from listing page")
+        entries = fetch_ofac_index()
     except Exception:
         traceback.print_exc()
-
-    # OFAC's own RSS feed was retired in Feb 2025, so this listing page (bare
-    # date + headline, no body text) is all we get without visiting each
-    # action. Checking the headline alone misses most real crypto-relevant
-    # actions: designation titles almost never say "crypto" even when the
-    # body lists dozens of "Digital Currency Address" wallet entries. Each
-    # date's own detail page (ofac.treasury.gov/recent-actions/<YYYYMMDD>)
-    # bundles every action announced that day, so group by date and check the
-    # full page text instead of just the headline.
-    by_date = {}
-    order = []
-    for entry in entries[:20]:
-        d = entry["date"]
-        if d not in by_date:
-            by_date[d] = []
-            order.append(d)
-        by_date[d].append(entry["title"])
-
-    items = []
-    checked = 0
-    for date_str in order:
-        titles = by_date[date_str]
-        try:
-            dt = datetime.strptime(date_str, "%B %d, %Y").replace(tzinfo=timezone.utc)
-            iso = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-            slug = dt.strftime("%Y%m%d")
-        except Exception:
-            iso = now_iso()
-            slug = None
-
-        uid = stable_id("ofac", date_str, titles[0][:100])
-        if uid in existing_ids:
-            continue  # already have this date on file; no need to re-fetch it
-        if checked >= OFAC_MAX_DAYS_CHECKED:
-            continue  # cap detail-page fetches per run; catches up over later syncs
-        checked += 1
-
-        detail_url = f"{OFAC_URL}/{slug}" if slug else OFAC_URL
-        body_text = ""
-        if slug:
-            try:
-                dr = requests.get(detail_url, timeout=20, headers={"User-Agent": OFAC_UA, "Accept": "text/html"})
-                print(f"ofac: detail fetch for {date_str} status={dr.status_code}, {len(dr.text)} bytes")
-                from bs4 import BeautifulSoup as _BS
-                body_text = _BS(dr.text, "html.parser").get_text(" ")
-            except Exception:
-                traceback.print_exc()
-            time.sleep(0.2)
-
-        relevant = is_crypto_relevant(body_text) if body_text else any(is_crypto_relevant(t) for t in titles)
-        print(f"ofac: {date_str} relevant={relevant}")
-        # Every OFAC action gets kept now (not just crypto-relevant ones) so the
-        # dedicated OFAC tab is a complete feed of OFAC's actions. Crypto-relevant
-        # ones are ALSO tagged "enforcement" so they keep showing in the
-        # crypto-focused Enforcement Alerts tab; non-crypto ones only show in
-        # the OFAC tab, since Enforcement Alerts is meant to stay crypto-only.
-        display_title = titles[0] if len(titles) == 1 else f"{titles[0]} (+{len(titles) - 1} more that day)"
-        summary = re.sub(r"\s+", " ", body_text).strip()[:280] if body_text else "Sanctions action listed on OFAC's recent actions page."
-        items.append({
-            "id": uid, "title": display_title, "source": "OFAC (U.S. Treasury)",
-            "category": "enforcement" if relevant else "ofac", "link": detail_url, "publishedAt": iso,
-            "fetchedAt": now_iso(), "summary": summary,
-        })
-        if len(items) >= MAX_PER_SOURCE_PER_RUN:
-            break
-    return items
-
-
-BLOCKBEATS_URL = "https://api.theblockbeats.news/v2/rss/newsflash"
-
-
-def parse_blockbeats_date(s):
-    d = parse_rss_date(s)
-    if d:
-        return d
-    try:
-        dt = datetime.strptime((s or "").strip(), "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    except Exception:
-        return None
-
-
-def fetch_blockbeats_news(existing_ids):
-    """BlockBeats' public newsflash feed, English. Their own docs describe this
-    endpoint as RSS/XML selected via a "language" header, but the same URL has
-    also been observed returning a JSON envelope instead — this sandbox can't
-    reach the host directly to confirm which one GitHub's runner will actually
-    see, so both response shapes are handled defensively. A parsing miss here
-    just means 0 BlockBeats items for this run, not a broken sync — every other
-    source is untouched either way."""
-    entries = []
-    try:
-        r = requests.get(BLOCKBEATS_URL, timeout=20, headers={
-            "User-Agent": UA, "language": "en",
-            "Accept": "application/rss+xml, application/xml, text/xml, application/json",
-        })
-        ctype = (r.headers.get("content-type") or "").lower()
-        if "json" in ctype:
-            data = r.json()
-            rows = data.get("data") if isinstance(data, dict) else data
-            if isinstance(rows, dict):
-                rows = rows.get("list") or rows.get("items") or []
-            for row in (rows or []):
-                if not isinstance(row, dict):
-                    continue
-                title = (row.get("title") or "").strip()
-                if not title:
-                    continue
-                entries.append({
-                    "title": title,
-                    "link": row.get("link") or row.get("url") or "",
-                    "pubDate": row.get("create_time") or row.get("pub_time") or row.get("published_at") or "",
-                    "description": strip_html(row.get("content") or row.get("description") or "")[:400],
-                })
-        else:
-            import xml.etree.ElementTree as ET
-            root = ET.fromstring(r.content)
-            for item in root.iter("item"):
-                def get(tag):
-                    el = item.find(tag)
-                    return el.text if el is not None and el.text else ""
-                title = get("title").strip()
-                if not title:
-                    continue
-                entries.append({
-                    "title": title, "link": get("link").strip(),
-                    "pubDate": get("pubDate").strip(),
-                    "description": strip_html(get("description"))[:400],
-                })
-    except Exception:
-        traceback.print_exc()
+        entries = []
+    if not entries:
+        entries, backup = fetch_ofac_federal_register(), True
+    print(f"ofac: {len(entries)} recent actions listed ({'federal register backup' if backup else 'ofac feed'})")
 
     items = []
     for e in entries:
-        uid = stable_id("news", "BlockBeats", e["title"][:120])
+        uid = stable_id("ofac", e["link"])
         if uid in existing_ids:
             continue
+        summary, text = e.get("summary", ""), e["title"] + " " + e.get("summary", "")
+        if not backup:
+            try:
+                heads, body = ofac_details(e["link"])
+            except Exception:
+                traceback.print_exc()
+                continue  # try this one again next sync rather than mislabel it
+            text += " " + " ".join(heads) + " " + body
+            # Never show the raw body of a list update: it's names, birth dates and passport numbers.
+            summary = ". ".join(heads) + "." if heads else "" if re.search(r"Specially Designated Nationals List Update|\bDOB\b|\bPassport\b", body[:600]) else body
+            time.sleep(0.2)
+        # Everything goes in the OFAC tab. Actions that name crypto (wallet
+        # addresses, exchanges) are tagged "enforcement" so they show there too.
         items.append({
-            "id": uid, "title": e["title"], "source": "BlockBeats",
-            "category": "market-news", "link": e["link"],
-            "publishedAt": parse_blockbeats_date(e["pubDate"]) or now_iso(),
-            "fetchedAt": now_iso(), "summary": e["description"][:280],
+            "id": uid, "title": e["title"], "source": "OFAC (U.S. Treasury)",
+            "category": "enforcement" if is_crypto_relevant(text) else "ofac", "link": e["link"],
+            "publishedAt": e["date"] + "T00:00:00Z", "fetchedAt": now_iso(),
+            "summary": shorten(summary) or "Sanctions list update. Open the notice for the full details.",
         })
-        if len(items) >= MAX_PER_SOURCE_PER_RUN:
+        if len(items) >= OFAC_MAX_PER_RUN:
             break
     return items
 
@@ -456,9 +368,11 @@ def sync_news():
     # not just skip fetching new ones from them.
     purged = len(items)
     items = [n for n in items if n.get("source") not in REMOVED_NEWS_SOURCES]
+    # Older items saved before the whole-word filter: drop the ones that aren't about crypto.
+    items = [n for n in items if n.get("source") == "OFAC (U.S. Treasury)" or is_crypto_relevant(n.get("title", "") + " " + n.get("summary", ""))]
     purged -= len(items)
     if purged:
-        print(f"news: purged {purged} item(s) from removed sources")
+        print(f"news: purged {purged} item(s) from removed sources or off topic")
     existing_ids = {n.get("id") for n in items}
     new_items = []
 
@@ -473,7 +387,7 @@ def sync_news():
         for e in entries:
             if added_for_source >= MAX_PER_SOURCE_PER_RUN:
                 break
-            haystack = e["title"] + " " + e["description"]
+            haystack = e["title"] + " " + shorten(e["description"])  # same text we save, so the clean-up above agrees
             if cfg.get("filter") and not is_crypto_relevant(haystack):
                 continue
             uid = stable_id("news", cfg["source"], e["title"][:120])
@@ -484,15 +398,10 @@ def sync_news():
                 "id": uid, "title": e["title"], "source": cfg["source"],
                 "category": cfg["category"], "link": e["link"],
                 "publishedAt": published or now_iso(),
-                "fetchedAt": now_iso(), "summary": e["description"][:280],
+                "fetchedAt": now_iso(), "summary": shorten(e["description"]),
             })
             added_for_source += 1
         time.sleep(0.3)
-
-    try:
-        new_items += fetch_blockbeats_news(existing_ids | {n["id"] for n in new_items})
-    except Exception:
-        traceback.print_exc()
 
     try:
         new_items += scrape_ofac(existing_ids | {n["id"] for n in new_items})
@@ -1774,12 +1683,18 @@ def sync_sitemap(learn_items):
         (SITE_URL + "/tools/tornado-tracer/", "weekly", "0.6"),
         (SITE_URL + "/tools/railgun-tracer/", "weekly", "0.6"),
         (SITE_URL + "/play/", "weekly", "0.7"),
+        (SITE_URL + "/hacks/", "weekly", "0.8"),
     ]
+    # Hack incident pages (built by scripts/build_hacks.py from data/hacks.json)
+    hacks = load_json(os.path.join(DATA_DIR, "hacks.json"), {"items": []})
+    urls += [(SITE_URL + "/hacks/" + h["slug"] + "/", "monthly", "0.6") for h in hacks.get("items", [])]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     newest = max((it.get("id", "") for it in learn_items), default=today) or today
     # Real "last changed" dates: Google ignores lastmod if every URL claims to
     # have changed today, so only the homepage gets today's date.
     lastmod = {SITE_URL + "/": today, SITE_URL + "/learn/": newest}
+    if hacks.get("updated"):
+        lastmod.update({u[0]: hacks["updated"] for u in urls if "/hacks/" in u[0]})
     for it in learn_items:
         loc = SITE_URL + "/learn/" + it["slug"] + "/"
         urls.append((loc, "monthly", "0.5"))

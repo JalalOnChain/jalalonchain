@@ -43,6 +43,16 @@ Don't name data providers or other companies in site copy. Links can point to th
 - Both send Etherscan calls one at a time, at least 380 ms apart (the free key allows 3 per second, shared by every visitor), and retry up to 3 times when Etherscan says "rate limit". Don't speed this up.
 - `/tools/wallet-check/` files are still in the repo but unlinked; Jak wants to bring that tool back later.
 
+## Hack incidents (hacks/)
+
+- All content lives in `data/hacks.json`. After editing it run `python3 scripts/build_hacks.py`, which writes `/hacks/index.html` and one page per case. Don't edit those HTML files by hand.
+- `hacks/hole.js` is the black-hole dashboard (planet angle = date, size = loss, ring = where the money went) plus one search box that finds cases and checks wallet addresses. `hacks/replay.js` is the per-case replay: in each timeline entry `d` is the share drained so far and `o` the share of the outcome revealed.
+- `out` must add up to 100: `back` / `frozen` / `parked` / `gone`. Set the ring for new cases in `RING` in the build script if two planets sit close together.
+- Reports are our own writing, researched from several public sources each. Never copy or mirror another site's hack database; the big public one forbids republishing. Check every address on-chain before adding it, and set `checked: false` if that wasn't possible.
+- `sync.py` adds the pages to the sitemap from the same data file. The top-bar link hides below 1090px (the homepage section covers it).
+- Homepage order: hero and game card, Hack incidents, alerts tabs (Enforcement first), Market Pulse, tokens, DeFi, lessons. The general News section was removed in Jan 2027.
+- OFAC tab: `sync.py` reads OFAC's own feed (`/recent-actions/index.json`), with the Federal Register API as backup. `CRYPTO_RE` decides what counts as crypto and matches whole words only.
+
 ## The game (play/)
 
 One canvas game in `play/game.js` (ES5, IIFE) plus screens in `play/index.html`. It's an Icy Tower-style climber: 100 blocks in 10 worlds, and all coins are pretend.

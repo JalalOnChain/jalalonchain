@@ -1,0 +1,1277 @@
+{
+ "updated": "2027-01-01",
+ "checked": "1 Jan 2027",
+ "items": [
+  {
+   "slug": "bittensor-december-2026",
+   "name": "Bittensor",
+   "short": "Bittensor",
+   "date": "2026-12-30",
+   "loss": 37,
+   "lossLabel": "$37M",
+   "type": "Blockchain",
+   "method": "Forged proof",
+   "chains": [
+    "Bittensor",
+    "Ethereum",
+    "Base"
+   ],
+   "who": "Unknown. The same wallets appear in several smaller DeFi thefts.",
+   "status": "Patched. A founder has promised to repay the rest.",
+   "hook": "An upgrade built to survive quantum computers let someone in with a fake ID.",
+   "summary": [
+    "On 30 December 2026 an attacker attached their own key to six of the largest accounts on Bittensor and emptied five of them: 229,157 TAO, worth about $37 million. The chain was stopped a little over three hours after the first key change, just before the sixth withdrawal went through.",
+    "About 70,000 TAO never left the network and was secured. The rest crossed to other chains and was dumped so quickly that it fetched only about 7,871 ETH, near $12.4 million. That ether is sitting in two new wallets."
+   ],
+   "how": [
+    "Earlier in December the network added a way to move accounts to quantum-resistant keys. One route didn't ask for a signature. It asked for a mathematical proof that you knew the account's secret.",
+    "The library checking those proofs had a flaw that let a false one pass. A fix was published on 15 December. The network was still running the old version two weeks later."
+   ],
+   "timeline": [
+    {
+     "when": "10 Dec",
+     "what": "The new key migration goes live.",
+     "d": 0
+    },
+    {
+     "when": "15 Dec",
+     "what": "A fix for the proof library is published. It isn't applied here.",
+     "d": 0
+    },
+    {
+     "when": "30 Dec, 03:07",
+     "what": "The first account is given a new owner.",
+     "d": 0.1
+    },
+    {
+     "when": "04:05 – 06:15",
+     "what": "TAO crosses to Ethereum and is sold in a rush.",
+     "d": 0.95,
+     "o": 0.1
+    },
+    {
+     "when": "06:22",
+     "what": "The chain is halted.",
+     "d": 1,
+     "o": 0.35
+    },
+    {
+     "when": "06:53 – 07:05",
+     "what": "The proceeds are split evenly into two new wallets.",
+     "d": 1,
+     "o": 0.7
+    },
+    {
+     "when": "17:32",
+     "what": "The network is back, with the attacker's key removed.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 31,
+    "frozen": 0,
+    "parked": 69,
+    "gone": 0
+   },
+   "outNote": "Share of the stolen TAO. The parked part was sold at a heavy discount and is now ETH.",
+   "wallets": [
+    {
+     "role": "Sold the stolen TAO",
+     "chain": "eth",
+     "addr": "0xbace839997feaa8bdb0e2ca9485d8d4cfbfc913a",
+     "note": "Empty. Split its ETH in two.",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Holding wallet A",
+     "chain": "eth",
+     "addr": "0x1c566608eb90d524abeb06c5dc4f588ec1f38970",
+     "note": "3,935.7 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Holding wallet B",
+     "chain": "eth",
+     "addr": "0x0cbd98b201692c70594ffafe4bfb2dbc2612fa0b",
+     "note": "3,935.7 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    }
+   ],
+   "lesson": "When a security library ships an urgent fix, the clock is already running. Anything that can change who owns an account deserves a pause button.",
+   "refs": [
+    "https://hol.org/blog/bittensor-risc-zero-forged-proofs",
+    "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
+    "https://cryptonews.com/news/bittensor-tao-exploit-chain-halt-risc-zero/"
+   ]
+  },
+  {
+   "slug": "coinbase-december-2026",
+   "name": "Coinbase",
+   "short": "Coinbase",
+   "date": "2026-12-25",
+   "loss": 87.5,
+   "lossLabel": "$87.5M",
+   "type": "Exchange",
+   "method": "Fake deposits credited",
+   "chains": [
+    "Solana",
+    "Ethereum",
+    "Base",
+    "Arbitrum",
+    "Optimism"
+   ],
+   "who": "Unknown",
+   "status": "Nothing has moved. Company money only, customers unaffected.",
+   "hook": "Christmas morning, 34 minutes, deposits that never existed.",
+   "summary": [
+    "At 07:45 UTC on Christmas Day, an exchange began crediting Solana deposits it had never received. The credits were withdrawn as fast as they landed. In 34 minutes about $87.5 million of the company's own money was gone. It says customer funds weren't touched.",
+    "The wallets involved had been warming up since August: a dollar or two, then around a hundred, then a few thousand. The money was swapped into ETH and DAI and settled in 44 wallets. We checked all 44 on 1 January 2027 and the ether is still there."
+   ],
+   "how": [
+    "On Solana, each kind of token sits in its own small account with a named owner. The exchange's deposit software didn't properly check who owned the account behind a deposit. Attackers used that gap to make transfers look like they had arrived.",
+    "The company counted 298 fake deposits from 54 accounts. It blocked 42 of them, worth $16.2 million, and reversed about $11 million more before it could leave. The method had been tested on Solana as far back as May 2025."
+   ],
+   "timeline": [
+    {
+     "when": "Aug – Dec 2026",
+     "what": "Dozens of wallets make tiny practice withdrawals.",
+     "d": 0
+    },
+    {
+     "when": "25 Dec, 07:45",
+     "what": "The first fake deposits are credited.",
+     "d": 0.05
+    },
+    {
+     "when": "07:53",
+     "what": "Monitoring spots that the balances don't add up.",
+     "d": 0.3
+    },
+    {
+     "when": "08:16",
+     "what": "Solana processing is paused.",
+     "d": 0.95
+    },
+    {
+     "when": "08:20",
+     "what": "The last large withdrawals clear.",
+     "d": 1
+    },
+    {
+     "when": "09:09",
+     "what": "A fix goes live. Solana reopens at 10:24.",
+     "d": 1,
+     "o": 0.2
+    },
+    {
+     "when": "1 Jan 2027",
+     "what": "43,435 ETH still sits across the final wallets.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 0,
+    "frozen": 0,
+    "parked": 100,
+    "gone": 0
+   },
+   "outNote": "43,435 ETH and about 18.7 million DAI. A separate $604,000 reported frozen at another exchange isn't part of this total.",
+   "wallets": [
+    {
+     "role": "Largest ETH wallet",
+     "chain": "eth",
+     "addr": "0xc4988d1aaf0df2c8d0e6af5eac0602541eaa3758",
+     "note": "2,221 ETH, never sent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Holding wallet",
+     "chain": "eth",
+     "addr": "0x72a6c45cacf978a0f2c8d88ec4c04062b11a3cc9",
+     "note": "2,219 ETH, never sent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Holding wallet",
+     "chain": "eth",
+     "addr": "0xe928d211028faf012cdeb644d902ab409f869381",
+     "note": "2,218 ETH, never sent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Holding wallet",
+     "chain": "eth",
+     "addr": "0x3e5940f9e23a8a1d1e915eccfac7253f50344cbf",
+     "note": "2,197 ETH, never sent. Lookalike addresses are copying it.",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Largest DAI wallet",
+     "chain": "eth",
+     "addr": "0xd2f4334cbbfba0fe82f218b17565630090ebbdb9",
+     "note": "3.52M DAI, never sent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "DAI wallet",
+     "chain": "eth",
+     "addr": "0x7f965b6de317d08793de24e0c78a778edafef303",
+     "note": "3.50M DAI, never sent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    }
+   ],
+   "lesson": "Check who owns the account, not just what the transfer says. Anyone accepting tokens on Solana should test this one today.",
+   "refs": [
+    "https://bitquery.io/investigations/coinbase-hack",
+    "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+    "https://blockchainreporter.net/coinbase-solana-exploit-87-5-million/"
+   ]
+  },
+  {
+   "slug": "binance-october-2026",
+   "name": "Binance",
+   "short": "Binance",
+   "date": "2026-10-29",
+   "loss": 6360,
+   "lossLabel": "$6.36B",
+   "type": "Exchange",
+   "method": "Signing service hijacked",
+   "chains": [
+    "Ethereum",
+    "Bitcoin",
+    "Tron",
+    "XRP Ledger",
+    "Solana",
+    "+6 more"
+   ],
+   "who": "North Korea's TraderTraitor group, according to the FBI",
+   "status": "Open. Customers were covered in full by the exchange.",
+   "hook": "No private key was stolen. The thieves got the exchange's own signing machine to say yes.",
+   "summary": [
+    "On the evening of 29 October 2026, wallets belonging to the world's largest exchange started paying out to strangers. It took under four hours and touched eleven blockchains. Counts of the damage run from $6.34 billion to $6.43 billion depending on who priced it and when, but nobody disputes the headline: it is the biggest crypto theft on record.",
+    "The exchange absorbed the loss and says no customer lost a balance. What followed was a race. Stablecoin issuers locked what they could within the hour, while the thieves dumped dollars into ETH and TRX at a steep discount because those can't be locked."
+   ],
+   "how": [
+    "The break-in began months earlier, on engineers' laptops. One installed a tampered software package in June. In September another ran a coding test sent by a fake recruiter, and the test carried malware.",
+    "From there the intruders reached more engineers and found a deployment token that led to the service that asks for wallet signatures. They never needed the keys. They only needed to be the ones asking.",
+    "On Ethereum they had the main hot wallet sign fifty authorisations, each for a different transaction number, so that one was bound to fit. That handed the wallet's behaviour to a contract only they could call. A single call then moved 167,464 ETH, about 1.62 billion USDT and dozens of other tokens."
+   ],
+   "timeline": [
+    {
+     "when": "Jun – Sep 2026",
+     "what": "Two wallet engineers are compromised, one through a tampered package and one through a fake job test.",
+     "d": 0
+    },
+    {
+     "when": "29 Oct, 20:05",
+     "what": "XRP goes first: 233 million of it leaves in four minutes.",
+     "d": 0.05
+    },
+    {
+     "when": "20:20",
+     "what": "18,270 BTC leaves in one block. On Ethereum, the main hot wallet is switched to the attacker's code.",
+     "d": 0.4
+    },
+    {
+     "when": "20:24",
+     "what": "One call empties that wallet of roughly $2.5 billion.",
+     "d": 0.88
+    },
+    {
+     "when": "21:01",
+     "what": "The main USDT haul is frozen. USDC follows shortly after.",
+     "d": 0.96,
+     "o": 0.4
+    },
+    {
+     "when": "23:56",
+     "what": "The last customer deposit is swept from the captured wallet.",
+     "d": 1,
+     "o": 0.5
+    },
+    {
+     "when": "31 Oct",
+     "what": "The FBI names North Korea's TraderTraitor group.",
+     "d": 1,
+     "o": 0.65
+    },
+    {
+     "when": "23 Nov",
+     "what": "The US files to forfeit more than $1.1 billion in frozen USDC.",
+     "d": 1,
+     "o": 0.85
+    },
+    {
+     "when": "1 Jan 2027",
+     "what": "All 18,270 stolen BTC is still sitting in its first 19 wallets.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 1,
+    "frozen": 41,
+    "parked": 24,
+    "gone": 34
+   },
+   "outNote": "Approximate, from an independent wallet count dated 31 December 2026. Official freeze totals run slightly higher, near $2.85 billion.",
+   "wallets": [
+    {
+     "role": "Operator that ran the attack",
+     "chain": "eth",
+     "addr": "0x7c8601d4645b93cea45f71e118a729332e6b5ca0",
+     "note": "Switched on the takeover and called the drain",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "First receiver on Ethereum",
+     "chain": "eth",
+     "addr": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+     "note": "Still holds 1.175B USDT and 823M USDC, the frozen stablecoins",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Bitcoin lot 1",
+     "chain": "btc",
+     "addr": "bc1qxrxujwxfnvz040jw76d26zhjdg5jura7hs968s",
+     "note": "1,000 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Bitcoin lot 2",
+     "chain": "btc",
+     "addr": "bc1qepc70u3u476vgvg3hfcwjgu4mecxe2uchs4lag",
+     "note": "1,000 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Bitcoin lot 3",
+     "chain": "btc",
+     "addr": "bc1qdfhmlrdvg4tm87zjl0vyf0xflp5ql50q3g88gw",
+     "note": "1,000 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Bitcoin lot 18",
+     "chain": "btc",
+     "addr": "bc1qrg025e2pgx0rwya2kpgtj30972p64jt0hn6zyt",
+     "note": "832.5 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Bitcoin lot 19",
+     "chain": "btc",
+     "addr": "bc1qxg0l4p6xc50zuv9cl5f0l0wmaxjpg8wcy7s9ra",
+     "note": "437.7 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Captured exchange hot wallet",
+     "chain": "eth",
+     "addr": "0x28c6c06298d514db089934071355e5743bf21d60",
+     "note": "Belongs to the exchange",
+     "kind": "victim",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "The takeover transaction",
+     "chain": "eth",
+     "addr": "0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b",
+     "note": "Handed the hot wallet to the attacker's contract",
+     "kind": "thief",
+     "checked": true,
+     "tx": true
+    },
+    {
+     "role": "The big drain",
+     "chain": "eth",
+     "addr": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+     "note": "167,464 ETH plus tokens in one go",
+     "kind": "thief",
+     "checked": true,
+     "tx": true
+    }
+   ],
+   "lesson": "Guarding the key isn't enough. Something has to question the request. If one internal service can ask for any signature, that service is the vault door.",
+   "refs": [
+    "https://cointegrity.substack.com/p/the-binance-hack-of-29-october-2026",
+    "https://panopticprotocol.com/binance-hack-2026.html",
+    "https://thecoingraph.com/investigations/binance-hack-2026/",
+    "https://en.wikipedia.org/wiki/2026_Binance_hack"
+   ]
+  },
+  {
+   "slug": "bitget-september-2026",
+   "name": "Bitget",
+   "short": "Bitget",
+   "date": "2026-09-24",
+   "loss": 387.5,
+   "lossLabel": "$387.5M",
+   "type": "Exchange",
+   "method": "Forged withdrawals",
+   "chains": [
+    "Ethereum",
+    "XRP Ledger",
+    "Tron",
+    "Zcash",
+    "+ others"
+   ],
+   "who": "North Korea's Lazarus Group, according to a US court filing",
+   "status": "Traced wallets are empty. About $1.1M frozen.",
+   "hook": "Two tiny test payments slid under the alarm. Then the wallets opened up.",
+   "summary": [
+    "On 24 September 2026 an exchange's hot and warm wallets started approving withdrawals nobody had asked for. The first public figure was $351.6 million. A week later it grew to about $387.5 million once missing Zcash and Tron balances were counted.",
+    "Within days the trail ran almost entirely into Bitcoin. Ether was split across fresh wallets and pushed through a cross-chain swap network, and around 103 million XRP took the same exit through dozens of throwaway accounts."
+   ],
+   "how": [
+    "The exchange says the way in was an unknown flaw in a third-party security product, with the first malicious activity in its logs dated 31 August. The intruders had more than three weeks inside before touching any money.",
+    "They then forged withdrawal commands that the wallet system treated as genuine. The first two, 0.84 ETH and 93 TRX, were small enough not to trigger an alert. Once those cleared, the real withdrawals began."
+   ],
+   "timeline": [
+    {
+     "when": "31 Aug",
+     "what": "First sign of the intruders in the logs, seen only afterwards.",
+     "d": 0
+    },
+    {
+     "when": "24 Sep, 18:31",
+     "what": "Two test withdrawals go through quietly.",
+     "d": 0.02
+    },
+    {
+     "when": "24 Sep, evening",
+     "what": "Hot and warm wallets are drained. Most of the Ethereum-side haul becomes about 68,000 ETH.",
+     "d": 1
+    },
+    {
+     "when": "25 – 28 Sep",
+     "what": "XRP and ETH are swapped to Bitcoin through fresh accounts.",
+     "d": 1,
+     "o": 0.5
+    },
+    {
+     "when": "28 – 29 Sep",
+     "what": "The last 40,000 ETH leaves the holding wallets.",
+     "d": 1,
+     "o": 0.9
+    },
+    {
+     "when": "30 Sep",
+     "what": "The loss is revised up to about $387.5 million.",
+     "d": 1,
+     "o": 0.95
+    },
+    {
+     "when": "23 Nov",
+     "what": "A US filing ties this theft to the group behind the Binance hack.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 0,
+    "frozen": 0.3,
+    "parked": 0,
+    "gone": 99.7
+   },
+   "outNote": "Only about $1.1 million was reported frozen. Everything else was swapped and moved on.",
+   "wallets": [
+    {
+     "role": "First receiver on Ethereum",
+     "chain": "eth",
+     "addr": "0x770b10b273fC44Fe9197D6bF20F145c2e98463Ee",
+     "note": "Empty",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Holding wallet",
+     "chain": "eth",
+     "addr": "0xD2C2f029eFF5caCc686F24377CfdDcfc82d9F899",
+     "note": "Emptied in 75 transactions",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Attacker wallet",
+     "chain": "eth",
+     "addr": "0xa6dd3f218b65e32ccc37be30f74884133c655545",
+     "note": "Dust left",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Wallet with frozen stablecoins",
+     "chain": "eth",
+     "addr": "0xe07Bd590E1198666230932BAd5db3DbBE21e7d57",
+     "note": "About 218,000 USDT is still stuck here, plus frozen USDC",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "XRP collection wallet",
+     "chain": "xrp",
+     "addr": "rwNhefsz1UQEusxhCvHip3RANinWi4CTck",
+     "note": "Took in about 103M XRP, then split it into five wallets",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    }
+   ],
+   "lesson": "A tiny unexpected withdrawal is the alarm. Thieves nearly always test with small change before they go for the rest.",
+   "refs": [
+    "https://publicaml.org/bitget-hack/",
+    "https://blocksec.com/blog/bitget-hack-laundering-fund-tracing",
+    "https://www.bitget.com/campaigns/bitget-security-incident-2026"
+   ]
+  },
+  {
+   "slug": "liquid-network-september-2026",
+   "name": "Liquid Network",
+   "short": "Liquid",
+   "date": "2026-09-06",
+   "loss": 320,
+   "lossLabel": "$320M",
+   "type": "Bridge",
+   "method": "Coins minted from nothing",
+   "chains": [
+    "Bitcoin",
+    "Liquid"
+   ],
+   "who": "Unknown. They called themselves white hats.",
+   "status": "85% returned. Network running again since 10 September.",
+   "hook": "They printed 4,000 bitcoin out of thin air, cashed them in for real ones, then gave most of it back.",
+   "summary": [
+    "Liquid is a sidechain where every token is meant to be backed by one real bitcoin held by a federation. On 6 September 2026 someone created about 4,000 tokens with nothing behind them and redeemed them for actual BTC 35 minutes later. The reserve fell from roughly 4,205 BTC to 197.",
+    "A few hours on, a message appeared on the Bitcoin blockchain claiming good intentions. The next day 3,400 BTC came back. The other 598.5 BTC did not. The senders kept it as a reward they had set for themselves."
+   ],
+   "how": [
+    "Checking the proofs behind hidden amounts is slow, so the software remembered the ones it had already checked. The bug was in that memory. A specially built transaction could be mistaken for one that had already passed.",
+    "The network accepted the fake coins, and from there the normal redemption process did exactly what it was built to do: pay out real bitcoin."
+   ],
+   "timeline": [
+    {
+     "when": "6 Sep, 13:53",
+     "what": "About 4,000 unbacked tokens are accepted into a block.",
+     "d": 0.1
+    },
+    {
+     "when": "14:28",
+     "what": "The federation pays out 3,996 BTC on Bitcoin.",
+     "d": 1
+    },
+    {
+     "when": "18:30",
+     "what": "An on-chain note arrives claiming to be from white hats.",
+     "d": 1,
+     "o": 0.05
+    },
+    {
+     "when": "7 Sep, 16:09",
+     "what": "3,400 BTC is sent back to the federation.",
+     "d": 1,
+     "o": 0.85
+    },
+    {
+     "when": "10 Sep",
+     "what": "User transactions resume on a corrected chain.",
+     "d": 1,
+     "o": 0.88
+    },
+    {
+     "when": "28 Nov",
+     "what": "The remaining 598.5 BTC moves for the first time.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 85,
+    "frozen": 0,
+    "parked": 0,
+    "gone": 15
+   },
+   "outNote": "Share of about 4,000 BTC. The unreturned part left its original wallet on 28 November.",
+   "wallets": [
+    {
+     "role": "Attacker wallet",
+     "chain": "btc",
+     "addr": "bc1ql4mfu6aundtkksxklfajs2h3t9nzcd6gyqjlte",
+     "note": "Received the BTC, returned 3,400, emptied 28 Nov",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Next hop, 578.5 BTC",
+     "chain": "btc",
+     "addr": "bc1qlrqv4nzjrtefvfpuxl3d6n0wjjswgf69j0r477",
+     "note": "Paid by the attacker wallet on 28 Nov",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Next hop, 20 BTC",
+     "chain": "btc",
+     "addr": "bc1p3tecetkzywnzlp33558dxehx7ucfe0w8sygjzdakhxj4x6ha2ddsatkg33",
+     "note": "Paid by the attacker wallet on 28 Nov",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Federation reserve",
+     "chain": "btc",
+     "addr": "bc1qdlld6antmv4xug242ed83q7k4rqw50cwfns38szx4qu2f4jwaxxsuhwxxr",
+     "note": "Belongs to the network",
+     "kind": "victim",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "The payout",
+     "chain": "btc",
+     "addr": "8db751a650ae2f12006b7e8c69a75e4df360e8afd6b9e05ae0b9fa6458a7b140",
+     "note": "3,996 BTC leaves the reserve",
+     "kind": "thief",
+     "checked": true,
+     "tx": true
+    },
+    {
+     "role": "The return",
+     "chain": "btc",
+     "addr": "a6d697a25266ce3c78774fd1d75f896b7af522ada209b0f6228ea497bc49a46d",
+     "note": "3,400 BTC comes back",
+     "kind": "thief",
+     "checked": true,
+     "tx": true
+    }
+   ],
+   "lesson": "Shortcuts around a security check are part of the security check. And a second, independent count of the reserves before a big payout would have stopped this one.",
+   "refs": [
+    "https://blog.blockstream.com/liquid-network-security-incident-assessment",
+    "https://www.chainalysis.com/blog/320m-exploit-liquid-network/",
+    "https://www.kriptofoni.com/en/liquid-network-hacker-598-bitcoin-transfer/"
+   ]
+  },
+  {
+   "slug": "tectonic-august-2026",
+   "name": "Tectonic",
+   "short": "Tectonic",
+   "date": "2026-08-30",
+   "loss": 120.4,
+   "lossLabel": "$120.4M",
+   "type": "DeFi",
+   "method": "Price manipulation",
+   "chains": [
+    "Cronos",
+    "Ethereum"
+   ],
+   "who": "Unknown",
+   "status": "Chain rewound. $8.3M escaped and was mixed.",
+   "hook": "The chain hit the brakes mid-robbery, then rewound time.",
+   "summary": [
+    "Tectonic was the largest lending market on Cronos. On 30 August 2026 one transaction emptied nine of its pools, $120.4 million in total.",
+    "Then the people running the blockchain did something chains rarely do. They stopped it, and restarted it that evening from the block before the theft. On paper, most of the robbery never happened. The $8.3 million that had already crossed to Ethereum was out of reach, with the last transfer clearing 83 seconds before the halt."
+   ],
+   "how": [
+    "The attacker pushed the price of the protocol's own thinly traded token up around a hundredfold, then used that inflated token as collateral. A loop inside a single transaction kept borrowing against it until the pools were dry.",
+    "The lending market believed the price it was shown. It had no limit on how fast that price could move or how much could be borrowed against it."
+   ],
+   "timeline": [
+    {
+     "when": "30 Aug, before 12:38",
+     "what": "The token's price is pumped and the trap is set.",
+     "d": 0
+    },
+    {
+     "when": "12:38",
+     "what": "A 98-round loop drains nine lending pools.",
+     "d": 1
+    },
+    {
+     "when": "Minutes later",
+     "what": "$8.3 million crosses to Ethereum before the chain is halted.",
+     "d": 1,
+     "o": 0.07
+    },
+    {
+     "when": "23:49",
+     "what": "Cronos restarts from the block before the attack.",
+     "d": 1,
+     "o": 0.93
+    },
+    {
+     "when": "2 – 3 Sep",
+     "what": "The escaped funds, 3,259 ETH, go into Tornado Cash.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 93,
+    "frozen": 0,
+    "parked": 0,
+    "gone": 7
+   },
+   "outNote": "Back means undone by the rewind. The rest is the $8.3 million that reached Ethereum first.",
+   "wallets": [
+    {
+     "role": "Main escape wallet",
+     "chain": "eth",
+     "addr": "0xc404160b79bd8905061a1caecbeca2eeab3f72dd",
+     "note": "48 mixer deposits, 2,659 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Exit hub",
+     "chain": "eth",
+     "addr": "0xfdb11781ee3818135eebd2acd2247c263e266652",
+     "note": "6 mixer deposits, 600 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Attacker wallet on Cronos",
+     "chain": "cro",
+     "addr": "0x4266a0e6a0f0ef90abcff3bb089932ca0cce3652",
+     "note": "Its activity there was erased by the rewind",
+     "kind": "thief",
+     "checked": false,
+     "tx": false
+    }
+   ],
+   "lesson": "A lender should never trust a price that one buyer can move. Caps and slow-moving prices are boring, and they work.",
+   "refs": [
+    "https://bitquery.io/investigations/tectonic-exploit-120-million",
+    "https://www.certora.com/blog/provabletectonic-exploit-timeline-collateral-loop"
+   ]
+  },
+  {
+   "slug": "coldcard-july-2026",
+   "name": "Coldcard",
+   "short": "Coldcard",
+   "date": "2026-07-30",
+   "loss": 130,
+   "lossLabel": "$130M+",
+   "type": "Wallet",
+   "method": "Weak random numbers",
+   "chains": [
+    "Bitcoin"
+   ],
+   "who": "Several separate attackers, none named",
+   "status": "Still a risk for anyone using an old seed.",
+   "hook": "The wallets were never online. The secret words were just guessable.",
+   "summary": [
+    "Coldcard is a hardware wallet people buy precisely because it stays offline. From 30 July 2026, thousands of them were emptied without anyone touching the device. The first sweep alone took 1,082 BTC from 1,196 addresses in 41 minutes.",
+    "Totals climbed for days as more victims were matched, passing 2,000 BTC and $130 million by mid-August. More than one group was at it, and the figure depends on which waves you count."
+   ],
+   "how": [
+    "A software change in March 2021 left the device quietly using a weak source of randomness when it created new wallets. There was no error and no warning. On the oldest affected model the possibilities shrank to around a trillion, which a computer can work through.",
+    "So the thieves made every possible wallet themselves, checked which ones had money in them, and took it.",
+    "Updating the firmware does not repair a seed made during that period. The only fix is to create a new seed and move the coins."
+   ],
+   "timeline": [
+    {
+     "when": "Mar 2021",
+     "what": "The faulty firmware starts shipping.",
+     "d": 0
+    },
+    {
+     "when": "30 Jul 2026",
+     "what": "1,082 BTC is swept from 1,196 addresses in 41 minutes.",
+     "d": 0.52
+    },
+    {
+     "when": "31 Jul – 2 Aug",
+     "what": "New waves hit more wallets, from more than one attacker.",
+     "d": 0.8,
+     "o": 0.1
+    },
+    {
+     "when": "4 Aug",
+     "what": "Reported losses pass $130 million. One collection wallet is emptied.",
+     "d": 0.92,
+     "o": 0.3
+    },
+    {
+     "when": "10 Aug",
+     "what": "Reported totals pass 2,000 BTC.",
+     "d": 1,
+     "o": 0.7
+    },
+    {
+     "when": "1 Jan 2027",
+     "what": "Five of the main collection wallets still hold about 1,094 BTC.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 0,
+    "frozen": 0,
+    "parked": 53,
+    "gone": 47
+   },
+   "outNote": "Parked is what we counted in five wallets on 1 January 2027, against the higher estimate of about 2,055 BTC. The rest was moved, mixed, or isn't tied to a public wallet.",
+   "wallets": [
+    {
+     "role": "Collection wallet 1",
+     "chain": "btc",
+     "addr": "bc1qq85v2c926eg6pgxhwp6q7lf6cnsz80qs3fcu9r",
+     "note": "562.02 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Collection wallet 2",
+     "chain": "btc",
+     "addr": "bc1qx76cae2706qd5q576feh7xq8rfcsjpf2htfhe3",
+     "note": "398.48 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Collection wallet 3",
+     "chain": "btc",
+     "addr": "bc1q8jy96fe5lf8vfugydnte3cguk92gpev7kwtp3q",
+     "note": "89.62 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Collection wallet 4",
+     "chain": "btc",
+     "addr": "bc1qtfrwa4j6rmj9rsgspv6a0yjumkg39js2numu75",
+     "note": "Received 45.90 BTC, all since moved out",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Collection wallet 5",
+     "chain": "btc",
+     "addr": "bc1q6ur66lf7mpcwfflqu45snusextengf3stt492s",
+     "note": "43.47 BTC, never spent",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    }
+   ],
+   "lesson": "If your seed was made on an affected device since March 2021, make a new one and move your coins. Offline storage can't protect a secret that was weak from the start.",
+   "refs": [
+    "https://crystalintelligence.com/investigations/coldcard-exploit-tracing-stolen-bitcoin/",
+    "https://bitquery.io/investigations/coldcard-wallet-hack",
+    "https://crypto.news/coldcard-attacker-holds-1159-btc-as-mixing-starts/"
+   ]
+  },
+  {
+   "slug": "kelp-dao-april-2026",
+   "name": "Kelp DAO",
+   "short": "Kelp",
+   "date": "2026-04-18",
+   "loss": 292,
+   "lossLabel": "$292M",
+   "type": "Bridge",
+   "method": "Forged bridge message",
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Unichain"
+   ],
+   "who": "Linked by investigators to North Korea",
+   "status": "30,766 ETH frozen on Arbitrum. A lawsuit over blame is ongoing.",
+   "hook": "One verifier, one fake message, 116,500 tokens that never left the other side.",
+   "summary": [
+    "Kelp's token, rsETH, travels between networks through a bridge. On 18 April 2026 the bridge on Ethereum was told that 116,500 rsETH was arriving from another chain, and it released that amount. Nothing had been sent.",
+    "The thief didn't dump the tokens. They pledged them as collateral on lending markets and borrowed ether, ending up with about 106,000 ETH in two hours and leaving lenders with a hole. A second fake message, for 40,000 rsETH, failed because the project had hit pause by then."
+   ],
+   "how": [
+    "Bridges rely on verifiers to confirm that a deposit really happened on the other side. This route had just one. The attackers fed that verifier false information through the servers it was reading from, and its single approval was enough.",
+    "Who chose that single-verifier setup is now being argued in court between the project and the bridge's developer. None of those claims has been decided."
+   ],
+   "timeline": [
+    {
+     "when": "18 Apr, morning",
+     "what": "A new wallet gets a little ETH from a mixer to pay for fees.",
+     "d": 0
+    },
+    {
+     "when": "17:35",
+     "what": "The bridge releases 116,500 rsETH on a forged message.",
+     "d": 1
+    },
+    {
+     "when": "17:37 – 17:42",
+     "what": "The tokens are spread over seven wallets and used as collateral.",
+     "d": 1,
+     "o": 0.05
+    },
+    {
+     "when": "18:25",
+     "what": "A second forged message, for 40,000 rsETH, is blocked.",
+     "d": 1,
+     "o": 0.1
+    },
+    {
+     "when": "Following days",
+     "what": "30,766 ETH is frozen on Arbitrum.",
+     "d": 1,
+     "o": 0.35
+    },
+    {
+     "when": "21 Apr",
+     "what": "75,700 ETH leaves the main wallet in two transfers. Most ends up as Bitcoin.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 0,
+    "frozen": 29,
+    "parked": 0,
+    "gone": 71
+   },
+   "outNote": "Share of the roughly 106,000 ETH the thief borrowed against the stolen tokens.",
+   "wallets": [
+    {
+     "role": "Received the stolen rsETH",
+     "chain": "eth",
+     "addr": "0x8B1b6c9A6DB1304000412dd21Ae6A70a82d60D3b",
+     "note": "Split the tokens within five minutes",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Cash-out wallet",
+     "chain": "eth",
+     "addr": "0x1F4C1c2e610f089D6914c4448E6F21Cb0db3adeF",
+     "note": "Forwarded 52,440 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Gathering wallet",
+     "chain": "eth",
+     "addr": "0x5d3919f12bcc35c26eee5f8226a9bee90c257ccc",
+     "note": "Sent out 75,700 ETH on 21 April, now empty",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Next hop, 50,700 ETH",
+     "chain": "eth",
+     "addr": "0xabc82c8975c922e5aa836b4afd36fad4511a65b8",
+     "note": "Empty",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Next hop, 25,000 ETH",
+     "chain": "eth",
+     "addr": "0xf9802c5eb6b972ba686afa7ca615910ea8310b85",
+     "note": "Empty",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "The forged release",
+     "chain": "eth",
+     "addr": "0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+     "note": "116,500 rsETH paid out",
+     "kind": "thief",
+     "checked": true,
+     "tx": true
+    }
+   ],
+   "lesson": "A bridge is only as strong as the number of independent parties who must agree. One is not a number, it's a single point of failure.",
+   "refs": [
+    "https://bitquery.io/investigations/kelp-dao-hack-layerzero-lawsuit",
+    "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+    "https://defiprime.com/kelpdao-rseth-exploit"
+   ]
+  },
+  {
+   "slug": "drift-protocol-april-2026",
+   "name": "Drift Protocol",
+   "short": "Drift",
+   "date": "2026-04-01",
+   "loss": 285,
+   "lossLabel": "$285M",
+   "type": "DeFi",
+   "method": "Social engineering",
+   "chains": [
+    "Solana",
+    "Ethereum"
+   ],
+   "who": "Linked by investigators to North Korea",
+   "status": "Over half mixed. 56,568 ETH hasn't moved since April.",
+   "hook": "Six months of friendly meetings, for two signatures.",
+   "summary": [
+    "Drift was one of Solana's biggest trading protocols. On 1 April 2026 its vaults were emptied in about twelve minutes, taking more than half of everything deposited there.",
+    "There was no bug in the contracts. According to the project's own account, people posing as a trading firm met the team at conferences, joined calls, even deposited over $1 million of their own, and slowly got close enough to compromise contributors' devices."
+   ],
+   "how": [
+    "Admin changes needed two approvals from a five-person council. Solana lets a transaction be signed now and used much later, and the attackers got two council members to sign transactions that looked routine. They kept them for the right day.",
+    "On that day they took over the admin key within seconds, listed a worthless token they had made themselves as valid collateral, and borrowed the real assets against it. The money crossed to Ethereum within hours."
+   ],
+   "timeline": [
+    {
+     "when": "Autumn 2025",
+     "what": "Contact begins, posing as a trading firm.",
+     "d": 0
+    },
+    {
+     "when": "12 Mar 2026",
+     "what": "A fake token is created and traded back and forth to look real.",
+     "d": 0
+    },
+    {
+     "when": "1 Apr, 16:05",
+     "what": "Pre-signed transactions hand over admin control in seconds.",
+     "d": 0.05
+    },
+    {
+     "when": "16:06 – 16:18",
+     "what": "31 withdrawals empty the vaults.",
+     "d": 1
+    },
+    {
+     "when": "1 – 2 Apr",
+     "what": "Funds cross to Ethereum and are turned into ETH.",
+     "d": 1,
+     "o": 0.1
+    },
+    {
+     "when": "23 Jul",
+     "what": "23,095 ETH goes into Tornado Cash in two hours.",
+     "d": 1,
+     "o": 0.4
+    },
+    {
+     "when": "20 Oct",
+     "what": "Another 25,710 ETH follows the same way.",
+     "d": 1,
+     "o": 0.7
+    },
+    {
+     "when": "21 Oct",
+     "what": "A third wallet sends in 24,885 ETH.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 0,
+    "frozen": 0,
+    "parked": 43,
+    "gone": 57
+   },
+   "outNote": "Share of the roughly 130,000 ETH gathered in the four wallets the project named. Counted on-chain by JalalOnChain on 1 January 2027.",
+   "wallets": [
+    {
+     "role": "Parked wallet",
+     "chain": "eth",
+     "addr": "0x0FE3b6908318B1F630daa5B31B49a15fC5F6B674",
+     "note": "56,568 ETH, has never sent a transaction",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Mixed in July",
+     "chain": "eth",
+     "addr": "0xbDdAE987FEe930910fCC5aa403D5688fB440561B",
+     "note": "245 deposits, 23,095 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Mixed on 20 October",
+     "chain": "eth",
+     "addr": "0xAa843eD65C1f061F111B5289169731351c5e57C1",
+     "note": "258 deposits, 25,710 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Mixed on 21 October",
+     "chain": "eth",
+     "addr": "0xD3FEEd5DA83D8e8c449d6CB96ff1eb06ED1cF6C7",
+     "note": "262 deposits, 24,885 ETH",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Entry wallet on Ethereum",
+     "chain": "eth",
+     "addr": "0xFcC47866Bd2BD3066696662dbd1C89c882105643",
+     "note": "Empty",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Took over the admin key",
+     "chain": "sol",
+     "addr": "H7PiGqqUaanBovwKgEtreJbKmQe6dbq6VTrw6guy7ZgL",
+     "note": "Solana",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Received the stolen tokens",
+     "chain": "sol",
+     "addr": "HkGz4KmoZ7Zmk7HN6ndJ31UJ1qZ2qgwQxgVqQwovpZES",
+     "note": "Solana",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    },
+    {
+     "role": "Ran the withdrawals",
+     "chain": "sol",
+     "addr": "55udxhScWQxM7cC9d1NPBQoEDC7B38w81EWKPZsM7ZCW",
+     "note": "Solana",
+     "kind": "thief",
+     "checked": true,
+     "tx": false
+    }
+   ],
+   "lesson": "Read what you sign, every time, even from people you've had dinner with. A signature with no expiry date is a loaded weapon in someone else's drawer.",
+   "refs": [
+    "https://www.chainalysis.com/blog/lessons-from-the-drift-hack/",
+    "https://publicaml.org/drift-protocol-hack/",
+    "https://rekt.news/drift-protocol-rekt"
+   ]
+  },
+  {
+   "slug": "step-finance-january-2026",
+   "name": "Step Finance",
+   "short": "Step",
+   "date": "2026-01-31",
+   "loss": 40,
+   "lossLabel": "$40M",
+   "type": "DeFi",
+   "method": "Compromised devices",
+   "chains": [
+    "Solana"
+   ],
+   "who": "Unknown",
+   "status": "Shut down in February 2026.",
+   "hook": "The contracts passed every audit. The laptops didn't get one.",
+   "summary": [
+    "Step Finance ran a well-known portfolio dashboard on Solana. On 31 January 2026 its treasury was emptied after devices belonging to its leadership were compromised. The first count was 261,854 SOL, around $29 million. The company later put the full loss near $40 million.",
+    "About $4.7 million was recovered, but it wasn't enough. After failing to find funding or a buyer, Step closed on 23 February, taking two sister projects with it."
+   ],
+   "how": [
+    "Control of the treasury ultimately lived on a few people's devices. Once those were compromised, the attacker reassigned control of the staked SOL, unlocked it, and withdrew.",
+    "Nothing in the code was broken, so none of the audits or bug bounties could have caught it."
+   ],
+   "timeline": [
+    {
+     "when": "31 Jan",
+     "what": "Control of the staked SOL is reassigned and the treasury is drained.",
+     "d": 1
+    },
+    {
+     "when": "Same day",
+     "what": "Partners help claw back about $4.7 million.",
+     "d": 1,
+     "o": 0.12
+    },
+    {
+     "when": "2 Feb",
+     "what": "The company confirms compromised devices and a loss near $40 million.",
+     "d": 1,
+     "o": 0.5
+    },
+    {
+     "when": "23 Feb",
+     "what": "Step and two sister projects announce they're closing.",
+     "d": 1,
+     "o": 1
+    }
+   ],
+   "out": {
+    "back": 12,
+    "frozen": 0,
+    "parked": 0,
+    "gone": 88
+   },
+   "outNote": "Recovered share of the company's own $40 million figure.",
+   "wallets": [
+    {
+     "role": "Attacker wallet",
+     "chain": "sol",
+     "addr": "LEP1uHXcWbFEPwQgkeFzdhW2ykgZY6e9Dz8Yro6SdNu",
+     "note": "Named in public reports. The account is closed now, so we couldn't re-check its history.",
+     "kind": "thief",
+     "checked": false,
+     "tx": false
+    }
+   ],
+   "lesson": "Treasury keys shouldn't sit on machines that also open email. Use dedicated devices, several signers, and a delay on large moves.",
+   "refs": [
+    "https://www.bleepingcomputer.com/news/security/step-finance-says-compromised-execs-devices-led-to-40m-crypto-theft/amp/",
+    "https://therecord.media/step-finance-cryptocurrency-theft-shutdown",
+    "https://lazarus.day/reports/step-finance-1wNPx/"
+   ]
+  }
+ ]
+}

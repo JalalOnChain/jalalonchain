@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("joc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CVTJPLDH93"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CVTJPLDH93');</script>
+<title>Coinbase Hack 2026: How $87.5M Was Taken — JalalOnChain</title>
+<meta name="description" content="Coinbase hack, 25 Dec 2026: $87.5M taken. How it happened, the timeline, where the money went and the wallet addresses involved.">
+<link rel="canonical" href="https://jalalonchain.com/hacks/coinbase-december-2026/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#131B2B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JalalOnChain">
+<meta property="og:url" content="https://jalalonchain.com/hacks/coinbase-december-2026/">
+<meta property="og:title" content="Coinbase Hack 2026: How $87.5M Was Taken — JalalOnChain">
+<meta property="og:description" content="Coinbase hack, 25 Dec 2026: $87.5M taken. How it happened, the timeline, where the money went and the wallet addresses involved.">
+<meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@JalalOnChain">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/hacks/hacks.css?v=20270102">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Coinbase hack: what happened to $87.5M","description":"Christmas morning, 34 minutes, deposits that never existed.","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Organization","name":"JalalOnChain","url":"https://jalalonchain.com/"},"publisher":{"@type":"Organization","name":"JalalOnChain","logo":{"@type":"ImageObject","url":"https://jalalonchain.com/assets/logo.png"}},"mainEntityOfPage":"https://jalalonchain.com/hacks/coinbase-december-2026/","image":"https://jalalonchain.com/assets/logo.png"}</script>
+</head>
+<body>
+<div class="wrap narrow">
+  <header class="top">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="36" height="36"><span>Jalal<em>OnChain</em></span></a>
+    <nav aria-label="Site"><a class="keep" href="/hacks/">Hack incidents</a><a href="/tools/">Tools</a><a href="/learn/">Reading the Chain</a></nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" title="Light / dark"></button>
+  </header>
+  <div class="crumbs"><a href="/hacks/">Hack incidents</a> / Coinbase</div>
+  <h1>Coinbase hack</h1>
+  <p class="hook">Christmas morning, 34 minutes, deposits that never existed.</p>
+  <dl class="facts"><div><dt>Taken</dt><dd class="big">$87.5M</dd></div><div><dt>Date</dt><dd>25 Dec 2026</dd></div><div><dt>Method</dt><dd>Fake deposits credited</dd></div><div><dt>Chains</dt><dd>Solana, Ethereum, Base, Arbitrum, Optimism</dd></div></dl>
+
+  <div class="replay" role="group" aria-label="Replay of the theft">
+    <canvas id="rp" aria-hidden="true"></canvas>
+    <div class="rp-cap" aria-live="off"><div class="mono" id="rpWhen"></div><div id="rpWhat"></div></div>
+    <div class="rp-ctl"><button type="button" class="btn" id="rpPlay">Play</button><div class="rp-dots"><button type="button" aria-label="Step 1: Aug – Dec 2026"></button><button type="button" aria-label="Step 2: 25 Dec, 07:45"></button><button type="button" aria-label="Step 3: 07:53"></button><button type="button" aria-label="Step 4: 08:16"></button><button type="button" aria-label="Step 5: 08:20"></button><button type="button" aria-label="Step 6: 09:09"></button><button type="button" aria-label="Step 7: 1 Jan 2027"></button></div></div>
+  </div>
+
+  <section class="b"><h2>What happened</h2><p>At 07:45 UTC on Christmas Day, an exchange began crediting Solana deposits it had never received. The credits were withdrawn as fast as they landed. In 34 minutes about $87.5 million of the company&#x27;s own money was gone. It says customer funds weren&#x27;t touched.</p><p>The wallets involved had been warming up since August: a dollar or two, then around a hundred, then a few thousand. The money was swapped into ETH and DAI and settled in 44 wallets. We checked all 44 on 1 January 2027 and the ether is still there.</p></section>
+  <section class="b"><h2>How they did it</h2><p>On Solana, each kind of token sits in its own small account with a named owner. The exchange&#x27;s deposit software didn&#x27;t properly check who owned the account behind a deposit. Attackers used that gap to make transfers look like they had arrived.</p><p>The company counted 298 fake deposits from 54 accounts. It blocked 42 of them, worth $16.2 million, and reversed about $11 million more before it could leave. The method had been tested on Solana as far back as May 2025.</p></section>
+  <section class="b split"><h2>Where the money went</h2><div class="bar" aria-hidden="true"><i class="k-parked" style="flex:100 1 0"></i></div><ul class="legend"><li class="k-parked">Still in the thief&#x27;s wallets<b>100%</b></li></ul><p class="note" style="margin-top:12px">43,435 ETH and about 18.7 million DAI. A separate $604,000 reported frozen at another exchange isn&#x27;t part of this total.</p>
+    <p style="margin-top:14px"><b>Who did it:</b> Unknown<br><b>Status:</b> Nothing has moved. Company money only, customers unaffected.</p></section>
+  <section class="b"><h2>Timeline</h2><ol class="tl"><li><span class="mono">Aug – Dec 2026</span><span>Dozens of wallets make tiny practice withdrawals.</span></li><li><span class="mono">25 Dec, 07:45</span><span>The first fake deposits are credited.</span></li><li><span class="mono">07:53</span><span>Monitoring spots that the balances don&#x27;t add up.</span></li><li><span class="mono">08:16</span><span>Solana processing is paused.</span></li><li><span class="mono">08:20</span><span>The last large withdrawals clear.</span></li><li><span class="mono">09:09</span><span>A fix goes live. Solana reopens at 10:24.</span></li><li><span class="mono">1 Jan 2027</span><span>43,435 ETH still sits across the final wallets.</span></li></ol><p class="note" style="margin-top:10px">Clock times are UTC.</p></section>
+  <section class="b"><h2>Wallets and transactions</h2><div class="wl"><div class="wr"><div class="ro">Largest ETH wallet <span class="note">Ethereum</span></div><div class="ad">0xc4988d1aaf0df2c8d0e6af5eac0602541eaa3758</div><div class="no">2,221 ETH, never sent</div><div class="ac"><button type="button" data-copy="0xc4988d1aaf0df2c8d0e6af5eac0602541eaa3758" aria-label="Copy Largest ETH wallet">Copy</button><a href="https://etherscan.io/address/0xc4988d1aaf0df2c8d0e6af5eac0602541eaa3758" target="_blank" rel="noopener">View</a></div></div><div class="wr"><div class="ro">Holding wallet <span class="note">Ethereum</span></div><div class="ad">0x72a6c45cacf978a0f2c8d88ec4c04062b11a3cc9</div><div class="no">2,219 ETH, never sent</div><div class="ac"><button type="button" data-copy="0x72a6c45cacf978a0f2c8d88ec4c04062b11a3cc9" aria-label="Copy Holding wallet">Copy</button><a href="https://etherscan.io/address/0x72a6c45cacf978a0f2c8d88ec4c04062b11a3cc9" target="_blank" rel="noopener">View</a></div></div><div class="wr"><div class="ro">Holding wallet <span class="note">Ethereum</span></div><div class="ad">0xe928d211028faf012cdeb644d902ab409f869381</div><div class="no">2,218 ETH, never sent</div><div class="ac"><button type="button" data-copy="0xe928d211028faf012cdeb644d902ab409f869381" aria-label="Copy Holding wallet">Copy</button><a href="https://etherscan.io/address/0xe928d211028faf012cdeb644d902ab409f869381" target="_blank" rel="noopener">View</a></div></div><div class="wr"><div class="ro">Holding wallet <span class="note">Ethereum</span></div><div class="ad">0x3e5940f9e23a8a1d1e915eccfac7253f50344cbf</div><div class="no">2,197 ETH, never sent. Lookalike addresses are copying it.</div><div class="ac"><button type="button" data-copy="0x3e5940f9e23a8a1d1e915eccfac7253f50344cbf" aria-label="Copy Holding wallet">Copy</button><a href="https://etherscan.io/address/0x3e5940f9e23a8a1d1e915eccfac7253f50344cbf" target="_blank" rel="noopener">View</a></div></div><div class="wr"><div class="ro">Largest DAI wallet <span class="note">Ethereum</span></div><div class="ad">0xd2f4334cbbfba0fe82f218b17565630090ebbdb9</div><div class="no">3.52M DAI, never sent</div><div class="ac"><button type="button" data-copy="0xd2f4334cbbfba0fe82f218b17565630090ebbdb9" aria-label="Copy Largest DAI wallet">Copy</button><a href="https://etherscan.io/address/0xd2f4334cbbfba0fe82f218b17565630090ebbdb9" target="_blank" rel="noopener">View</a></div></div><div class="wr"><div class="ro">DAI wallet <span class="note">Ethereum</span></div><div class="ad">0x7f965b6de317d08793de24e0c78a778edafef303</div><div class="no">3.50M DAI, never sent</div><div class="ac"><button type="button" data-copy="0x7f965b6de317d08793de24e0c78a778edafef303" aria-label="Copy DAI wallet">Copy</button><a href="https://etherscan.io/address/0x7f965b6de317d08793de24e0c78a778edafef303" target="_blank" rel="noopener">View</a></div></div></div><p class="note" style="margin-top:12px">Red marks the thief's side, indigo the victim's. Last checked on-chain 1 Jan 2027. Never send anything to these addresses, and compare every character, since lookalikes are common.</p></section>
+  <section class="b"><div class="lesson cut"><h2>What to take from it</h2><p>Check who owns the account, not just what the transfer says. Anyone accepting tokens on Solana should test this one today.</p></div></section>
+  <section class="b refs"><h2>Read further</h2><a href="https://bitquery.io/investigations/coinbase-hack" target="_blank" rel="noopener" aria-label="Reference 1">1</a><a href="https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds" target="_blank" rel="noopener" aria-label="Reference 2">2</a><a href="https://blockchainreporter.net/coinbase-solana-exploit-87-5-million/" target="_blank" rel="noopener" aria-label="Reference 3">3</a></section>
+  <div class="pn"><a href="/hacks/binance-october-2026/">&larr; Binance</a><a href="/hacks/bittensor-december-2026/">Bittensor &rarr;</a></div>
+</div>
+<script type="application/json" id="caseData">{"short":"Coinbase","out":{"back":0,"frozen":0,"parked":100,"gone":0},"timeline":[{"when":"Aug – Dec 2026","what":"Dozens of wallets make tiny practice withdrawals.","d":0},{"when":"25 Dec, 07:45","what":"The first fake deposits are credited.","d":0.05},{"when":"07:53","what":"Monitoring spots that the balances don't add up.","d":0.3},{"when":"08:16","what":"Solana processing is paused.","d":0.95},{"when":"08:20","what":"The last large withdrawals clear.","d":1},{"when":"09:09","what":"A fix goes live. Solana reopens at 10:24.","d":1,"o":0.2},{"when":"1 Jan 2027","what":"43,435 ETH still sits across the final wallets.","d":1,"o":1}]}</script>
+<script src="/hacks/ui.js?v=20270102"></script>
+<script src="/hacks/replay.js?v=20270102"></script>
+</body>
+</html>

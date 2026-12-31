@@ -12,8 +12,8 @@
   gtag('js', new Date());
   gtag('config', 'G-CVTJPLDH93');
 </script>
-<title>JalalOnChain — Crypto News, Enforcement Alerts &amp; Mixer Tracers</title>
-<meta name="description" content="Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
+<title>JalalOnChain — Crypto Hacks, Enforcement Alerts &amp; Mixer Tracers</title>
+<meta name="description" content="Crypto hack case files, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
 <link rel="canonical" href="https://jalalonchain.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#131B2B">
@@ -21,14 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JalalOnChain">
 <meta property="og:url" content="https://jalalonchain.com/">
-<meta property="og:title" content="JalalOnChain — Crypto News, Enforcement Alerts &amp; Mixer Tracers">
-<meta property="og:description" content="Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
+<meta property="og:title" content="JalalOnChain — Crypto Hacks, Enforcement Alerts &amp; Mixer Tracers">
+<meta property="og:description" content="Crypto hack case files, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
 <meta property="og:image" content="https://jalalonchain.com/assets/logo.png">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@JalalOnChain">
-<meta name="twitter:title" content="JalalOnChain — Crypto News, Enforcement Alerts &amp; Mixer Tracers">
-<meta name="twitter:description" content="Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
+<meta name="twitter:title" content="JalalOnChain — Crypto Hacks, Enforcement Alerts &amp; Mixer Tracers">
+<meta name="twitter:description" content="Crypto hack case files, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.">
 <meta name="twitter:image" content="https://jalalonchain.com/assets/logo.png">
 
 <link rel="icon" type="image/png" href="./assets/logo.png">
@@ -42,7 +42,7 @@
   "@type": "WebSite",
   "name": "JalalOnChain",
   "url": "https://jalalonchain.com/",
-  "description": "Live crypto news, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.",
+  "description": "Crypto hack case files, enforcement alerts and OFAC actions, new chains and tokens, plus Tornado Cash and Railgun tracers for following funds through mixers.",
   "publisher": {
     "@type": "Organization",
     "name": "JalalOnChain",
@@ -259,7 +259,6 @@
   .hub-tab:hover{ border-color:var(--tab-color); color:var(--text); }
   .hub-tab.active{ background:var(--tab-color); border-color:var(--tab-color); color:#fff; box-shadow:0 6px 16px -6px var(--tab-color); }
   .hub-tab.active .tab-dot{ background:#fff; }
-  .hub-tab[data-tab="news"]{ --tab-color:var(--teal); }
   .hub-tab[data-tab="enforcement"]{ --tab-color:var(--bad); }
   .hub-tab[data-tab="ofac"]{ --tab-color:var(--violet); }
   .hub-tab[data-tab="whales"]{ --tab-color:var(--blue2); }
@@ -557,6 +556,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
         <span class="hb-sep">|</span>
         <a class="hb-i" id="hbEthLink" href="https://etherscan.io/blocks" target="_blank" rel="noopener"><span class="k-eth">ETH</span> <b id="hbEth">&mdash;</b> <span class="hb-gas">&middot; <b id="hbGas">&mdash;</b></span></a>
       </div>
+      <a href="/hacks/">Hacks</a>
       <a href="/learn/">Reading the Chain</a>
       <div class="nav-dd" id="toolsDd">
         <button type="button" class="nav-dd-btn" aria-haspopup="true" aria-expanded="false">Tools</button>
@@ -586,10 +586,17 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
 
 
 
+  <section class="section" id="hacks">
+    <div class="section-head">
+      <h2>Hack incidents</h2>
+      <a class="hint" href="/hacks/">See every case &rarr;</a>
+    </div>
+    <div class="hk-grid" id="hkGrid"></div>
+  </section>
+
   <section class="hub-section" id="hub">
     <div class="hub-tabs" id="hubTabs">
-      <button class="hub-tab active" data-tab="news"><span class="tab-dot"></span>News</button>
-      <button class="hub-tab" data-tab="enforcement"><span class="tab-dot"></span>Enforcement Alerts</button>
+      <button class="hub-tab active" data-tab="enforcement"><span class="tab-dot"></span>Enforcement Alerts</button>
       <button class="hub-tab" data-tab="ofac"><span class="tab-dot"></span>OFAC Sanctions</button>
       <button class="hub-tab" data-tab="whales"><span class="tab-dot"></span>Whale Activity</button>
       <button class="hub-tab" data-tab="chains"><span class="tab-dot"></span>New Chains</button>
@@ -597,17 +604,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       <button class="hub-tab" data-tab="closed"><span class="tab-dot"></span>Closed Exchanges</button>
     </div>
 
-    <div class="hub-pane active" data-pane="news" id="news">
-      <div class="feed-head-row">
-        <h3>Crypto news</h3>
-        <span class="feed-count" id="newsCount">0 items</span>
-      </div>
-      <div class="card feed-card feed-scroll-card">
-        <div class="feed-list" id="newsList"><div class="empty-state">Loading news&hellip;</div></div>
-      </div>
-    </div>
-
-    <div class="hub-pane" data-pane="enforcement" id="enforcement">
+    <div class="hub-pane active" data-pane="enforcement" id="enforcement">
       <div class="feed-head-row">
         <h3>Enforcement &amp; regulatory alerts</h3>
         <span class="feed-count" id="enfCount">0 items</span>
@@ -753,7 +750,7 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
       </a>
     </div>
     <div class="foot-bottom">
-      <span><b>JalalOnChain</b> &middot; Crypto news, enforcement and OFAC alerts, new chains, tokens and DeFi protocols, plus Tornado Cash and Railgun tracers.</span>
+      <span><b>JalalOnChain</b> &middot; Crypto hack incidents, enforcement and OFAC alerts, new chains, tokens and DeFi protocols, plus Tornado Cash and Railgun tracers.</span>
       <span id="footSync">Waiting for first sync&hellip;</span>
     </div>
     <div class="foot-credit">Prices and TVL come from open market data, and every story links back to its original publisher. Nothing here is financial advice.</div>
@@ -963,15 +960,6 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
     document.getElementById("ofacCount").textContent = ofac.length+(ofac.length===1?" item":" items");
     document.getElementById("ofacList").innerHTML = ofac.length ? ofac.slice(0,60).map(newsRowHtml).join("") :
       "<div class=\"empty-state\">No OFAC actions synced yet &mdash; check back after the next sync.</div>";
-
-    // Crypto news is market-news only now — enforcement has its own tab, so it's
-    // no longer duplicated into this list too. Non-crypto OFAC items ("ofac"
-    // category) also stay out of the general News feed.
-    var newsOnly = all.filter(function(n){ return n.category!=="enforcement" && n.category!=="ofac"; });
-    document.getElementById("newsCount").textContent = newsOnly.length+(newsOnly.length===1?" item":" items");
-    var el = document.getElementById("newsList");
-    el.innerHTML = newsOnly.length ? newsOnly.slice(0,80).map(newsRowHtml).join("") :
-      "<div class=\"empty-state\">No news synced yet &mdash; check back after the next sync.</div>";
   }
 
   function chainRowHtml(c){
@@ -1227,8 +1215,8 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
 <aside class="rail rail-left" aria-label="Sections">
   <div class="rail-sec">
     <div class="rail-h">FEED // SECTIONS</div>
-    <button type="button" class="rail-link active" data-tab="news">News</button>
-    <button type="button" class="rail-link" data-tab="enforcement">Enforcement alerts</button>
+    <a class="rail-link" href="/hacks/">Hack incidents</a>
+    <button type="button" class="rail-link active" data-tab="enforcement">Enforcement alerts</button>
     <button type="button" class="rail-link" data-tab="ofac">OFAC sanctions</button>
     <button type="button" class="rail-link" data-tab="whales">Whale activity</button>
     <button type="button" class="rail-link" data-tab="chains">New chains</button>
@@ -1298,6 +1286,27 @@ h2,h3,h4,.feed-head h3{ text-transform:uppercase; }
   function setH(){ document.documentElement.style.setProperty("--topbar-h", bar.getBoundingClientRect().height + "px"); }
   setH(); window.addEventListener("resize", setH);
   if (window.ResizeObserver) new ResizeObserver(setH).observe(bar);
+})();
+</script>
+<style>
+  .hk-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .hk-grid a{ display:flex; flex-direction:column; gap:8px; padding:16px 18px; color:var(--text); text-decoration:none; }
+  .hk-grid a:hover{ border-color:var(--hud); }
+  .hk-grid .hk-r{ display:flex; justify-content:space-between; gap:10px; font-weight:700; font-size:16px; } .hk-grid .hk-r b{ color:var(--bad); }
+  .hk-grid p{ margin:0; font-size:14px; line-height:1.5; color:var(--text-muted); } .hk-grid i{ margin-top:auto; font-style:normal; font-size:12.5px; color:var(--text-muted); }
+  @media (max-width:1090px){ .nav-links > a[href="/hacks/"]{ display:none; } }
+  @media (max-width:820px){ .hk-grid{ grid-template-columns:minmax(0,1fr); } }
+</style>
+<script>
+(function(){
+  var box=document.getElementById("hkGrid"); if(!box) return;
+  fetch("/data/hacks.json?t="+Date.now()).then(function(r){ return r.json(); }).then(function(d){
+    d.items.slice(0,3).forEach(function(h){
+      function el(t,x,c){ var e=document.createElement(t); if(x) e.textContent=x; if(c) e.className=c; return e; }
+      var a=el("a",null,"card"), r=el("div",null,"hk-r"); a.href="/hacks/"+h.slug+"/"; r.appendChild(el("span",h.name)); r.appendChild(el("b",h.lossLabel)); a.appendChild(r); a.appendChild(el("p",h.hook));
+      a.appendChild(el("i",new Date(h.date+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})+" \u00B7 "+h.method)); box.appendChild(a);
+    });
+  }).catch(function(){ document.getElementById("hacks").hidden=true; });
 })();
 </script>
 <script src="/assets/heartbeat.js?v=20261221" defer></script>

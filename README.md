@@ -2,7 +2,7 @@
 
 # JalalOnChain
 
-**Crypto news, market intel and mixer tracing, all in one place.**
+**Crypto hack case files, market intel and mixer tracing, all in one place.**
 
 [**jalalonchain.com**](https://jalalonchain.com)
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| **News & intel** | Breaking stories, enforcement actions and big wallet moves |
+| **Hacks & intel** | Hack case files, enforcement actions and big wallet moves |
 | **New tokens** | Fresh launches the moment they cross $1M market cap |
 | **New DeFi** | Newly listed protocols, ranked by TVL |
 | **New chains** | L1s and L2s as they go live, checked by hand |
